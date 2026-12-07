@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الرئيسية للمريض | اسم المنصة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/search-bar.css">
+</head>
+
+<body class="role-patient">
+
+  <div class="app">
+
+    <header style="background:#fff;border-bottom:1px solid #DDE6E4">
+      <div
+        style="max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:20px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div
+            style="width:36px;height:36px;border-radius:10px;background:#0B6E6E;display:flex;align-items:center;justify-content:center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"
+              stroke-linecap="round" aria-hidden="true">
+              <path d="M12 4v16M4 12h16"></path>
+            </svg></div>
+          <span style="font-size:18px;font-weight:700">اسم المنصة</span>
+        </div>
+        <nav style="display:flex;flex-wrap:wrap;gap:6px;flex:1;font-size:15px">
+          <a href="patient-home.html"
+            style="padding:10px 14px;border-radius:10px;background:#E2F1EF;color:#0B6E6E;font-weight:600">الرئيسية</a>
+          <a href="search.html" style="padding:10px 14px;color:#4A6261">أطباء</a>
+          <a href="search.html" style="padding:10px 14px;color:#4A6261">مستشفيات</a>
+          <a href="search.html" style="padding:10px 14px;color:#4A6261">صيدليات</a>
+          <a href="drugs.html" style="padding:10px 14px;color:#4A6261">الأدوية</a>
+          <a href="consult.html" style="padding:10px 14px;color:#4A6261">استشارة ومتابعة</a>
+        </nav>
+        <div style="display:flex;align-items:center;gap:12px">
+          <button type="button" aria-label="الإشعارات"
+            style="width:44px;height:44px;border-radius:12px;border:1px solid #DDE6E4;background:#fff;display:flex;align-items:center;justify-content:center;position:relative">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A6261" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 17V11a6 6 0 1112 0v6l2 2H4l2-2zM10 21h4"></path>
+            </svg>
+            <span
+              style="position:absolute;top:9px;left:10px;width:8px;height:8px;border-radius:50%;background:#D9572B"></span>
+          </button>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div
+              style="width:40px;height:40px;border-radius:50%;background:#E2F1EF;color:#0B6E6E;font-weight:700;display:flex;align-items:center;justify-content:center">
+              م</div><span style="font-size:14px;font-weight:600">[اسم المريض]</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section style="background:#0B6E6E;color:#fff">
+      <div style="max-width:1240px;margin:0 auto;padding:40px 24px 48px">
+        <div style="font-size:15px;opacity:0.85;margin-bottom:6px">أهلًا [اسم المريض]</div>
+        <h1 style="margin:0 0 20px;font-size:34px;font-weight:700">عن ماذا تبحث اليوم؟</h1>
+        <form action="search.html"
+          style="background:#fff;border-radius:16px;padding:8px 8px 8px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:860px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B706F" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true" style="margin-right:6px">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-4-4"></path>
+          </svg>
+          <div style="flex:1 1 260px;min-width:0"><input type="search" aria-label="بحث"
+              placeholder="ابحث عن دكتور، تخصص، مستشفى، أشعة، دواء…"></div>
+          <a href="search.html"
+            style="background:#0B6E6E;color:#fff;border-radius:12px;padding:12px 28px;font-weight:700;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">بحث</a>
+        </form>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px">
+          <span style="opacity:0.85">النتائج القريبة من:</span>
+          <button type="button"
+            style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:999px;padding:7px 14px;display:inline-flex;align-items:center;gap:8px;min-height:40px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path>
+              <circle cx="12" cy="10" r="2.5"></circle>
+            </svg>
+            [حي المريض، المدينة] — تغيير</button>
+        </div>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;font-size:14px">
+          <button type="button"
+            style="background:#fff;color:#0B6E6E;border:0;border-radius:999px;padding:8px 16px;font-weight:700;min-height:40px">الكل</button>
+          <button type="button"
+            style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:999px;padding:8px 16px;min-height:40px">أطباء</button>
+          <button type="button"
+            style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:999px;padding:8px 16px;min-height:40px">مستشفيات</button>
+          <button type="button"
+            style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:999px;padding:8px 16px;min-height:40px">صيدليات</button>
+          <button type="button"
+            style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:999px;padding:8px 16px;min-height:40px">أشعة
+            وتحاليل</button>
+          <button type="button"
+            style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:999px;padding:8px 16px;min-height:40px">أدوية</button>
+        </div>
+      </div>
+    </section>
+
+    <div
+      style="max-width:1240px;margin:0 auto;padding:28px 24px 56px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+
+      <main style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:32px">
+
+        <section style="display:flex;flex-wrap:wrap;gap:14px">
+          <a href="search.html"
+            style="flex:1 1 200px;background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px">
+            <div
+              style="width:46px;height:46px;border-radius:12px;background:#E6EEF8;color:#2B5FA8;display:flex;align-items:center;justify-content:center;flex:none">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" aria-hidden="true">
+                <rect x="4" y="5" width="16" height="16" rx="3"></rect>
+                <path d="M4 10h16M8 3v4M16 3v4"></path>
+              </svg></div>
+            <div><b style="font-size:16px">احجز كشف</b>
+              <div style="font-size:13px;color:#5B706F">عيادة قريبة منك</div>
+            </div>
+          </a>
+          <a href="consult.html"
+            style="flex:1 1 200px;background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px">
+            <div
+              style="width:46px;height:46px;border-radius:12px;background:#E2F1EF;color:#0B6E6E;display:flex;align-items:center;justify-content:center;flex:none">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 5h16v11H9l-5 4V5z"></path>
+              </svg></div>
+            <div><b style="font-size:16px">استشارة أونلاين</b>
+              <div style="font-size:13px;color:#5B706F">اسأل دكتور الآن</div>
+            </div>
+          </a>
+          <a href="drugs.html"
+            style="flex:1 1 200px;background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px">
+            <div
+              style="width:46px;height:46px;border-radius:12px;background:#E3F3EA;color:#1F7A48;display:flex;align-items:center;justify-content:center;flex:none">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" aria-hidden="true">
+                <rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"></rect>
+                <path d="M9.5 9.5l5 5"></path>
+              </svg></div>
+            <div><b style="font-size:16px">دليل الأدوية</b>
+              <div style="font-size:13px;color:#5B706F">استخدام وتحذيرات</div>
+            </div>
+          </a>
+          <a href="search.html"
+            style="flex:1 1 200px;background:#FDECE8;border:1px solid #F3C4B8;border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px">
+            <div
+              style="width:46px;height:46px;border-radius:12px;background:#B3392B;color:#fff;display:flex;align-items:center;justify-content:center;flex:none">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg></div>
+            <div><b style="font-size:16px;color:#8A2418">طوارئ</b>
+              <div style="font-size:13px;color:#8A2418">أقرب مستشفى مفتوح</div>
+            </div>
+          </a>
+        </section>
+
+        <section>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px">
+            <h2 style="margin:0;font-size:22px;font-weight:700">أطباء قريبون منك</h2><a href="search.html"
+              style="font-size:14px;color:#0B6E6E;font-weight:600">عرض الكل</a>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:14px">
+            <div
+              style="flex:1 1 280px;min-width:0;background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;gap:12px;align-items:center">
+                <div style="width:56px;height:56px;border-radius:50%;background:#E6EEF8;flex:none"></div>
+                <div style="min-width:0"><b style="font-size:16px">د. [اسم الدكتور]</b>
+                  <div style="font-size:13px;color:#5B706F">استشاري عظام ومفاصل</div>
+                </div>
+              </div>
+              <div style="font-size:13px;color:#4A6261;display:flex;flex-direction:column;gap:4px"><span>عيادة [الاسم] —
+                  [المنطقة]</span><span>يبعد [٢.٥] كم</span><span>الكشف: [٣٠٠] جنيه</span></div>
+              <div
+                style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #EDF2F1;padding-top:12px">
+                <span style="font-size:13px;color:#1F7A48;font-weight:600">أقرب موعد: اليوم ٦:٠٠ م</span><a
+                  href="search.html"
+                  style="background:#2B5FA8;color:#fff;border-radius:10px;padding:9px 16px;font-weight:600;font-size:14px;min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center">احجز</a>
+              </div>
+            </div>
+            <div
+              style="flex:1 1 280px;min-width:0;background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;gap:12px;align-items:center">
+                <div style="width:56px;height:56px;border-radius:50%;background:#E6EEF8;flex:none"></div>
+                <div style="min-width:0"><b style="font-size:16px">د. [اسم الدكتورة]</b>
+                  <div style="font-size:13px;color:#5B706F">أخصائية باطنة وسكر</div>
+                </div>
+              </div>
+              <div style="font-size:13px;color:#4A6261;display:flex;flex-direction:column;gap:4px"><span>عيادة [الاسم] —
+                  [المنطقة]</span><span>يبعد [٣.٠] كم</span><span>الكشف: [٢٥٠] جنيه</span></div>
+              <div
+                style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #EDF2F1;padding-top:12px">
+                <span style="font-size:13px;color:#1F7A48;font-weight:600">أقرب موعد: غدًا ٥:٠٠ م</span><a
+                  href="search.html"
+                  style="background:#2B5FA8;color:#fff;border-radius:10px;padding:9px 16px;font-weight:600;font-size:14px;min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center">احجز</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px">
+            <h2 style="margin:0;font-size:22px;font-weight:700">متاح الآن في المستشفيات</h2><a href="search.html"
+              style="font-size:14px;color:#0B6E6E;font-weight:600">عرض الكل</a>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div
+              style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+              <div style="width:56px;height:56px;border-radius:14px;background:#EEE9F6;flex:none"></div>
+              <div style="flex:1 1 240px;min-width:0"><b style="font-size:16px">مستشفى [الاسم]</b>
+                <div style="font-size:13px;color:#5B706F;margin:2px 0 8px">يبعد [٤] كم — طوارئ ٢٤ ساعة</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px"><span
+                    style="background:#E3F3EA;color:#1F7A48;padding:4px 10px;border-radius:999px;font-weight:600">عظام:
+                    د. [الاسم] من ٩ ص إلى ٣ م</span><span
+                    style="background:#E3F3EA;color:#1F7A48;padding:4px 10px;border-radius:999px;font-weight:600">رنين
+                    مغناطيسي: متاح اليوم</span><span
+                    style="background:#FFF1D6;color:#7A5200;padding:4px 10px;border-radius:999px;font-weight:600">أشعة
+                    مقطعية: متاح غدًا</span></div>
+              </div>
+              <a href="search.html"
+                style="border:1px solid #6B4FA0;color:#6B4FA0;border-radius:10px;padding:9px 16px;font-weight:600;font-size:14px;min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center">عرض
+                التفاصيل</a>
+            </div>
+            <div
+              style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+              <div style="width:56px;height:56px;border-radius:14px;background:#EEE9F6;flex:none"></div>
+              <div style="flex:1 1 240px;min-width:0"><b style="font-size:16px">مستشفى [الاسم الآخر]</b>
+                <div style="font-size:13px;color:#5B706F;margin:2px 0 8px">يبعد [٦] كم</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px"><span
+                    style="background:#E3F3EA;color:#1F7A48;padding:4px 10px;border-radius:999px;font-weight:600">معمل
+                    تحاليل: مفتوح الآن</span><span
+                    style="background:#E3F3EA;color:#1F7A48;padding:4px 10px;border-radius:999px;font-weight:600">أطفال:
+                    د. [الاسم] من ٤ م إلى ١٠ م</span></div>
+              </div>
+              <a href="search.html"
+                style="border:1px solid #6B4FA0;color:#6B4FA0;border-radius:10px;padding:9px 16px;font-weight:600;font-size:14px;min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center">عرض
+                التفاصيل</a>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin:0 0 14px;font-size:22px;font-weight:700">صيدليات قريبة</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:14px">
+            <div
+              style="flex:1 1 280px;min-width:0;background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:18px;display:flex;gap:12px;align-items:center">
+              <div style="width:48px;height:48px;border-radius:12px;background:#E3F3EA;flex:none"></div>
+              <div style="flex:1;min-width:0"><b style="font-size:15px">صيدلية [الاسم]</b>
+                <div style="font-size:13px;color:#5B706F">[١] كم — مفتوحة ٢٤ ساعة — توصيل</div>
+              </div>
+            </div>
+            <div
+              style="flex:1 1 280px;min-width:0;background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:18px;display:flex;gap:12px;align-items:center">
+              <div style="width:48px;height:48px;border-radius:12px;background:#E3F3EA;flex:none"></div>
+              <div style="flex:1;min-width:0"><b style="font-size:15px">صيدلية [الاسم]</b>
+                <div style="font-size:13px;color:#5B706F">[١.٨] كم — تغلق ١١ م</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin:0 0 14px;font-size:22px;font-weight:700">ابحث بالتخصص</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:15px">
+            <a href="search.html"
+              style="background:#fff;border:1px solid #DDE6E4;border-radius:12px;padding:12px 18px">عظام</a>
+            <a href="search.html"
+              style="background:#fff;border:1px solid #DDE6E4;border-radius:12px;padding:12px 18px">باطنة</a>
+            <a href="search.html"
+              style="background:#fff;border:1px solid #DDE6E4;border-radius:12px;padding:12px 18px">أطفال</a>
+            <a href="search.html"
+              style="background:#fff;border:1px solid #DDE6E4;border-radius:12px;padding:12px 18px">نساء وتوليد</a>
+            <a href="search.html"
+              style="background:#fff;border:1px solid #DDE6E4;border-radius:12px;padding:12px 18px">قلب</a>
+            <a href="search.html"
+              style="background:#fff;border:1px solid #DDE6E4;border-radius:12px;padding:12px 18px">جلدية</a>
+            <a href="search.html"
+              style="background:#fff;border:1px solid #DDE6E4;border-radius:12px;padding:12px 18px">عيون</a>
+            <a href="search.html"
+              style="background:#fff;border:1px solid #DDE6E4;border-radius:12px;padding:12px 18px">أنف وأذن</a>
+            <a href="search.html"
+              style="background:#fff;border:1px solid #DDE6E4;border-radius:12px;padding:12px 18px">أسنان</a>
+            <a href="search.html"
+              style="background:#fff;border:1px solid #DDE6E4;border-radius:12px;padding:12px 18px;color:#0B6E6E;font-weight:600">كل
+              التخصصات</a>
+          </div>
+        </section>
+
+      </main>
+
+      <aside style="flex:1 1 300px;min-width:0;max-width:360px;display:flex;flex-direction:column;gap:18px">
+
+        <div style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:20px">
+          <div style="font-weight:700;font-size:16px;margin-bottom:12px">موعدك القادم</div>
+          <div
+            style="background:#E6EEF8;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;font-size:14px">
+            <b style="font-size:15px">د. [اسم الدكتور] — عظام</b>
+            <span>الخميس [التاريخ] — ٦:٠٠ م</span>
+            <span style="color:#4A6261">عيادة [الاسم]، [العنوان]</span>
+            <div style="display:flex;gap:8px;margin-top:8px"><button type="button"
+                style="flex:1;background:#2B5FA8;color:#fff;border:0;border-radius:10px;padding:9px;font-weight:600;min-height:40px">الاتجاهات</button><button
+                type="button"
+                style="flex:1;background:#fff;color:#2B5FA8;border:1px solid #2B5FA8;border-radius:10px;padding:9px;font-weight:600;min-height:40px">تعديل</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:20px">
+          <div style="font-weight:700;font-size:16px;margin-bottom:12px">متابعة اليوم</div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+            <label style="display:flex;align-items:center;gap:10px"><input type="checkbox" checked=""
+                style="width:18px;min-height:18px;accent-color:#0B6E6E">دواء [الاسم] — الصباح</label>
+            <label style="display:flex;align-items:center;gap:10px"><input type="checkbox"
+                style="width:18px;min-height:18px;accent-color:#0B6E6E">دواء [الاسم] — بعد العشاء</label>
+            <label style="display:flex;align-items:center;gap:10px"><input type="checkbox"
+                style="width:18px;min-height:18px;accent-color:#0B6E6E">قياس السكر</label>
+          </div>
+          <a href="consult.html" style="display:block;margin-top:14px;color:#0B6E6E;font-weight:600;font-size:14px">فتح
+            خطة المتابعة ←</a>
+        </div>
+
+        <div style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:20px">
+          <div style="font-weight:700;font-size:16px;margin-bottom:12px">ملفي الطبي</div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px"><span>اكتمال
+              الملف</span><b style="color:#0B6E6E">٧٠٪</b></div>
+          <div style="height:8px;background:#E7EEEC;border-radius:999px;overflow:hidden">
+            <div style="width:70%;height:100%;background:#0B6E6E"></div>
+          </div>
+          <div style="margin-top:14px;font-size:13px;color:#4A6261;line-height:1.8">ينقصك: صورة الأشعة، الأدوية الحالية
+          </div>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:14px">
+            <span style="display:flex;justify-content:space-between"><span>من يطّلع على ملفي</span><b>أطبائي
+                فقط</b></span>
+          </div>
+          <button type="button"
+            style="margin-top:14px;width:100%;background:#fff;border:1px solid #0B6E6E;color:#0B6E6E;border-radius:10px;padding:10px;font-weight:600;min-height:44px">استكمال
+            الملف</button>
+        </div>
+
+        <div style="background:#E3F3EA;border-radius:16px;padding:20px">
+          <div style="font-weight:700;font-size:16px;margin-bottom:6px;color:#14502F">دليل الأدوية</div>
+          <div style="font-size:14px;line-height:1.7;color:#285B3F;margin-bottom:12px">اعرف الدواء: ما هو، يُستخدم
+            لماذا، وما الذي يجب الانتباه له.</div>
+          <a href="drugs.html" style="color:#1F7A48;font-weight:700;font-size:14px">تصفح الأدوية ←</a>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+</body>
+
+</html>

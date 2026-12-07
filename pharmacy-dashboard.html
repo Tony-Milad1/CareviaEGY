@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة الصيدلية | اسم المنصة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="role-pharmacy">
+
+  <div class="app app--dashboard">
+
+    <aside
+      style="flex:0 0 250px;min-width:220px;background:#fff;border-left:1px solid #DDE6E4;padding:22px 16px;display:flex;flex-direction:column;gap:20px;align-self:stretch">
+      <div style="display:flex;align-items:center;gap:10px;padding:0 6px">
+        <div
+          style="width:36px;height:36px;border-radius:10px;background:#0B6E6E;display:flex;align-items:center;justify-content:center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"
+            stroke-linecap="round" aria-hidden="true">
+            <path d="M12 4v16M4 12h16"></path>
+          </svg></div>
+        <span style="font-size:17px;font-weight:700">اسم المنصة</span>
+      </div>
+      <nav style="display:flex;flex-direction:column;gap:4px;font-size:15px">
+        <a href="pharmacy-dashboard.html"
+          style="padding:11px 14px;border-radius:10px;background:#E3F3EA;color:#1F7A48;font-weight:700">نظرة عامة</a>
+        <a href="pharmacy-dashboard.html" style="padding:11px 14px;color:#4A6261">المخزون والأدوية</a>
+        <a href="pharmacy-dashboard.html"
+          style="padding:11px 14px;color:#4A6261;display:flex;justify-content:space-between">طلبات المرضى <span
+            style="background:#1F7A48;color:#fff;font-size:12px;border-radius:999px;padding:1px 9px">٤</span></a>
+        <a href="pharmacy-dashboard.html" style="padding:11px 14px;color:#4A6261">الروشتات الواردة</a>
+        <a href="pharmacy-dashboard.html" style="padding:11px 14px;color:#4A6261">التوصيل</a>
+        <a href="pharmacy-dashboard.html" style="padding:11px 14px;color:#4A6261">ساعات العمل</a>
+        <a href="pharmacy-dashboard.html" style="padding:11px 14px;color:#4A6261">ملف الصيدلية</a>
+      </nav>
+      <div
+        style="margin-top:auto;display:flex;align-items:center;gap:10px;border-top:1px solid #EDF2F1;padding-top:16px">
+        <div style="width:40px;height:40px;border-radius:12px;background:#E3F3EA;flex:none"></div>
+        <div style="font-size:14px;min-width:0"><b>صيدلية [الاسم]</b>
+          <div style="font-size:12px;color:#5B706F">حساب مفعّل</div>
+        </div>
+      </div>
+    </aside>
+
+    <main
+      style="flex:1 1 600px;min-width:0;padding:28px 32px 56px;display:flex;flex-direction:column;gap:24px;max-width:1110px">
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px">
+        <div>
+          <h1 style="margin:0 0 4px;font-size:28px;font-weight:700">مخزون الصيدلية وطلبات المرضى</h1>
+          <div style="font-size:15px;color:#5B706F">اجعل المرضى يعرفون ما هو متوفر قبل أن يأتوا</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <div style="display:flex;align-items:center;gap:12px;background:#E3F3EA;border-radius:12px;padding:10px 16px">
+            <b style="font-size:14px;color:#14502F">مفتوحة الآن</b><input type="checkbox" checked=""
+              aria-label="مفتوحة الآن"></div>
+          <div
+            style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #DDE6E4;border-radius:12px;padding:10px 16px">
+            <b style="font-size:14px">التوصيل</b><input type="checkbox" checked="" aria-label="التوصيل"></div>
+        </div>
+      </div>
+
+      <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:22px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h2 style="margin:0;font-size:18px;font-weight:700">طلبات المرضى عن الأدوية</h2><span
+            style="font-size:13px;color:#5B706F">من المرضى القريبين منك</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div
+            style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1px solid #DDE6E4;border-radius:12px;padding:14px 16px">
+            <div style="flex:1 1 220px;min-width:0"><b style="font-size:15px">[اسم الدواء وتركيزه]</b>
+              <div style="font-size:12.5px;color:#5B706F;margin-top:2px">مريض يسأل — منذ ٥ دقائق — يبعد [١] كم</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button"
+                style="background:#1F7A48;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px;min-height:38px">متوفر</button><button
+                type="button"
+                style="background:#fff;border:1px solid #CFDAD8;border-radius:8px;padding:8px 16px;font-size:13px;min-height:38px">غير
+                متوفر</button><button type="button"
+                style="background:#fff;border:1px solid #1F7A48;color:#1F7A48;border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px;min-height:38px">اقتراح
+                بديل</button></div>
+          </div>
+          <div
+            style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1px solid #DDE6E4;border-radius:12px;padding:14px 16px">
+            <div style="flex:1 1 220px;min-width:0"><b style="font-size:15px">[اسم دواء آخر]</b>
+              <div style="font-size:12.5px;color:#5B706F;margin-top:2px">مريض يسأل — منذ ٢٠ دقيقة — يريد توصيل</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button"
+                style="background:#1F7A48;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px;min-height:38px">متوفر</button><button
+                type="button"
+                style="background:#fff;border:1px solid #CFDAD8;border-radius:8px;padding:8px 16px;font-size:13px;min-height:38px">غير
+                متوفر</button><button type="button"
+                style="background:#fff;border:1px solid #1F7A48;color:#1F7A48;border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px;min-height:38px">اقتراح
+                بديل</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:22px">
+        <div
+          style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h2 style="margin:0;font-size:18px;font-weight:700">المخزون</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:10px"><input type="search" aria-label="بحث في المخزون"
+              placeholder="ابحث باسم الدواء أو المادة الفعالة" style="min-width:260px"><button type="button"
+              style="background:#1F7A48;color:#fff;border:0;border-radius:10px;padding:8px 18px;font-weight:700;min-height:40px">+
+              إضافة دواء</button></div>
+        </div>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:14px;min-width:560px">
+            <thead>
+              <tr style="background:#F5F8F7;text-align:right">
+                <th style="padding:10px 12px;font-weight:600">الدواء</th>
+                <th style="padding:10px 12px;font-weight:600">المادة الفعالة</th>
+                <th style="padding:10px 12px;font-weight:600">الشكل والتركيز</th>
+                <th style="padding:10px 12px;font-weight:600">متوفر</th>
+                <th style="padding:10px 12px;font-weight:600">آخر تحديث</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-top:1px solid #EDF2F1">
+                <td style="padding:10px 12px;font-weight:600">[اسم تجاري]</td>
+                <td style="padding:10px 12px">[مادة فعالة]</td>
+                <td style="padding:10px 12px">أقراص [٥٠٠ مجم]</td>
+                <td style="padding:10px 12px"><input type="checkbox" checked="" aria-label="متوفر"></td>
+                <td style="padding:10px 12px;color:#5B706F">اليوم</td>
+              </tr>
+              <tr style="border-top:1px solid #EDF2F1">
+                <td style="padding:10px 12px;font-weight:600">[اسم تجاري]</td>
+                <td style="padding:10px 12px">[مادة فعالة]</td>
+                <td style="padding:10px 12px">شراب [١٢٠ مجم/٥ مل]</td>
+                <td style="padding:10px 12px"><input type="checkbox" checked="" aria-label="متوفر"></td>
+                <td style="padding:10px 12px;color:#5B706F">اليوم</td>
+              </tr>
+              <tr style="border-top:1px solid #EDF2F1">
+                <td style="padding:10px 12px;font-weight:600">[اسم تجاري]</td>
+                <td style="padding:10px 12px">[مادة فعالة]</td>
+                <td style="padding:10px 12px">حقن [٥٠ مجم]</td>
+                <td style="padding:10px 12px"><input type="checkbox" aria-label="متوفر"></td>
+                <td style="padding:10px 12px;color:#5B706F">أمس</td>
+              </tr>
+              <tr style="border-top:1px solid #EDF2F1">
+                <td style="padding:10px 12px;font-weight:600">[اسم تجاري]</td>
+                <td style="padding:10px 12px">[مادة فعالة]</td>
+                <td style="padding:10px 12px">أقراص [١٠ مجم]</td>
+                <td style="padding:10px 12px"><input type="checkbox" checked="" aria-label="متوفر"></td>
+                <td style="padding:10px 12px;color:#5B706F">منذ يومين</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div
+          style="margin-top:14px;font-size:13px;color:#5B706F;background:#F5F8F7;border-radius:10px;padding:12px 14px;line-height:1.7">
+          يظهر المتوفر فقط في نتائج المرضى. يمكنك أيضًا رفع قائمة المخزون كاملة من ملف Excel.</div>
+      </section>
+
+      <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:22px">
+        <h2 style="margin:0 0 14px;font-size:18px;font-weight:700">الروشتات الواردة</h2>
+        <div
+          style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1px solid #DDE6E4;border-radius:12px;padding:14px 16px">
+          <div style="width:56px;height:56px;border-radius:10px;background:#F0F4F3;flex:none"></div>
+          <div style="flex:1 1 220px;min-width:0"><b style="font-size:15px">روشتة من [اسم المريض]</b>
+            <div style="font-size:12.5px;color:#5B706F;margin-top:2px">د. [الاسم] — ٣ أصناف — تحتاج توصيل</div>
+          </div>
+          <button type="button"
+            style="background:#1F7A48;color:#fff;border:0;border-radius:8px;padding:9px 18px;font-weight:600;font-size:13px;min-height:40px">فتح
+            وتجهيز الطلب</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+
+</html>

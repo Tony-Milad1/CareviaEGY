@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة المستشفى | اسم المنصة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="role-hospital">
+
+  <div class="app app--dashboard">
+
+    <aside
+      style="flex:0 0 250px;min-width:220px;background:#fff;border-left:1px solid #DDE6E4;padding:22px 16px;display:flex;flex-direction:column;gap:20px;align-self:stretch">
+      <div style="display:flex;align-items:center;gap:10px;padding:0 6px">
+        <div
+          style="width:36px;height:36px;border-radius:10px;background:#0B6E6E;display:flex;align-items:center;justify-content:center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"
+            stroke-linecap="round" aria-hidden="true">
+            <path d="M12 4v16M4 12h16"></path>
+          </svg></div>
+        <span style="font-size:17px;font-weight:700">اسم المنصة</span>
+      </div>
+      <nav style="display:flex;flex-direction:column;gap:4px;font-size:15px">
+        <a href="hospital-dashboard.html"
+          style="padding:11px 14px;border-radius:10px;background:#EEE9F6;color:#6B4FA0;font-weight:700">نظرة عامة</a>
+        <a href="hospital-dashboard.html" style="padding:11px 14px;color:#4A6261">الأقسام والأطباء</a>
+        <a href="hospital-dashboard.html" style="padding:11px 14px;color:#4A6261">الأشعة والتحاليل</a>
+        <a href="hospital-dashboard.html" style="padding:11px 14px;color:#4A6261">الطوارئ والأسرّة</a>
+        <a href="hospital-dashboard.html" style="padding:11px 14px;color:#4A6261">الحجوزات الواردة</a>
+        <a href="hospital-dashboard.html" style="padding:11px 14px;color:#4A6261">الأطباء المرتبطون</a>
+        <a href="hospital-dashboard.html" style="padding:11px 14px;color:#4A6261">ملف المستشفى</a>
+        <a href="hospital-dashboard.html" style="padding:11px 14px;color:#4A6261">الإعدادات</a>
+      </nav>
+      <div
+        style="margin-top:auto;display:flex;align-items:center;gap:10px;border-top:1px solid #EDF2F1;padding-top:16px">
+        <div style="width:40px;height:40px;border-radius:12px;background:#EEE9F6;flex:none"></div>
+        <div style="font-size:14px;min-width:0"><b>مستشفى [الاسم]</b>
+          <div style="font-size:12px;color:#5B706F">حساب مفعّل</div>
+        </div>
+      </div>
+    </aside>
+
+    <main
+      style="flex:1 1 600px;min-width:0;padding:28px 32px 56px;display:flex;flex-direction:column;gap:24px;max-width:1110px">
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px">
+        <div>
+          <h1 style="margin:0 0 4px;font-size:28px;font-weight:700">ما يراه المريض عن مستشفاك</h1>
+          <div style="font-size:15px;color:#5B706F">حدّث التوافر أولًا بأول ليظهر على الرئيسية وفي البحث</div>
+        </div>
+        <button type="button"
+          style="background:#6B4FA0;color:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:700;min-height:44px">+
+          إضافة خدمة أو قسم</button>
+      </div>
+
+      <section
+        style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:22px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+        <div style="flex:1 1 300px;min-width:0">
+          <div style="font-size:13px;color:#5B706F;margin-bottom:8px">معاينة بطاقة المستشفى عند المريض</div>
+          <div
+            style="border:1px solid #DDE6E4;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center">
+            <div style="width:52px;height:52px;border-radius:12px;background:#EEE9F6;flex:none"></div>
+            <div style="min-width:0"><b style="font-size:15px">مستشفى [الاسم]</b>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px"><span
+                  style="background:#E3F3EA;color:#1F7A48;padding:3px 9px;border-radius:999px;font-weight:600">عظام من ٩
+                  ص إلى ٣ م</span><span
+                  style="background:#E3F3EA;color:#1F7A48;padding:3px 9px;border-radius:999px;font-weight:600">رنين:
+                  متاح اليوم</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:10px">
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#E3F3EA;border-radius:12px;padding:12px 16px">
+            <div><b style="font-size:15px;color:#14502F">الطوارئ مفتوحة ٢٤ ساعة</b>
+              <div style="font-size:12.5px;color:#285B3F">تظهر لمن يضغط «طوارئ»</div>
+            </div><input type="checkbox" checked="" aria-label="الطوارئ مفتوحة">
+          </div>
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #DDE6E4;border-radius:12px;padding:12px 16px">
+            <b style="font-size:15px">أسرّة متاحة الآن</b><input type="number" value="12" aria-label="أسرّة متاحة"
+              style="width:90px;text-align:center"></div>
+        </div>
+      </section>
+
+      <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:22px">
+        <h2 style="margin:0 0 4px;font-size:18px;font-weight:700">الأقسام والأطباء</h2>
+        <p style="margin:0 0 14px;font-size:13.5px;color:#5B706F">مثال: دكتور عظام متاح من كذا إلى كذا</p>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div
+            style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1px solid #DDE6E4;border-radius:12px;padding:12px 16px">
+            <div style="flex:1 1 200px;min-width:0"><b style="font-size:15px">عظام</b>
+              <div style="font-size:13px;color:#5B706F">د. [الاسم] — استشاري</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px"><span>من</span><input type="time"
+                value="09:00" aria-label="من"><span>إلى</span><input type="time" value="15:00" aria-label="إلى"></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px"><span
+                style="color:#1F7A48;font-weight:700">متاح</span><input type="checkbox" checked="" aria-label="متاح">
+            </div>
+          </div>
+          <div
+            style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1px solid #DDE6E4;border-radius:12px;padding:12px 16px">
+            <div style="flex:1 1 200px;min-width:0"><b style="font-size:15px">باطنة</b>
+              <div style="font-size:13px;color:#5B706F">د. [الاسم] — أخصائي</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px"><span>من</span><input type="time"
+                value="16:00" aria-label="من"><span>إلى</span><input type="time" value="22:00" aria-label="إلى"></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px"><span
+                style="color:#1F7A48;font-weight:700">متاح</span><input type="checkbox" checked="" aria-label="متاح">
+            </div>
+          </div>
+          <div
+            style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1px solid #DDE6E4;border-radius:12px;padding:12px 16px;background:#FAFBFB">
+            <div style="flex:1 1 200px;min-width:0"><b style="font-size:15px">أطفال</b>
+              <div style="font-size:13px;color:#5B706F">د. [الاسم]</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px"><span>من</span><input type="time"
+                value="10:00" aria-label="من"><span>إلى</span><input type="time" value="14:00" aria-label="إلى"></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px"><span
+                style="color:#9AA9A8;font-weight:700">غير متاح</span><input type="checkbox" aria-label="متاح"></div>
+          </div>
+        </div>
+      </section>
+
+      <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+
+        <section
+          style="flex:1 1 380px;min-width:0;background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:22px">
+          <h2 style="margin:0 0 14px;font-size:18px;font-weight:700">الأشعة والتحاليل</h2>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div
+              style="display:flex;align-items:center;gap:12px;border:1px solid #DDE6E4;border-radius:12px;padding:12px 14px">
+              <div style="flex:1;min-width:0"><b style="font-size:15px">رنين مغناطيسي MRI</b>
+                <div style="font-size:12.5px;color:#5B706F">أقرب موعد: اليوم ٤:٠٠ م</div>
+              </div><input type="checkbox" checked="" aria-label="متاح">
+            </div>
+            <div
+              style="display:flex;align-items:center;gap:12px;border:1px solid #DDE6E4;border-radius:12px;padding:12px 14px">
+              <div style="flex:1;min-width:0"><b style="font-size:15px">أشعة مقطعية CT</b>
+                <div style="font-size:12.5px;color:#5B706F">أقرب موعد: غدًا ١٠:٠٠ ص</div>
+              </div><input type="checkbox" checked="" aria-label="متاح">
+            </div>
+            <div
+              style="display:flex;align-items:center;gap:12px;border:1px solid #DDE6E4;border-radius:12px;padding:12px 14px">
+              <div style="flex:1;min-width:0"><b style="font-size:15px">سونار</b>
+                <div style="font-size:12.5px;color:#5B706F">بدون حجز حتى ٨ م</div>
+              </div><input type="checkbox" checked="" aria-label="متاح">
+            </div>
+            <div
+              style="display:flex;align-items:center;gap:12px;border:1px solid #DDE6E4;border-radius:12px;padding:12px 14px">
+              <div style="flex:1;min-width:0"><b style="font-size:15px">أشعة عادية X-ray</b>
+                <div style="font-size:12.5px;color:#5B706F">متاح ٢٤ ساعة</div>
+              </div><input type="checkbox" checked="" aria-label="متاح">
+            </div>
+            <div
+              style="display:flex;align-items:center;gap:12px;border:1px solid #DDE6E4;border-radius:12px;padding:12px 14px">
+              <div style="flex:1;min-width:0"><b style="font-size:15px">معمل تحاليل</b>
+                <div style="font-size:12.5px;color:#5B706F">٨ ص – ١٠ م</div>
+              </div><input type="checkbox" checked="" aria-label="متاح">
+            </div>
+          </div>
+        </section>
+
+        <section
+          style="flex:1 1 380px;min-width:0;background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:22px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h2 style="margin:0;font-size:18px;font-weight:700">حجوزات واردة</h2><span
+              style="background:#6B4FA0;color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700">٥
+              جديدة</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="border:1px solid #DDE6E4;border-radius:12px;padding:14px">
+              <div style="display:flex;justify-content:space-between;font-size:14px"><b>[اسم المريض]</b><span
+                  style="color:#5B706F;font-size:12.5px">رنين على الركبة</span></div>
+              <div style="font-size:13px;color:#4A6261;margin:4px 0 10px">يريد اليوم ٤:٠٠ م — ملفه الطبي مرفق</div>
+              <div style="display:flex;gap:8px"><button type="button"
+                  style="background:#6B4FA0;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px;min-height:38px">تأكيد</button><button
+                  type="button"
+                  style="background:#fff;border:1px solid #CFDAD8;border-radius:8px;padding:8px 16px;font-size:13px;min-height:38px">اقتراح
+                  موعد آخر</button></div>
+            </div>
+            <div style="border:1px solid #DDE6E4;border-radius:12px;padding:14px">
+              <div style="display:flex;justify-content:space-between;font-size:14px"><b>[اسم المريض]</b><span
+                  style="color:#5B706F;font-size:12.5px">تحليل صورة دم</span></div>
+              <div style="font-size:13px;color:#4A6261;margin:4px 0 10px">يريد غدًا ٩:٠٠ ص</div>
+              <div style="display:flex;gap:8px"><button type="button"
+                  style="background:#6B4FA0;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px;min-height:38px">تأكيد</button><button
+                  type="button"
+                  style="background:#fff;border:1px solid #CFDAD8;border-radius:8px;padding:8px 16px;font-size:13px;min-height:38px">اقتراح
+                  موعد آخر</button></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+</body>
+
+</html>
