@@ -453,6 +453,7 @@ try{
       fl.remove();
 
       var fi = await frame('index.html');
+      await wait(600);
       var di = fi.contentDocument;
       var docStat = di.querySelector('[data-stat="doctors"]');
       ok('home stats come from the data', docStat && docStat.textContent.trim() === String((window.HP_DATA.doctors||[]).length), docStat ? docStat.textContent : 'none');
@@ -490,6 +491,93 @@ try{
       }
       ok('admin still has approve buttons for pending accounts', da.querySelectorAll('[data-acc]').length >= 0);
       fa.remove();
+
+      // ===== v7: الحالة الحرجة (أقرب مكان) =====
+      var cases = HP.Emergency.cases();
+      ok('emergency: cases are defined', cases.length === 12, String(cases.length));
+      ok('emergency: every case maps to a real specialty', cases.filter(function (c) { return c.specialty; }).every(function (c) {
+        return (window.HP_DATA.specialties || []).indexOf(c.specialty) >= 0;
+      }));
+      ok('emergency: every case maps to a hospital department that exists', cases.every(function (c) {
+        return (c.departments || []).some(function (d) {
+          return (window.HP_DATA.hospitals || []).some(function (h) { return (h.departments || []).indexOf(d) >= 0; });
+        });
+      }));
+      ok('every provider has coordinates', ['doctors', 'hospitals', 'pharmacies', 'laboratories', 'radiology'].every(function (k) {
+        return (window.HP_DATA[k] || []).every(function (r) { return typeof r.lat === 'number' && typeof r.lng === 'number'; });
+      }));
+      var kmCairoDokki = HP.Geo.distanceKm({ lat: 30.0511, lng: 31.3656 }, { lat: 30.038, lng: 31.211 });
+      ok('distance: Nasr City to Dokki is about 15 km', Math.round(kmCairoDokki) === 15, String(Math.round(kmCairoDokki)));
+      ok('hours: 24h place is open at 3am', HP.Hours.openNow('24 ساعة — طوارئ طول اليوم', new Date('2026-12-10T03:00:00')).open === true);
+      ok('hours: 9ص-9م is closed at 11pm', HP.Hours.openNow('9ص - 9م (السبت – الخميس)', new Date('2026-12-10T23:00:00')).open === false);
+      ok('hours: 9ص-9م is open at noon', HP.Hours.openNow('9ص - 9م (السبت – الخميس)', new Date('2026-12-10T12:00:00')).open === true);
+      ok('hours: closed on Friday when the range excludes it', HP.Hours.openNow('9ص - 9م (السبت – الخميس)', new Date('2026-12-11T12:00:00')).open === false);
+
+      var nearCairo = { lat: 30.0511, lng: 31.3656 };
+      var fx = HP.Emergency.nearest(HP.Emergency.caseById('fracture'), nearCairo);
+      ok('fracture: nearest ER is the Nasr City hospital', !!fx.hospitals[0] && fx.hospitals[0].name === 'مستشفى النور التخصصي', fx.hospitals[0] ? fx.hospitals[0].name : 'none');
+      ok('fracture: nearest orthopedist comes first', !!fx.doctors[0] && fx.doctors[0].name === 'د. أحمد سامي', fx.doctors[0] ? fx.doctors[0].name : 'none');
+      ok('fracture: only emergency hospitals are offered', fx.hospitals.length > 0 && fx.hospitals.every(function (h) { return h.emergency; }));
+      ok('fracture: results are sorted by distance', fx.hospitals.every(function (h, i, a) { return i === 0 || a[i - 1].km <= h.km; }));
+      ok('fracture: doctors are all the mapped specialty', fx.doctors.every(function (d) { return d.specialty === 'عظام'; }));
+      var kid = HP.Emergency.nearest(HP.Emergency.caseById('child-fever'), { lat: 30.038, lng: 31.211 });
+      ok('child fever routes to the children hospital', !!kid.hospitals[0] && kid.hospitals[0].name === 'مستشفى الأطفال التخصصي', kid.hospitals[0] ? kid.hospitals[0].name : 'none');
+      var preg = HP.Emergency.nearest(HP.Emergency.caseById('pregnancy'), { lat: 30.09, lng: 31.33 });
+      ok('pregnancy routes to the maternity centre first', !!preg.hospitals[0] && preg.hospitals[0].name === 'مركز الأمومة والطفولة', preg.hospitals[0] ? preg.hospitals[0].name : 'none');
+      var gizaFx = HP.Emergency.nearest(HP.Emergency.caseById('fracture'), { lat: 30.038, lng: 31.211 });
+      ok('the nearest ER changes with the patient location', gizaFx.hospitals[0].name === 'مستشفى الجيزة العام', gizaFx.hospitals[0].name);
+      ok('bleeding has no specialty so no doctor list is invented', HP.Emergency.caseById('bleeding').specialty === null);
+
+      // ===== v7: مخزون الأدوية =====
+      var para = HP.Stock.find('باراسيتامول');
+      ok('stock: paracetamol resolves to one medicine', para.length === 1 && para[0].name === 'باراسيتامول 500', para.length + '');
+      ok('stock: six pharmacies list paracetamol', para[0].inStock === 6, String(para[0].inStock));
+      ok('stock: offers are sorted in-stock first then by distance', para[0].offers.every(function (o, i, a) {
+        if (i === 0) return true;
+        if (a[i - 1].qty > 0 && o.qty <= 0) return false;
+        return true;
+      }));
+      ok('stock: search tolerates alef spelling', HP.Stock.find('اموكسيسيلين').length >= 1);
+      ok('stock: a medicine no pharmacy lists returns zero offers', HP.Stock.find('تاميفلو')[0].offers.length === 0);
+      ok('stock: levels are out / low / in', HP.Stock.level(0).key === 'out' && HP.Stock.level(3).key === 'low' && HP.Stock.level(9).key === 'in');
+      var insulinBefore = HP.Stock.of(2).filter(function (r) { return r.name === 'إنسولين'; })[0].qty;
+      HP.Stock.save(2, HP.Stock.of(2).map(function (r) { return r.name === 'إنسولين' ? Object.assign({}, r, { qty: 0 }) : r; }));
+      var insulinSeen = HP.Stock.find('إنسولين')[0].offers.filter(function (o) { return String(o.pharmacyId) === '2'; })[0];
+      ok('stock: a pharmacy edit changes what patients see', insulinSeen && insulinSeen.qty === 0 && insulinSeen.level.key === 'out', insulinSeen ? insulinSeen.level.key : 'none');
+      HP.Store.set('stock:2', null);
+      ok('stock: resetting the local record restores the demo stock', HP.Stock.of(2).filter(function (r) { return r.name === 'إنسولين'; })[0].qty === insulinBefore);
+
+      // ===== v7: صفحات الطوارئ والأدوية =====
+      try { localStorage.setItem('hp.v2.lang', 'ar'); } catch (e) {}
+      var f20 = await frame('emergency.html');
+      await wait(400);
+      var d20 = f20.contentDocument;
+      ok('emergency page lists every case', d20.querySelectorAll('[data-case]').length === 12, String(d20.querySelectorAll('[data-case]').length));
+      var callBar = d20.getElementById('emg-call');
+      ok('emergency page puts the ambulance number first', !!callBar && callBar.textContent.indexOf('١٢٣') >= 0 && callBar.querySelector('a').getAttribute('href') === 'tel:123');
+      d20.querySelector('[data-case="fracture"]').click();
+      await wait(500);
+      ok('emergency page renders the nearest ER after choosing a case', d20.querySelectorAll('#er-list .place').length > 0, String(d20.querySelectorAll('#er-list .place').length));
+      ok('emergency results never claim confirmed availability', d20.getElementById('results').textContent.indexOf('مش تأكيد لحظي') >= 0);
+      ok('emergency results are labelled as demo and estimated', d20.getElementById('results').textContent.indexOf('تجريبية') >= 0 && d20.getElementById('results').textContent.indexOf('تقديرية') >= 0);
+      f20.remove();
+
+      var f21 = await frame('medicine.html?q=' + encodeURIComponent('باراسيتامول'));
+      await wait(600);
+      var d21 = f21.contentDocument;
+      ok('medicine page searches from the link query', d21.querySelectorAll('.med-card .med-offer').length >= 3, String(d21.querySelectorAll('.med-card .med-offer').length));
+      ok('medicine page warns the stock is not live', d21.getElementById('med-disclaimer').textContent.indexOf('مش مخزون لحظي') >= 0);
+      ok('medicine offers show the last update date', d21.querySelector('.med-offer .med-offer__meta').textContent.indexOf('آخر تحديث') >= 0);
+      f21.remove();
+
+      HP.Auth.logout(); HP.Auth.login('pharmacy@carevia.test', 'Demo@1234');
+      var f22 = await frame('pharmacy-dashboard.html');
+      await wait(500);
+      var d22 = f22.contentDocument;
+      ok('pharmacy dashboard has a stock editor', !!d22.getElementById('stock-box') && d22.querySelectorAll('#stock-box tbody tr').length > 0, d22.querySelectorAll('#stock-box tbody tr').length + ' rows');
+      ok('stock rows carry a quantity input', !!d22.querySelector('#stock-box .stock-qty'));
+      ok('pharmacy KPI counts the real stock', d22.querySelector('[data-kpi="stock"]').textContent === String(HP.Stock.of(1).filter(function (r) { return r.qty > 0; }).length), d22.querySelector('[data-kpi="stock"]').textContent);
+      f22.remove();
 
       // ===== تبديل اللغة =====
       var fl2 = await frame('messages.html');

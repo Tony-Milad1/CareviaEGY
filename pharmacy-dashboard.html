@@ -32,12 +32,14 @@
     </button>
     <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
 <a href="index.html">الرئيسية</a>
+<a href="emergency.html">طوارئ</a>
 <a href="doctors.html">الأطباء</a>
 <a href="hospitals.html">المستشفيات</a>
 <a href="pharmacies.html">الصيدليات</a>
 <a href="laboratories.html">المعامل</a>
 <a href="radiology.html">الأشعة</a>
 <a href="search.html">بحث</a>
+<a href="medicine.html">الأدوية</a>
 <a href="messages.html">الرسائل</a>
     </nav>
     <div class="header-actions">
@@ -66,7 +68,7 @@
       </div>
     </div>
 
-    <div class="kpis"><div class="kpi"><b data-kpi="pending">12</b><span>روشتة واردة</span></div><div class="kpi"><b>5</b><span>طلب توصيل</span></div><div class="kpi"><b>318</b><span>صنف متوفر</span></div><div class="kpi"><b>4</b><span>أصناف ناقصة</span></div></div>
+    <div class="kpis"><div class="kpi"><b data-kpi="today">0</b><span>حجز النهاردة</span></div><div class="kpi"><b data-kpi="pending">0</b><span>طلبات مستنية</span></div><div class="kpi"><b data-kpi="stock">0</b><span>صنف متوفر</span></div><div class="kpi"><b data-kpi="stockLow">0</b><span>أصناف ناقصة</span></div></div>
 
     <div class="block">
       <h2>روشتات واردة</h2>
@@ -78,6 +80,12 @@
       </div>
     </div>
 
+
+    <div class="block" id="stock-block">
+      <h2>المخزون</h2>
+      <p class="small muted">الأصناف اللي بتسجّلها هنا هي اللي المرضى بيشوفوها في صفحة "دواؤك — مين عنده؟". السجل ده محلي على النسخة التجريبية ومش مربوط بمخزون حقيقي.</p>
+      <div id="stock-box"></div>
+    </div>
 
     <div class="block">
       <h2>مواعيد العمل</h2>
@@ -150,5 +158,6 @@
 
 <div class="toast-stack" aria-live="polite"></div>
 <script src="js/provider-tools.js" defer></script>
+<script src="js/pharmacy-stock.js" defer></script>
 </body>
 </html>
