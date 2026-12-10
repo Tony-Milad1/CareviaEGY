@@ -1,355 +1,154 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>تسجيل دكتور | اسم المنصة</title>
+  <meta name="description" content="بياناتك المهنية ورقم القيد ومستنداتك، وحسابك بيتوثّق قبل ما يظهر للمرضى.">
+  <meta name="theme-color" content="#0B6E6E">
+  <title>تسجيل طبيب | CareviaEGT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lang.css">
+  <link rel="stylesheet" href="css/register.css">
+  <link rel="stylesheet" href="css/register-doctor.css">
+  <script src="data/demo-data.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/remote.js" defer></script>
+  <script src="js/remote-bridge.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/register.js" defer></script>
 </head>
-
 <body class="role-doctor">
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
 
-  <div class="app">
-
-    <header style="background:#fff;border-bottom:1px solid #DDE6E4">
-      <div
-        style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
-        <a href="index.html" style="display:flex;align-items:center;gap:10px">
-          <div
-            style="width:36px;height:36px;border-radius:10px;background:#0B6E6E;display:flex;align-items:center;justify-content:center">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"
-              stroke-linecap="round" aria-hidden="true">
-              <path d="M12 4v16M4 12h16"></path>
-            </svg></div>
-          <span style="font-size:18px;font-weight:700">اسم المنصة</span>
-        </a>
-        <a href="index.html" style="font-size:14px;color:#5B706F">تغيير نوع الحساب</a>
-      </div>
-    </header>
-
-    <div style="max-width:1200px;margin:0 auto;padding:32px 24px 56px">
-      <div style="margin-bottom:24px">
-        <span
-          style="display:inline-block;background:#E6EEF8;color:#2B5FA8;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px">حساب
-          دكتور</span>
-        <h1 style="margin:12px 0 6px;font-size:32px;font-weight:700">أنشئ ملفك المهني</h1>
-        <p style="margin:0;font-size:16px;color:#5B706F">سيظهر حسابك للمرضى بعد مراجعة مستندات التوثيق.</p>
-      </div>
-
-      <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
-
-        <aside
-          style="flex:1 1 280px;min-width:0;max-width:340px;background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px">
-          <div style="font-weight:700;font-size:16px">خطوات التسجيل</div>
-          <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15px">
-            <li style="display:flex;align-items:center;gap:12px"><span
-                style="width:28px;height:28px;border-radius:50%;background:#2B5FA8;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">١</span><b>البيانات
-                الشخصية</b></li>
-            <li style="display:flex;align-items:center;gap:12px;color:#5B706F"><span
-                style="width:28px;height:28px;border-radius:50%;border:1.5px solid #CFDAD8;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">٢</span>البيانات
-              المهنية</li>
-            <li style="display:flex;align-items:center;gap:12px;color:#5B706F"><span
-                style="width:28px;height:28px;border-radius:50%;border:1.5px solid #CFDAD8;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">٣</span>مستندات
-              التوثيق</li>
-            <li style="display:flex;align-items:center;gap:12px;color:#5B706F"><span
-                style="width:28px;height:28px;border-radius:50%;border:1.5px solid #CFDAD8;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">٤</span>العيادات
-              والمواقع</li>
-            <li style="display:flex;align-items:center;gap:12px;color:#5B706F"><span
-                style="width:28px;height:28px;border-radius:50%;border:1.5px solid #CFDAD8;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">٥</span>المواعيد
-            </li>
-            <li style="display:flex;align-items:center;gap:12px;color:#5B706F"><span
-                style="width:28px;height:28px;border-radius:50%;border:1.5px solid #CFDAD8;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">٦</span>الخدمات
-              والنبذة</li>
-          </ol>
-          <div style="background:#E6EEF8;border-radius:12px;padding:14px;font-size:13px;line-height:1.7;color:#1E4678">
-            بعد الإرسال تصلك رسالة على الموبايل والواتساب عند تفعيل الحساب أو إذا احتجنا مستندًا إضافيًا.</div>
-        </aside>
-
-        <main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
-
-          <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:26px">
-            <h2 style="margin:0 0 20px;font-size:20px;font-weight:700">١. البيانات الشخصية</h2>
-            <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end">
-              <div style="flex:1 1 100%;display:flex;align-items:center;gap:16px">
-                <div
-                  style="width:84px;height:84px;border-radius:50%;background:#E6EEF8;border:1.5px dashed #2B5FA8;flex:none">
-                </div>
-                <div>
-                  <div style="font-weight:600;font-size:15px">صورتك الشخصية</div>
-                  <div style="font-size:13px;color:#5B706F;margin:2px 0 8px">تظهر للمرضى، يفضّل صورة رسمية واضحة</div>
-                  <button type="button"
-                    style="background:#fff;border:1px solid #2B5FA8;color:#2B5FA8;border-radius:10px;padding:8px 14px;font-weight:600;min-height:40px">رفع
-                    صورة</button>
-                </div>
-              </div>
-              <label
-                style="flex:1 1 100%;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">الاسم
-                الكامل *<input type="text" placeholder="كما في ترخيص مزاولة المهنة"></label>
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">الرقم
-                القومي *<input type="text" inputmode="numeric" maxlength="14"></label>
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">رقم
-                الموبايل *<input type="tel"></label>
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">رقم
-                الواتساب<input type="tel"></label>
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">البريد
-                الإلكتروني *<input type="email"></label>
-            </div>
-          </section>
-
-          <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:26px">
-            <h2 style="margin:0 0 20px;font-size:20px;font-weight:700">٢. البيانات المهنية</h2>
-            <div style="display:flex;flex-wrap:wrap;gap:16px">
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">التخصص
-                الرئيسي *<select>
-                  <option>اختر التخصص</option>
-                  <option>عظام</option>
-                  <option>باطنة</option>
-                  <option>أطفال</option>
-                  <option>نساء وتوليد</option>
-                  <option>قلب</option>
-                  <option>جلدية</option>
-                  <option>أنف وأذن وحنجرة</option>
-                  <option>عيون</option>
-                  <option>أسنان</option>
-                </select></label>
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">التخصص
-                الدقيق<input type="text" placeholder="مثال: مفاصل وعمود فقري"></label>
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">الدرجة
-                العلمية *<select>
-                  <option>بكالوريوس</option>
-                  <option>ماجستير</option>
-                  <option>دكتوراه</option>
-                  <option>زمالة</option>
-                </select></label>
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">سنوات
-                الخبرة<input type="number" min="0"></label>
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">رقم
-                القيد بنقابة الأطباء *<input type="text"></label>
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">جهة
-                التخرج<input type="text"></label>
-            </div>
-          </section>
-
-          <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:26px">
-            <h2 style="margin:0 0 6px;font-size:20px;font-weight:700">٣. مستندات التوثيق</h2>
-            <p style="margin:0 0 20px;font-size:14px;color:#5B706F">تُستخدم للتحقق فقط ولا تظهر للمرضى.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:14px">
-              <div
-                style="flex:1 1 240px;border:1.5px dashed #8FA9CC;border-radius:14px;background:#F0F5FB;padding:20px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2B5FA8" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path>
-                </svg>
-                <b style="font-size:15px">كارنيه النقابة ساري *</b>
-                <button type="button"
-                  style="background:#fff;border:1px solid #2B5FA8;color:#2B5FA8;border-radius:10px;padding:8px 14px;font-weight:600;min-height:40px">اختيار
-                  ملف</button>
-              </div>
-              <div
-                style="flex:1 1 240px;border:1.5px dashed #8FA9CC;border-radius:14px;background:#F0F5FB;padding:20px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2B5FA8" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path>
-                </svg>
-                <b style="font-size:15px">ترخيص مزاولة المهنة *</b>
-                <button type="button"
-                  style="background:#fff;border:1px solid #2B5FA8;color:#2B5FA8;border-radius:10px;padding:8px 14px;font-weight:600;min-height:40px">اختيار
-                  ملف</button>
-              </div>
-              <div
-                style="flex:1 1 240px;border:1.5px dashed #8FA9CC;border-radius:14px;background:#F0F5FB;padding:20px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2B5FA8" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path>
-                </svg>
-                <b style="font-size:15px">صورة البطاقة (وجه وظهر) *</b>
-                <button type="button"
-                  style="background:#fff;border:1px solid #2B5FA8;color:#2B5FA8;border-radius:10px;padding:8px 14px;font-weight:600;min-height:40px">اختيار
-                  ملف</button>
-              </div>
-              <div
-                style="flex:1 1 240px;border:1.5px dashed #8FA9CC;border-radius:14px;background:#F0F5FB;padding:20px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2B5FA8" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path>
-                </svg>
-                <b style="font-size:15px">شهادات علمية وتخصص</b>
-                <button type="button"
-                  style="background:#fff;border:1px solid #2B5FA8;color:#2B5FA8;border-radius:10px;padding:8px 14px;font-weight:600;min-height:40px">اختيار
-                  ملفات</button>
-              </div>
-            </div>
-          </section>
-
-          <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:26px">
-            <h2 style="margin:0 0 20px;font-size:20px;font-weight:700">٤. العيادات ومكان العمل</h2>
-            <div style="border:1px solid #DDE6E4;border-radius:14px;padding:20px;background:#FBFCFC">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><b
-                  style="font-size:16px">العيادة ١</b><button type="button"
-                  style="background:none;border:0;color:#B3392B;font-size:14px;min-height:40px">حذف</button></div>
-              <div style="display:flex;flex-wrap:wrap;gap:16px">
-                <label
-                  style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">اسم
-                  العيادة *<input type="text"></label>
-                <label
-                  style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">رقم
-                  تليفون العيادة<input type="tel"></label>
-                <label
-                  style="flex:1 1 180px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">المحافظة
-                  *<select>
-                    <option>اختر</option>
-                  </select></label>
-                <label
-                  style="flex:1 1 180px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">المدينة
-                  *<select>
-                    <option>اختر</option>
-                  </select></label>
-                <label
-                  style="flex:1 1 100%;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">العنوان
-                  بالتفصيل *<input type="text"></label>
-                <label
-                  style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">سعر
-                  الكشف (جنيه) *<input type="number" min="0"></label>
-                <label
-                  style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">سعر
-                  إعادة الكشف<input type="number" min="0"></label>
-              </div>
-              <div
-                style="margin-top:16px;border:1.5px dashed #8FA9CC;border-radius:12px;background:#F0F5FB;min-height:140px;display:flex;align-items:center;justify-content:center;gap:10px;color:#4A6261;font-size:14px;text-align:center;padding:16px">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B5FA8" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path>
-                  <circle cx="12" cy="10" r="2.5"></circle>
-                </svg>
-                [خريطة لتحديد موقع العيادة بدقة]
-              </div>
-            </div>
-            <button type="button"
-              style="margin-top:14px;background:#fff;border:1.5px dashed #2B5FA8;color:#2B5FA8;border-radius:12px;padding:12px 20px;font-weight:600;min-height:46px;width:100%">+
-              إضافة عيادة أخرى</button>
-            <label
-              style="margin-top:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">أعمل
-              أيضًا في مستشفى (اختياري)<select>
-                <option>ابحث عن المستشفى واربط حسابك به</option>
-              </select></label>
-          </section>
-
-          <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:26px">
-            <h2 style="margin:0 0 6px;font-size:20px;font-weight:700">٥. مواعيد الكشف</h2>
-            <p style="margin:0 0 20px;font-size:14px;color:#5B706F">حدد أيام وساعات العمل للعيادة ١، وسيحجز المرضى
-              داخلها فقط.</p>
-            <div style="display:flex;flex-direction:column;gap:10px">
-              <div
-                style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;border:1px solid #DDE6E4;border-radius:12px;padding:10px 14px">
-                <label style="flex:0 0 110px;display:flex;align-items:center;gap:10px;font-weight:600"><input
-                    type="checkbox" checked="">السبت</label><span style="font-size:13px;color:#5B706F">من</span><input
-                  type="time" value="17:00" style="width:130px"><span
-                  style="font-size:13px;color:#5B706F">إلى</span><input type="time" value="21:00" style="width:130px">
-              </div>
-              <div
-                style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;border:1px solid #DDE6E4;border-radius:12px;padding:10px 14px">
-                <label style="flex:0 0 110px;display:flex;align-items:center;gap:10px;font-weight:600"><input
-                    type="checkbox" checked="">الأحد</label><span style="font-size:13px;color:#5B706F">من</span><input
-                  type="time" value="17:00" style="width:130px"><span
-                  style="font-size:13px;color:#5B706F">إلى</span><input type="time" value="21:00" style="width:130px">
-              </div>
-              <div
-                style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;border:1px solid #DDE6E4;border-radius:12px;padding:10px 14px">
-                <label style="flex:0 0 110px;display:flex;align-items:center;gap:10px;font-weight:600"><input
-                    type="checkbox">الاثنين</label><span style="font-size:13px;color:#9AA9A8">لا يوجد كشف</span></div>
-              <div
-                style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;border:1px solid #DDE6E4;border-radius:12px;padding:10px 14px">
-                <label style="flex:0 0 110px;display:flex;align-items:center;gap:10px;font-weight:600"><input
-                    type="checkbox" checked="">الثلاثاء</label><span
-                  style="font-size:13px;color:#5B706F">من</span><input type="time" value="16:00"
-                  style="width:130px"><span style="font-size:13px;color:#5B706F">إلى</span><input type="time"
-                  value="20:00" style="width:130px"></div>
-              <div
-                style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;border:1px solid #DDE6E4;border-radius:12px;padding:10px 14px">
-                <label style="flex:0 0 110px;display:flex;align-items:center;gap:10px;font-weight:600"><input
-                    type="checkbox">الأربعاء</label><span style="font-size:13px;color:#9AA9A8">لا يوجد كشف</span></div>
-              <div
-                style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;border:1px solid #DDE6E4;border-radius:12px;padding:10px 14px">
-                <label style="flex:0 0 110px;display:flex;align-items:center;gap:10px;font-weight:600"><input
-                    type="checkbox" checked="">الخميس</label><span style="font-size:13px;color:#5B706F">من</span><input
-                  type="time" value="16:00" style="width:130px"><span
-                  style="font-size:13px;color:#5B706F">إلى</span><input type="time" value="20:00" style="width:130px">
-              </div>
-              <div
-                style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;border:1px solid #DDE6E4;border-radius:12px;padding:10px 14px">
-                <label style="flex:0 0 110px;display:flex;align-items:center;gap:10px;font-weight:600"><input
-                    type="checkbox">الجمعة</label><span style="font-size:13px;color:#9AA9A8">لا يوجد كشف</span></div>
-            </div>
-            <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:16px">
-              <label
-                style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">مدة
-                الكشف الواحد<select>
-                  <option>١٥ دقيقة</option>
-                  <option>٢٠ دقيقة</option>
-                  <option>٣٠ دقيقة</option>
-                </select></label>
-              <label
-                style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">نظام
-                الحجز<select>
-                  <option>بحجز مسبق بموعد</option>
-                  <option>بالدور (كشف بالأولوية)</option>
-                </select></label>
-            </div>
-          </section>
-
-          <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:26px">
-            <h2 style="margin:0 0 20px;font-size:20px;font-weight:700">٦. الخدمات والنبذة</h2>
-            <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px">
-              <label
-                style="display:flex;align-items:center;gap:12px;border:1px solid #CFDAD8;border-radius:12px;padding:14px;font-size:15px"><input
-                  type="checkbox" checked=""><span><b>استشارة أونلاين</b> <span
-                    style="font-size:13px;color:#5B706F">(رسائل / صوت / فيديو)</span></span></label>
-              <label
-                style="display:flex;align-items:center;gap:12px;border:1px solid #CFDAD8;border-radius:12px;padding:14px;font-size:15px"><input
-                  type="checkbox"><span><b>زيارة منزلية</b></span></label>
-              <label
-                style="display:flex;align-items:center;gap:12px;border:1px solid #CFDAD8;border-radius:12px;padding:14px;font-size:15px"><input
-                  type="checkbox" checked=""><span><b>متابعة المرضى بعد الكشف</b> <span
-                    style="font-size:13px;color:#5B706F">(تذكير أدوية وقياسات)</span></span></label>
-            </div>
-            <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">نبذة تعريفية تظهر
-              للمرضى<textarea placeholder="خبرتك، مجال اهتمامك، وما يميزك"></textarea></label>
-            <label
-              style="margin-top:18px;display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.7"><input
-                type="checkbox" style="margin-top:4px">أقر بصحة البيانات والمستندات، وأوافق على <u>شروط الاستخدام</u>
-              و<u>ميثاق الخصوصية الطبية</u>.</label>
-          </section>
-
-          <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
-            <button type="button"
-              style="background:#fff;border:1px solid #CFDAD8;border-radius:12px;padding:14px 24px;font-weight:600;min-height:48px">حفظ
-              كمسودة</button>
-            <a href="doctor-dashboard.html"
-              style="background:#2B5FA8;color:#fff;border-radius:12px;padding:14px 36px;font-weight:700;font-size:16px;min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center">إرسال
-              للمراجعة</a>
-          </div>
-
-        </main>
-      </div>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>CareviaEGT</span></a>
+    <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
+<a href="index.html">الرئيسية</a>
+<a href="doctors.html">الأطباء</a>
+<a href="hospitals.html">المستشفيات</a>
+<a href="pharmacies.html">الصيدليات</a>
+<a href="laboratories.html">المعامل</a>
+<a href="radiology.html">الأشعة</a>
+<a href="search.html">بحث</a>
+<a href="messages.html">الرسائل</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="notifications.html" data-bell data-bell-target="notifications.html" aria-label="الإشعارات">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <span class="icon-btn__badge" data-bell-count hidden>0</span>
+      </a>
+      <a class="btn btn--outline btn--sm" href="login.html" data-auth="out">تسجيل الدخول</a>
+      <a class="btn btn--sm" href="patient.html" data-auth="in" hidden><span data-user-name>حسابي</span></a>
     </div>
   </div>
+</header>
 
+
+  <main id="main">
+  <div class="container auth">
+    <div class="auth__card">
+      <span class="auth__role">طبيب</span>
+      <h1>أنشئ ملفك المهني</h1>
+      <p class="sub">بياناتك المهنية ورقم القيد ومستنداتك، وحسابك بيتوثّق قبل ما يظهر للمرضى.</p>
+      <form id="register-form" novalidate data-fixed-role="doctor">
+        <div class="field">
+          <label>نوع الحساب</label>
+          <div class="role-fixed"><b>طبيب</b><a href="register.html">تغيير نوع الحساب</a></div>
+          <input type="hidden" name="role" value="doctor">
+          <span class="form-note" id="role-note">هتسجّل كـطبيب.</span>
+          <span class="field__error" data-err="role" hidden>نوع الحساب غير معروف.</span>
+        </div>
+        <div class="patient-only" id="patient-fields"></div>
+        <div class="doctor-only is-on" id="doctor-fields">
+<section class="step"><h2 class="step__title"><span class="step__num">١</span> البيانات الشخصية</h2><div class="step__body"><div class="field"><label for="full-name">الاسم بالكامل *</label><input id="full-name" name="full-name" type="text" autocomplete="name" placeholder="محمد أحمد علي"><span class="field__error" data-err="name" hidden>اكتب الاسم (٣ حروف على الأقل).</span></div><div class="grid-2"><div class="field"><label for="email">البريد الإلكتروني *</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"><span class="field__error" data-err="email" hidden>بريد غير صحيح أو مسجّل بالفعل.</span></div><div class="field"><label for="phone">رقم الموبايل *</label><input id="phone" name="phone" type="text" autocomplete="tel" placeholder="01012345678"><span class="field__error" data-err="phone" hidden>رقم غير صحيح، ١١ رقم يبدأ بـ 01.</span></div></div><div class="grid-2"><div class="field"><label for="password">كلمة المرور *</label><input id="password" name="password" type="password" autocomplete="new-password" placeholder="٦ أحرف على الأقل"><span class="field__error" data-err="password" hidden>٦ أحرف على الأقل.</span></div><div class="field"><label for="password2">تأكيد كلمة المرور *</label><input id="password2" name="password2" type="password" autocomplete="new-password" placeholder="اكتبها تاني"><span class="field__error" data-err="password2" hidden>كلمتين المرور مش متطابقين.</span></div></div><div class="grid-2"><div class="field"><label for="national-id">الرقم القومي</label><input id="national-id" name="national-id" type="text" placeholder="اختياري — للتوثيق"></div><div class="field"><label for="dob">تاريخ الميلاد</label><input id="dob" name="dob" type="date" placeholder=""></div></div></div></section>
+<section class="step"><h2 class="step__title"><span class="step__num">٢</span> البيانات المهنية</h2><div class="step__body"><div class="grid-2"><div class="field"><label for="specialty">التخصص الرئيسي *</label><select id="specialty" name="specialty">
+                <option value="">اختر التخصص</option>
+                <option>عظام</option><option>باطنة</option><option>أطفال</option>
+                <option>نساء وتوليد</option><option>قلب</option><option>جلدية</option>
+                <option>أنف وأذن وحنجرة</option><option>عيون</option><option>أسنان</option>
+              </select><span class="field__error" data-err="specialty" hidden>اختر التخصص.</span></div><div class="field"><label for="syndicate">رقم القيد بالنقابة *</label><input id="syndicate" name="syndicate" type="text" placeholder="123456"><span class="field__error" data-err="syndicate" hidden>اكتب رقم القيد.</span></div></div><div class="grid-2"><div class="field"><label for="license">رقم ترخيص مزاولة المهنة</label><input id="license" name="license" type="text" placeholder="اختياري"></div><div class="field"><label for="experience">سنوات الخبرة</label><select id="experience" name="experience"><option value="">اختر</option><option>أقل من ٣ سنوات</option><option>٣ – ٥ سنوات</option><option>٥ – ١٠ سنوات</option><option>أكتر من ١٠ سنوات</option></select></div></div></div></section>
+<section class="step"><h2 class="step__title"><span class="step__num">٣</span> مستندات التوثيق</h2><div class="step__body"><div class="grid-2"><div class="file-field"><label for="doc-syndicate">كارنيه النقابة</label><input id="doc-syndicate" name="doc-syndicate" type="file" accept="image/*,application/pdf"><small>صورة واضحة للكارنيه.</small></div><div class="file-field"><label for="doc-license">ترخيص مزاولة المهنة</label><input id="doc-license" name="doc-license" type="file" accept="image/*,application/pdf"><small>صورة أو PDF.</small></div></div><div class="file-field"><label for="doc-degree">شهادة التخصص أو الماجستير</label><input id="doc-degree" name="doc-degree" type="file" accept="image/*,application/pdf"><small>اختياري — بتزيد ثقة المرضى.</small></div></div></section>
+<section class="step"><h2 class="step__title"><span class="step__num">٤</span> العيادات ومكان العمل</h2><div class="step__body"><div class="grid-2"><div class="field"><label for="clinic-name">اسم العيادة *</label><input id="clinic-name" name="clinic-name" type="text" placeholder="عيادة د. …"><span class="field__error" data-err="clinicName" hidden>اكتب اسم العيادة.</span></div><div class="field"><label for="hospital">مستشفى أو مركز تابع له</label><input id="hospital" name="hospital" type="text" placeholder="اختياري"></div></div><div class="grid-2"><div class="field"><label for="governorate">المحافظة</label><select id="governorate" name="governorate">
+                <option value="">اختر المحافظة</option>
+                <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option>
+                <option>الغربية</option><option>الدقهلية</option><option>الشرقية</option>
+                <option>المنوفية</option><option>أسيوط</option><option>أسوان</option><option>البحر الأحمر</option>
+              </select></div><div class="field"><label for="facility-address">عنوان العيادة بالتفصيل *</label><input id="facility-address" name="facility-address" type="text" placeholder="الشارع، رقم العمارة، الدور"><span class="field__error" data-err="facilityAddress" hidden>اكتب العنوان.</span></div></div></div></section>
+<section class="step"><h2 class="step__title"><span class="step__num">٥</span> مواعيد الكشف</h2><div class="step__body"><div class="field"><label>أيام الكشف</label><div class="check-grid"><label class="check-opt"><input type="checkbox" name="clinic-days" value="sat"> السبت</label><label class="check-opt"><input type="checkbox" name="clinic-days" value="sun"> الأحد</label><label class="check-opt"><input type="checkbox" name="clinic-days" value="mon"> الاثنين</label><label class="check-opt"><input type="checkbox" name="clinic-days" value="tue"> الثلاثاء</label><label class="check-opt"><input type="checkbox" name="clinic-days" value="wed"> الأربعاء</label><label class="check-opt"><input type="checkbox" name="clinic-days" value="thu"> الخميس</label><label class="check-opt"><input type="checkbox" name="clinic-days" value="fri"> الجمعة</label></div></div><div class="grid-2"><div class="field"><label for="clinic-from">من الساعة</label><input id="clinic-from" name="clinic-from" type="time" placeholder=""></div><div class="field"><label for="clinic-to">إلى الساعة</label><input id="clinic-to" name="clinic-to" type="time" placeholder=""></div></div><div class="field"><label for="exam-price">سعر الكشف (جنيه) *</label><input id="exam-price" name="exam-price" type="number" placeholder="150"><span class="field__error" data-err="examPrice" hidden>اكتب سعر الكشف.</span></div></div></section>
+<section class="step"><h2 class="step__title"><span class="step__num">٦</span> الخدمات والنبذة</h2><div class="step__body"><div class="field"><label>الخدمات اللي بتقدمها</label><div class="check-grid"><label class="check-opt"><input type="checkbox" name="services" value="clinic"> كشف في العيادة</label><label class="check-opt"><input type="checkbox" name="services" value="online"> استشارة أونلاين</label><label class="check-opt"><input type="checkbox" name="services" value="follow"> متابعة بعد الكشف</label><label class="check-opt"><input type="checkbox" name="services" value="home"> زيارة منزلية</label><label class="check-opt"><input type="checkbox" name="services" value="tele"> قراءة تحاليل وأشعة</label></div></div><div class="field"><label for="bio">نبذة قصيرة عنك</label><textarea id="bio" name="bio" rows="4" placeholder="خبرتك، الحالات اللي بتعالجها، وأسلوبك مع المريض."></textarea></div><div class="field"><label class="row" style="gap:10px;align-items:flex-start;font-size:14px"><input id="terms" name="terms" type="checkbox" style="width:auto;margin-top:4px"><span>أوافق على <a href="terms.html">الشروط والأحكام</a> و<a href="privacy.html">سياسة الخصوصية</a>.</span></label><span class="field__error" data-err="terms" id="terms-error" hidden>لازم توافق على الشروط.</span></div></div></section></div>
+        <div class="facility-only" id="facility-fields"></div>
+        <div class="admin-only" id="admin-fields"></div>
+        <button class="btn w-full" type="submit">إنشاء الحساب</button>
+        <p class="form-note">البيانات بتتخزن على جهازك في النسخة التجريبية، والصفحة دي بتعمل حساب طبيب بس.</p>
+        <p class="small">عندك حساب طبيب؟ <a href="login-doctor.html">ادخل من هنا</a> · <a href="register.html">نوع حساب تاني</a></p>
+      </form>
+    </div>
+    <aside class="auth__side">
+      <h2>أنشئ ملفك المهني</h2>
+      <ul>
+          <li>تظهر للمرضى بعد مراجعة رقم القيد والترخيص</li>
+          <li>تحدد أيام وساعات الكشف وسعر الكشف</li>
+          <li>تستقبل طلبات الحجز وتقبلها أو تعدلها</li>
+          <li>ملف المريض بيظهرلك بإذنه بس</li></ul>
+      <p class="small mt-4">حساب تجريبي: <code style="direction:ltr">doctor@carevia.test</code> — كلمة المرور <code style="direction:ltr">Demo@1234</code></p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>CareviaEGT</span></a>
+        <p class="mt-3 small">منصة رعاية صحية تجمع المريض والطبيب والمستشفى والصيدلية والمعمل ومركز الأشعة في مكان واحد، وتحفظ الملف الطبي بشكل منظم وآمن.</p>
+      </div>
+      <div>
+        <h3>الخدمات</h3>
+        <ul>
+          <li><a href="doctors.html">حجز طبيب</a></li>
+          <li><a href="hospitals.html">المستشفيات</a></li>
+          <li><a href="pharmacies.html">الصيدليات</a></li>
+          <li><a href="laboratories.html">معامل التحاليل</a></li>
+          <li><a href="radiology.html">مراكز الأشعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>حسابي</h3>
+        <ul>
+          <li><a href="login.html">تسجيل الدخول</a></li>
+          <li><a href="register.html">إنشاء حساب</a></li>
+          <li><a href="patient.html">لوحة المريض</a></li>
+          <li><a href="notifications.html">الإشعارات</a></li>
+          <li><a href="favorites.html">المفضلة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>المنصة</h3>
+        <ul>
+          <li><a href="about.html">عن المنصة</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="help.html">المساعدة والأسئلة الشائعة</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="terms.html">الشروط والأحكام</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© 2026 CareviaEGT — مشروع تجريبي.</span>
+      <span>⚠ جميع البيانات والأسماء والأسعار في هذا الموقع تجريبية (Demo Data) وليست بيانات مرضى حقيقية.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-stack" aria-live="polite"></div>
 </body>
-
 </html>

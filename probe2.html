@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><body>
+<iframe id="f" style="width:375px;height:900px;border:0"></iframe>
+<script>
+const cases=[['patient.html','patient@carevia.test'],['doctor-dashboard.html','doctor@carevia.test'],['admin-dashboard.html','admin@carevia.test'],['hospital-dashboard.html','hospital@carevia.test'],['pharmacy-dashboard.html','pharmacy@carevia.test'],['laboratory-dashboard.html','lab@carevia.test'],['radiology-dashboard.html','radiology@carevia.test']];
+const f=document.getElementById('f');let i=0;const res=[];
+function measure(tag){const d=f.contentDocument;const w=d.documentElement.scrollWidth;const bad=[];
+ d.querySelectorAll('body *').forEach(el=>{const r=el.getBoundingClientRect();if(r.width>379){const c=(el.className&&el.className.toString().slice(0,30))||'';if(bad.length<5)bad.push(el.tagName+'.'+c+'='+Math.round(r.width));}});
+ res.push(tag+':doc='+w+(bad.length?' OFF['+bad.join(',')+']':' ok'));}
+function step(){ if(i>=cases.length){document.body.setAttribute('data-probe',res.join(' || '));return;}
+ const [page,email]=cases[i++];
+ f.onload=()=>{ const d=f.contentDocument,w=f.contentWindow;
+  try{ w.HP.Auth.logout(); w.HP.Auth.login(email,'Demo@1234'); }catch(e){ res.push(page+':LOGINERR '+e.message); }
+  setTimeout(()=>{ try{
+     const btns=[...d.querySelectorAll('.dash__nav button')];
+     if(!btns.length){ measure(page+' (no-nav)'); setTimeout(step,200); return; }
+     let j=0;
+     function nextPanel(){ if(j>=btns.length){ measure(page+' all-panels'); setTimeout(step,200); return;} btns[j++].click(); setTimeout(nextPanel,120); }
+     nextPanel();
+   }catch(e){ res.push(page+':ERR '+e.message); setTimeout(step,200);} },400);
+ };
+ f.src=page;
+}
+step();
+</script></body>

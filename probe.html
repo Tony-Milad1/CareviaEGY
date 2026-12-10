@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><body>
+<iframe id="f" style="width:375px;height:900px;border:0"></iframe>
+<script>
+const pages=['patient.html','doctor-dashboard.html','admin-dashboard.html','hospital-dashboard.html','pharmacy-dashboard.html','laboratory-dashboard.html','radiology-dashboard.html'];
+const f=document.getElementById('f');let i=0;const res=[];
+function next(){ if(i>=pages.length){document.body.setAttribute('data-probe',res.join(' || '));return;}
+ const p=pages[i++]; f.src=p;
+ f.onload=()=>{ try{ const d=f.contentDocument; const out=[p+':doc='+d.documentElement.scrollWidth];
+  d.querySelectorAll('body *').forEach(el=>{const w=Math.round(el.getBoundingClientRect().width); if(w>379){const c=(el.className&&el.className.toString().slice(0,40))||''; out.push(el.tagName+'.'+c+'='+w);} });
+  res.push(out.slice(0,8).join(' , ')); }catch(e){res.push(p+':ERR '+e.message);} setTimeout(next,300); };
+}
+next();
+</script></body>

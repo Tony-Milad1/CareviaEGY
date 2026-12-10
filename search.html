@@ -1,202 +1,135 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>نتائج البحث | اسم المنصة</title>
+  <meta name="description" content="ابحث في كل المنصة: أطباء، مستشفيات، صيدليات، معامل، ومراكز أشعة.">
+  <meta name="theme-color" content="#0B6E6E">
+  <title>بحث | CareviaEGT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lang.css">
+  <link rel="stylesheet" href="css/doctors.css">
+  <script src="data/demo-data.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/remote.js" defer></script>
+  <script src="js/remote-bridge.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/search.js" defer></script>
 </head>
+<body class="role-doctor">
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
 
-<body class="role-patient">
-
-  <div class="app">
-
-    <header style="background:#fff;border-bottom:1px solid #DDE6E4">
-      <div
-        style="max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
-        <a href="patient-home.html" style="display:flex;align-items:center;gap:10px">
-          <div
-            style="width:36px;height:36px;border-radius:10px;background:#0B6E6E;display:flex;align-items:center;justify-content:center">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"
-              stroke-linecap="round" aria-hidden="true">
-              <path d="M12 4v16M4 12h16"></path>
-            </svg></div>
-          <span style="font-size:18px;font-weight:700">اسم المنصة</span>
-        </a>
-        <div
-          style="flex:1 1 360px;min-width:0;display:flex;align-items:center;gap:10px;background:#F5F8F7;border:1px solid #CFDAD8;border-radius:12px;padding:0 14px">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B706F" stroke-width="2"
-            stroke-linecap="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="M20 20l-4-4"></path>
-          </svg>
-          <input type="search" aria-label="بحث" value="دكتور عظام" style="border:0;background:transparent;outline:0">
-        </div>
-        <div style="font-size:14px;color:#4A6261">قريب من: <b>[الحي، المدينة]</b></div>
-      </div>
-    </header>
-
-    <div style="max-width:1240px;margin:0 auto;padding:20px 24px 56px">
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;font-size:14px">
-        <button type="button"
-          style="background:#0B6E6E;color:#fff;border:0;border-radius:999px;padding:8px 18px;font-weight:700;min-height:40px">أطباء</button>
-        <button type="button"
-          style="background:#fff;border:1px solid #CFDAD8;border-radius:999px;padding:8px 18px;min-height:40px">مستشفيات</button>
-        <button type="button"
-          style="background:#fff;border:1px solid #CFDAD8;border-radius:999px;padding:8px 18px;min-height:40px">صيدليات</button>
-        <button type="button"
-          style="background:#fff;border:1px solid #CFDAD8;border-radius:999px;padding:8px 18px;min-height:40px">أشعة
-          وتحاليل</button>
-        <button type="button"
-          style="background:#fff;border:1px solid #CFDAD8;border-radius:999px;padding:8px 18px;min-height:40px">أدوية</button>
-      </div>
-
-      <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
-
-        <aside
-          style="flex:1 1 250px;min-width:0;max-width:290px;background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:18px">
-          <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">تصفية
-              النتائج</b><button type="button"
-              style="background:none;border:0;color:#0B6E6E;font-size:13px;min-height:36px">مسح</button></div>
-          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">التخصص<select>
-              <option>عظام</option>
-              <option>باطنة</option>
-            </select></label>
-          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">المسافة<select>
-              <option>حتى ٥ كم</option>
-              <option>حتى ١٠ كم</option>
-              <option>داخل المحافظة</option>
-            </select></label>
-          <div>
-            <div style="font-size:14px;font-weight:600;margin-bottom:8px">سعر الكشف</div>
-            <div style="display:flex;gap:8px"><input type="number" placeholder="من" aria-label="من"><input type="number"
-                placeholder="إلى" aria-label="إلى"></div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
-            <div style="font-weight:600">الموعد</div>
-            <label style="display:flex;align-items:center;gap:10px"><input type="checkbox" checked="">متاح اليوم</label>
-            <label style="display:flex;align-items:center;gap:10px"><input type="checkbox">متاح هذا الأسبوع</label>
-            <div style="font-weight:600;margin-top:6px">الخدمة</div>
-            <label style="display:flex;align-items:center;gap:10px"><input type="checkbox">استشارة أونلاين</label>
-            <label style="display:flex;align-items:center;gap:10px"><input type="checkbox">زيارة منزلية</label>
-            <label style="display:flex;align-items:center;gap:10px"><input type="checkbox">يقبل تأمين</label>
-          </div>
-          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">النوع<select>
-              <option>الكل</option>
-              <option>دكتور</option>
-              <option>دكتورة</option>
-            </select></label>
-        </aside>
-
-        <main style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
-            <div style="font-size:15px;color:#4A6261">نتائج «دكتور عظام» الأقرب إليك</div>
-            <label style="display:flex;align-items:center;gap:8px;font-size:14px">ترتيب حسب<select style="width:auto">
-                <option>الأقرب</option>
-                <option>أقرب موعد</option>
-                <option>الأقل سعرًا</option>
-              </select></label>
-          </div>
-
-          <article
-            style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:20px;display:flex;flex-wrap:wrap;gap:16px">
-            <div style="width:72px;height:72px;border-radius:50%;background:#E6EEF8;flex:none"></div>
-            <div style="flex:1 1 280px;min-width:0">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><b style="font-size:18px">د. [اسم
-                  الدكتور]</b><span
-                  style="background:#E2F1EF;color:#0B6E6E;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px">موثّق</span>
-              </div>
-              <div style="font-size:14px;color:#4A6261;margin:4px 0 10px">استشاري عظام ومفاصل — [عدد] سنة خبرة</div>
-              <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:#4A6261"><span>عيادة [الاسم] —
-                  [المنطقة]</span><span>يبعد [٢.٥] كم</span><span>الكشف [٣٠٠] جنيه</span></div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:12.5px"><span
-                  style="background:#E3F3EA;color:#1F7A48;padding:4px 10px;border-radius:999px;font-weight:600">اليوم
-                  ٦:٠٠ م</span><span style="background:#F0F4F3;padding:4px 10px;border-radius:999px">٦:٣٠ م</span><span
-                  style="background:#F0F4F3;padding:4px 10px;border-radius:999px">٧:٠٠ م</span></div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:8px;justify-content:center;flex:0 0 150px">
-              <button type="button"
-                style="background:#2B5FA8;color:#fff;border:0;border-radius:10px;padding:11px;font-weight:700;min-height:44px">احجز
-                كشف</button>
-              <button type="button"
-                style="background:#fff;border:1px solid #2B5FA8;color:#2B5FA8;border-radius:10px;padding:10px;font-weight:600;min-height:44px">استشارة</button>
-            </div>
-          </article>
-
-          <article
-            style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:20px;display:flex;flex-wrap:wrap;gap:16px">
-            <div style="width:72px;height:72px;border-radius:50%;background:#E6EEF8;flex:none"></div>
-            <div style="flex:1 1 280px;min-width:0">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><b style="font-size:18px">د. [اسم
-                  الدكتور]</b><span
-                  style="background:#E2F1EF;color:#0B6E6E;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px">موثّق</span>
-              </div>
-              <div style="font-size:14px;color:#4A6261;margin:4px 0 10px">أخصائي جراحة عظام</div>
-              <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:#4A6261"><span>مستشفى
-                  [الاسم]</span><span>يبعد [٤] كم</span><span>الكشف [٢٠٠] جنيه</span></div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:12.5px"><span
-                  style="background:#FFF1D6;color:#7A5200;padding:4px 10px;border-radius:999px;font-weight:600">أقرب
-                  موعد: غدًا ٤:٠٠ م</span></div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:8px;justify-content:center;flex:0 0 150px">
-              <button type="button"
-                style="background:#2B5FA8;color:#fff;border:0;border-radius:10px;padding:11px;font-weight:700;min-height:44px">احجز
-                كشف</button>
-              <button type="button"
-                style="background:#fff;border:1px solid #2B5FA8;color:#2B5FA8;border-radius:10px;padding:10px;font-weight:600;min-height:44px">استشارة</button>
-            </div>
-          </article>
-
-          <article
-            style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:20px;display:flex;flex-wrap:wrap;gap:16px">
-            <div style="width:72px;height:72px;border-radius:50%;background:#E6EEF8;flex:none"></div>
-            <div style="flex:1 1 280px;min-width:0">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><b style="font-size:18px">د. [اسم
-                  الدكتور]</b><span
-                  style="background:#E2F1EF;color:#0B6E6E;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px">موثّق</span>
-              </div>
-              <div style="font-size:14px;color:#4A6261;margin:4px 0 10px">عظام أطفال</div>
-              <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:#4A6261"><span>عيادة
-                  [الاسم]</span><span>يبعد [٧] كم</span><span>الكشف [٢٥٠] جنيه</span></div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:12.5px"><span
-                  style="background:#F0F4F3;padding:4px 10px;border-radius:999px;color:#5B706F">لا توجد مواعيد هذا
-                  الأسبوع</span></div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:8px;justify-content:center;flex:0 0 150px">
-              <button type="button"
-                style="background:#E7EEEC;color:#7C8F8D;border:0;border-radius:10px;padding:11px;font-weight:700;min-height:44px">غير
-                متاح</button>
-              <button type="button"
-                style="background:#fff;border:1px solid #2B5FA8;color:#2B5FA8;border-radius:10px;padding:10px;font-weight:600;min-height:44px">استشارة</button>
-            </div>
-          </article>
-        </main>
-
-        <aside style="flex:1 1 320px;min-width:0;max-width:380px;display:flex;flex-direction:column;gap:14px">
-          <div
-            style="border:1.5px dashed #9DB8B5;border-radius:16px;background:#F0F6F5;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;color:#4A6261;font-size:14px">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0B6E6E" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path>
-              <circle cx="12" cy="10" r="2.5"></circle>
-            </svg>
-            [خريطة بالنتائج حول موقعك]
-          </div>
-          <div style="background:#E6EEF8;border-radius:14px;padding:16px;font-size:14px;line-height:1.7;color:#1E4678">
-            تريد رأيًا سريعًا قبل الحجز؟ <a href="consult.html" style="font-weight:700;text-decoration:underline">اطلب
-              استشارة أونلاين</a></div>
-        </aside>
-
-      </div>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>CareviaEGT</span></a>
+    <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
+<a href="index.html">الرئيسية</a>
+<a href="doctors.html">الأطباء</a>
+<a href="hospitals.html">المستشفيات</a>
+<a href="pharmacies.html">الصيدليات</a>
+<a href="laboratories.html">المعامل</a>
+<a href="radiology.html">الأشعة</a>
+<a href="search.html" aria-current="page">بحث</a>
+<a href="messages.html">الرسائل</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="notifications.html" data-bell data-bell-target="notifications.html" aria-label="الإشعارات">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <span class="icon-btn__badge" data-bell-count hidden>0</span>
+      </a>
+      <a class="btn btn--outline btn--sm" href="login.html" data-auth="out">تسجيل الدخول</a>
+      <a class="btn btn--sm" href="patient.html" data-auth="in" hidden><span data-user-name>حسابي</span></a>
     </div>
   </div>
+</header>
 
+<main id="main" class="page-main">
+  <div class="container">
+    <div class="list-head">
+      <div>
+        <h1>بحث في المنصة</h1>
+        <p>اكتب اسم أو تخصص أو مدينة، وشوف النتايج من كل الأقسام في مكان واحد.</p>
+      </div>
+      <span class="list-count" id="count">—</span>
+    </div>
+
+    <div class="filters">
+      <div class="filters__search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <label class="visually-hidden" for="search">بحث</label>
+        <input id="search" name="search" type="search" placeholder="ابحث باسم أو تخصص أو مدينة" autocomplete="off">
+      </div>
+      <div class="chips" role="group" aria-label="نوع النتيجة">
+        <button class="chip" type="button" data-kind="all" aria-pressed="true">الكل</button>
+        <button class="chip" type="button" data-kind="doctors" aria-pressed="false">أطباء</button>
+        <button class="chip" type="button" data-kind="hospitals" aria-pressed="false">مستشفيات</button>
+        <button class="chip" type="button" data-kind="pharmacies" aria-pressed="false">صيدليات</button>
+        <button class="chip" type="button" data-kind="laboratories" aria-pressed="false">معامل</button>
+        <button class="chip" type="button" data-kind="radiology" aria-pressed="false">أشعة</button>
+      </div>
+    </div>
+
+    <div class="results" id="results">
+      <p class="muted">جارٍ تحميل النتائج…</p>
+    </div>
+  </div>
+</main>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>CareviaEGT</span></a>
+        <p class="mt-3 small">منصة رعاية صحية تجمع المريض والطبيب والمستشفى والصيدلية والمعمل ومركز الأشعة في مكان واحد، وتحفظ الملف الطبي بشكل منظم وآمن.</p>
+      </div>
+      <div>
+        <h3>الخدمات</h3>
+        <ul>
+          <li><a href="doctors.html">حجز طبيب</a></li>
+          <li><a href="hospitals.html">المستشفيات</a></li>
+          <li><a href="pharmacies.html">الصيدليات</a></li>
+          <li><a href="laboratories.html">معامل التحاليل</a></li>
+          <li><a href="radiology.html">مراكز الأشعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>حسابي</h3>
+        <ul>
+          <li><a href="login.html">تسجيل الدخول</a></li>
+          <li><a href="register.html">إنشاء حساب</a></li>
+          <li><a href="patient.html">لوحة المريض</a></li>
+          <li><a href="notifications.html">الإشعارات</a></li>
+          <li><a href="favorites.html">المفضلة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>المنصة</h3>
+        <ul>
+          <li><a href="about.html">عن المنصة</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="help.html">المساعدة والأسئلة الشائعة</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="terms.html">الشروط والأحكام</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© 2026 CareviaEGT — مشروع تجريبي.</span>
+      <span>⚠ جميع البيانات والأسماء والأسعار في هذا الموقع تجريبية (Demo Data) وليست بيانات مرضى حقيقية.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-stack" aria-live="polite"></div>
 </body>
-
 </html>

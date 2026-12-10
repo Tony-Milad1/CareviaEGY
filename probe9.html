@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><body><pre id="out"></pre>
+<iframe id="f" style="width:1200px;height:900px;border:0" src="index.html"></iframe>
+<script>
+const f=document.getElementById('f');const log=[];let phase='boot';
+function done(){document.getElementById('out').textContent=log.join(' || ');}
+function isoPlus(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+const email='newpat'+Date.now()+'@carevia.test';
+f.onload=()=>{
+ const d=f.contentDocument,w=f.contentWindow;
+ if(phase==='boot'){ try{ w.HP.Auth.logout();
+   const reg=w.HP.Auth.register({name:'سلمى محمود',email:email,phone:'01099998888',password:'Demo@1234',password2:'Demo@1234',terms:true,role:'patient'});
+   log.push('reg='+JSON.stringify(reg.ok!==undefined?reg.ok:reg));
+   if(!reg.ok) log.push(JSON.stringify(reg.errors||reg.message||''));
+   const lg=w.HP.Auth.login(email,'Demo@1234'); log.push('login='+(lg.ok!==undefined?lg.ok:!!lg));
+   const b=w.HP.Bookings.create({entity:'د. أحمد سامي',entityId:1,kind:'doctor',name:'سلمى محمود',phone:'01099998888',date:isoPlus(2),time:'١١:٠٠ ص'});
+   log.push('book='+JSON.stringify(b.ok!==undefined?b.ok:b)+' '+(b.message||''));
+ }catch(e){log.push('ERR1 '+e.message);}
+ phase='doc'; f.src='index.html'; return; }
+ if(phase==='doc'){ try{w.HP.Auth.logout(); w.HP.Auth.login('doctor@carevia.test','Demo@1234');}catch(e){} phase='docpage'; f.src='doctor-dashboard.html'; return; }
+ if(phase==='docpage'){ setTimeout(()=>{ try{
+   const sel=d.getElementById('rx-patient');
+   const opts=[...sel.options].map(o=>o.textContent.trim());
+   log.push('opts='+opts.join('/'));
+   const i=opts.findIndex(t=>t.indexOf('سلمى')>=0);
+   sel.selectedIndex=i;
+   d.querySelector('.rx-name').value='ميتفورمين 500';
+   d.querySelector('.rx-dose').value='قرص مرتين يوميًا';
+   d.querySelector('.rx-dur').value='٣٠ يوم';
+   d.getElementById('rx-save').click();
+   log.push('saveClicked');
+ }catch(e){log.push('ERR3 '+e.message);} phase='pat'; f.src='index.html'; },800); return; }
+ if(phase==='pat'){ try{w.HP.Auth.logout(); w.HP.Auth.login(email,'Demo@1234');}catch(e){} phase='patpage'; f.src='patient.html'; return; }
+ if(phase==='patpage'){ setTimeout(()=>{ try{
+   const rx=d.getElementById('rx-list').textContent;
+   log.push('rxHasMine='+/ميتفورمين 500/.test(rx));
+   log.push('rxHasDemo='+/أوميبرازول/.test(rx));
+ }catch(e){log.push('ERR4 '+e.message);} done(); },800); return; }
+};
+</script></body>

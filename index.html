@@ -4,243 +4,366 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>الصفحة الرئيسية | اسم المنصة</title>
+  <meta name="description"
+    content="منصة رعاية صحية تربط المرضى بالأطباء والمستشفيات والصيدليات والمعامل ومراكز الأشعة، وتحفظ الملف الطبي في مكان واحد.">
+  <meta name="theme-color" content="#0B6E6E">
+  <title>CareviaEGT | رعاية صحية متكاملة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lang.css">
+  <link rel="stylesheet" href="css/index.css">
+  <script src="data/demo-data.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/remote.js" defer></script>
+  <script src="js/remote-bridge.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/index.js" defer></script>
 </head>
 
 <body class="role-patient">
+  <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
 
-  <div class="app">
-
-    <header style="background:#fff;border-bottom:1px solid #DDE6E4">
-      <div
-        style="max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
-        <div style="display:flex;align-items:center;gap:10px">
-          <div
-            style="width:40px;height:40px;border-radius:12px;background:#0B6E6E;display:flex;align-items:center;justify-content:center">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"
-              stroke-linecap="round" aria-hidden="true">
-              <path d="M12 4v16M4 12h16"></path>
-            </svg>
-          </div>
-          <span style="font-size:20px;font-weight:700">اسم المنصة</span>
-        </div>
-        <nav style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:15px;color:#5B706F">
-          <a href="#roles">أنواع الحسابات</a>
-          <a href="#how">كيف تعمل المنصة</a>
-          <a href="#privacy">الخصوصية</a>
-          <a href="patient-home.html"
-            style="color:#0B6E6E;font-weight:600;border:1px solid #0B6E6E;border-radius:10px;padding:10px 18px">تسجيل
-            الدخول</a>
-        </nav>
-      </div>
-    </header>
-
-    <section
-      style="max-width:1200px;margin:0 auto;padding:56px 24px 40px;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
-      <div style="flex:1 1 440px;min-width:0">
-        <span
-          style="display:inline-block;background:#E2F1EF;color:#0B6E6E;font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px">منصة
-          رعاية صحية متكاملة</span>
-        <h1 style="margin:20px 0 16px;font-size:46px;line-height:1.25;font-weight:700">ملفك الطبي في مكان واحد،<br>وأقرب
-          رعاية إليك بضغطة</h1>
-        <p style="margin:0 0 28px;font-size:18px;line-height:1.8;color:#4A6261;max-width:520px">سجّل بياناتك مرة واحدة،
-          وابحث عن أقرب طبيب أو مستشفى أو صيدلية، واحتفظ بتاريخك المرضي جاهزًا لأي طبيب تسمح له بالاطلاع عليه.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <a href="#roles"
-            style="background:#0B6E6E;color:#fff;font-weight:600;font-size:16px;padding:14px 28px;border-radius:12px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">ابدأ
-            التسجيل</a>
-          <a href="patient-home.html"
-            style="background:#fff;color:#14302F;font-weight:600;font-size:16px;padding:14px 28px;border-radius:12px;border:1px solid #CFDAD8;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">لدي
-            حساب بالفعل</a>
-        </div>
-      </div>
-
-      <div style="flex:1 1 400px;min-width:0;display:flex;justify-content:center">
-        <div
-          style="width:100%;max-width:440px;background:#fff;border:1px solid #DDE6E4;border-radius:20px;padding:22px;box-shadow:0 12px 32px rgba(20,48,47,0.08);display:flex;flex-direction:column;gap:16px">
-          <div
-            style="display:flex;align-items:center;gap:10px;background:#F5F8F7;border:1px solid #DDE6E4;border-radius:12px;padding:12px 14px;color:#5B706F;font-size:15px">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="M20 20l-4-4"></path>
-            </svg>
-            ابحث عن دكتور عظام قريب مني
-          </div>
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div
-              style="display:flex;align-items:center;gap:12px;border:1px solid #DDE6E4;border-radius:14px;padding:12px">
-              <div style="width:44px;height:44px;border-radius:12px;background:#E6EEF8;flex:none"></div>
-              <div style="flex:1;min-width:0">
-                <div style="font-weight:600;font-size:15px">د. [اسم الدكتور]</div>
-                <div style="font-size:13px;color:#5B706F">عظام — عيادة قريبة منك</div>
-              </div>
-              <span style="font-size:13px;color:#0B6E6E;font-weight:600">متاح اليوم</span>
-            </div>
-            <div
-              style="display:flex;align-items:center;gap:12px;border:1px solid #DDE6E4;border-radius:14px;padding:12px">
-              <div style="width:44px;height:44px;border-radius:12px;background:#EEE9F6;flex:none"></div>
-              <div style="flex:1;min-width:0">
-                <div style="font-weight:600;font-size:15px">مستشفى [الاسم]</div>
-                <div style="font-size:13px;color:#5B706F">أشعة رنين — طوارئ</div>
-              </div>
-              <span style="font-size:13px;color:#0B6E6E;font-weight:600">متاح الآن</span>
-            </div>
-            <div
-              style="display:flex;align-items:center;gap:12px;border:1px solid #DDE6E4;border-radius:14px;padding:12px">
-              <div style="width:44px;height:44px;border-radius:12px;background:#E3F3EA;flex:none"></div>
-              <div style="flex:1;min-width:0">
-                <div style="font-weight:600;font-size:15px">صيدلية [الاسم]</div>
-                <div style="font-size:13px;color:#5B706F">الدواء متوفر — توصيل</div>
-              </div>
-              <span style="font-size:13px;color:#0B6E6E;font-weight:600">مفتوحة</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="roles" style="max-width:1200px;margin:0 auto;padding:24px 24px 56px">
-      <h2 style="margin:0 0 8px;font-size:30px;font-weight:700">سجّل كـ…</h2>
-      <p style="margin:0 0 28px;font-size:16px;color:#5B706F">اختر نوع حسابك، وسيظهر لك النموذج المناسب، وبعد التسجيل
-        تفتح لك واجهتك الخاصة.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:20px">
-
-        <a href="register-patient.html"
-          style="flex:1 1 240px;min-width:0;background:#fff;border:1px solid #DDE6E4;border-top:4px solid #0B6E6E;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px">
-          <div
-            style="width:52px;height:52px;border-radius:14px;background:#E2F1EF;color:#0B6E6E;display:flex;align-items:center;justify-content:center">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="8" r="4"></circle>
-              <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
-            </svg>
-          </div>
-          <div style="font-size:22px;font-weight:700">مريض</div>
-          <div style="font-size:15px;line-height:1.7;color:#4A6261">احجز، ابحث عن الأقرب إليك، واحفظ ملفك وتحاليلك
-            وأشعتك.</div>
-          <div style="font-size:13px;color:#5B706F;line-height:1.8;border-top:1px dashed #DDE6E4;padding-top:12px">
-            ستحتاج: الاسم والرقم القومي، الموبايل والواتساب، العنوان، المرض، ومستنداتك الطبية.</div>
-          <span style="margin-top:auto;color:#0B6E6E;font-weight:600;font-size:15px">ابدأ كمريض ←</span>
-        </a>
-
-        <a href="register-doctor.html"
-          style="flex:1 1 240px;min-width:0;background:#fff;border:1px solid #DDE6E4;border-top:4px solid #2B5FA8;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px">
-          <div
-            style="width:52px;height:52px;border-radius:14px;background:#E6EEF8;color:#2B5FA8;display:flex;align-items:center;justify-content:center">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="7" r="3.5"></circle>
-              <path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M12 16v4M10 18h4"></path>
-            </svg>
-          </div>
-          <div style="font-size:22px;font-weight:700">دكتور</div>
-          <div style="font-size:15px;line-height:1.7;color:#4A6261">اعرض تخصصك وعياداتك ومواعيدك، واطّلع على تاريخ
-            المريض بإذنه.</div>
-          <div style="font-size:13px;color:#5B706F;line-height:1.8;border-top:1px dashed #DDE6E4;padding-top:12px">
-            ستحتاج: التخصص، رقم القيد بالنقابة، مستندات التوثيق، مكان العيادة، والمواعيد.</div>
-          <span style="margin-top:auto;color:#2B5FA8;font-weight:600;font-size:15px">ابدأ كدكتور ←</span>
-        </a>
-
-        <a href="register-facility.html?type=hospital"
-          style="flex:1 1 240px;min-width:0;background:#fff;border:1px solid #DDE6E4;border-top:4px solid #6B4FA0;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px">
-          <div
-            style="width:52px;height:52px;border-radius:14px;background:#EEE9F6;color:#6B4FA0;display:flex;align-items:center;justify-content:center">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 21V6l8-3 8 3v15M2 21h20M12 8v6M9 11h6"></path>
-            </svg>
-          </div>
-          <div style="font-size:22px;font-weight:700">مستشفى</div>
-          <div style="font-size:15px;line-height:1.7;color:#4A6261">اعرض أقسامك وأطباءك والأشعة والتحاليل والطوارئ
-            المتاحة عندك.</div>
-          <div style="font-size:13px;color:#5B706F;line-height:1.8;border-top:1px dashed #DDE6E4;padding-top:12px">
-            ستحتاج: الترخيص والسجل التجاري، العنوان، الأقسام والخدمات، ومواعيد العمل.</div>
-          <span style="margin-top:auto;color:#6B4FA0;font-weight:600;font-size:15px">ابدأ كمستشفى ←</span>
-        </a>
-
-        <a href="register-facility.html?type=pharmacy"
-          style="flex:1 1 240px;min-width:0;background:#fff;border:1px solid #DDE6E4;border-top:4px solid #1F7A48;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px">
-          <div
-            style="width:52px;height:52px;border-radius:14px;background:#E3F3EA;color:#1F7A48;display:flex;align-items:center;justify-content:center">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"></rect>
-              <path d="M9.5 9.5l5 5"></path>
-            </svg>
-          </div>
-          <div style="font-size:22px;font-weight:700">صيدلية</div>
-          <div style="font-size:15px;line-height:1.7;color:#4A6261">اعرض الأدوية المتوفرة عندك، وساعات العمل، والتوصيل،
-            وردّ على طلبات المرضى.</div>
-          <div style="font-size:13px;color:#5B706F;line-height:1.8;border-top:1px dashed #DDE6E4;padding-top:12px">
-            ستحتاج: ترخيص الصيدلية، رقم قيد الصيدلي، العنوان، ومواعيد العمل.</div>
-          <span style="margin-top:auto;color:#1F7A48;font-weight:600;font-size:15px">ابدأ كصيدلية ←</span>
-        </a>
-
-      </div>
-    </section>
-
-    <section id="how" style="background:#fff;border-top:1px solid #DDE6E4;border-bottom:1px solid #DDE6E4">
-      <div style="max-width:1200px;margin:0 auto;padding:48px 24px">
-        <h2 style="margin:0 0 28px;font-size:28px;font-weight:700">كيف تعمل المنصة</h2>
-        <div style="display:flex;flex-wrap:wrap;gap:24px">
-          <div style="flex:1 1 260px;min-width:0;display:flex;gap:14px">
-            <div
-              style="width:40px;height:40px;flex:none;border-radius:50%;background:#0B6E6E;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center">
-              ١</div>
-            <div>
-              <div style="font-weight:700;font-size:17px;margin-bottom:6px">سجّل وأكمل بياناتك</div>
-              <div style="font-size:15px;line-height:1.7;color:#4A6261">اختر دورك، وأدخل بياناتك ومستنداتك خطوة بخطوة.
-              </div>
-            </div>
-          </div>
-          <div style="flex:1 1 260px;min-width:0;display:flex;gap:14px">
-            <div
-              style="width:40px;height:40px;flex:none;border-radius:50%;background:#0B6E6E;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center">
-              ٢</div>
-            <div>
-              <div style="font-weight:700;font-size:17px;margin-bottom:6px">التوثيق للأطباء والجهات</div>
-              <div style="font-size:15px;line-height:1.7;color:#4A6261">نراجع الترخيص ورقم القيد قبل ظهور الحساب للمرضى.
-              </div>
-            </div>
-          </div>
-          <div style="flex:1 1 260px;min-width:0;display:flex;gap:14px">
-            <div
-              style="width:40px;height:40px;flex:none;border-radius:50%;background:#0B6E6E;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center">
-              ٣</div>
-            <div>
-              <div style="font-weight:700;font-size:17px;margin-bottom:6px">تفتح لك واجهتك</div>
-              <div style="font-size:15px;line-height:1.7;color:#4A6261">لكل دور واجهة خاصة: بحث للمريض، ومواعيد للدكتور،
-                وخدمات للمستشفى، ومخزون للصيدلية.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="privacy" style="max-width:1200px;margin:0 auto;padding:40px 24px 56px">
-      <div
-        style="background:#E2F1EF;border-radius:16px;padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B6E6E" stroke-width="1.8"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"></path>
-          <path d="M9 12l2 2 4-4"></path>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <path d="M12 4v16M4 12h16" />
+          </svg></span><span>CareviaEGT</span></a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="فتح القائمة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
-        <div style="flex:1 1 360px;min-width:0">
-          <div style="font-weight:700;font-size:17px;margin-bottom:4px">بياناتك الطبية لا يراها إلا من تسمح له</div>
-          <div style="font-size:15px;line-height:1.7;color:#35504F">تتحكم أنت في من يطّلع على ملفك: أطباؤك فقط، أو كل
-            الأطباء الموثّقين، ويمكنك تغيير ذلك في أي وقت.</div>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" aria-current="page">الرئيسية</a>
+        <a href="doctors.html">الأطباء</a>
+        <a href="hospitals.html">المستشفيات</a>
+        <a href="pharmacies.html">الصيدليات</a>
+        <a href="laboratories.html">المعامل</a>
+        <a href="radiology.html">الأشعة</a>
+        <a href="search.html">بحث</a>
+        <a href="messages.html">الرسائل</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="notifications.html" data-bell data-bell-target="notifications.html"
+          aria-label="الإشعارات">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8" />
+            <path d="M13.7 21a2 2 0 01-3.4 0" />
+          </svg>
+          <span class="icon-btn__badge" data-bell-count hidden>0</span>
+        </a>
+        <a class="btn btn--outline btn--sm" href="login.html" data-auth="out">تسجيل الدخول</a>
+        <a class="btn btn--sm" href="patient.html" data-auth="in" hidden><span data-user-name>حسابي</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <span class="eyebrow">منصة رعاية صحية متكاملة</span>
+          <h1>ملفك الطبي في مكان واحد،<br>وأقرب رعاية إليك بضغطة</h1>
+          <p class="hero__lead">سجّل بياناتك مرة واحدة، وابحث عن أقرب طبيب أو مستشفى أو صيدلية أو معمل أو مركز أشعة،
+            واحتفظ بتاريخك المرضي ونتائجك وروشتاتك جاهزة لمن تسمح له بالاطلاع.</p>
+          <div class="row">
+            <a class="btn" href="#roles">ابدأ التسجيل</a>
+            <a class="btn btn--ghost" href="doctors.html">ابحث عن طبيب</a>
+          </div>
+          <ul class="hero__points">
+            <li>٧ أنواع حسابات لكل دور لوحة خاصة</li>
+            <li>حجوزات ونتائج وروشتات في مكان واحد</li>
+            <li>أنت تتحكم في من يرى ملفك</li>
+          </ul>
+        </div>
+        <div class="hero__panel" aria-hidden="true">
+          <div class="hero__search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-4-4" />
+            </svg>
+            <span>ابحث عن دكتور عظام قريب مني</span>
+          </div>
+          <div class="hero__list">
+            <div class="hero__item"><span class="dot dot--doctor"></span>
+              <div><b>د. أحمد سامي</b><small>عظام — مدينة نصر</small></div><em>متاح اليوم</em>
+            </div>
+            <div class="hero__item"><span class="dot dot--hospital"></span>
+              <div><b>مستشفى النور التخصصي</b><small>أشعة — طوارئ ٢٤ ساعة</small></div><em>متاح الآن</em>
+            </div>
+            <div class="hero__item"><span class="dot dot--pharmacy"></span>
+              <div><b>صيدلية العزبي</b><small>الدواء متوفر — توصيل</small></div><em>مفتوحة</em>
+            </div>
+            <div class="hero__item"><span class="dot dot--lab"></span>
+              <div><b>معمل المختبر</b><small>تحاليل — نتيجة في ٢٤ ساعة</small></div><em>مفتوح</em>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-  </div>
+    <section class="stats">
+      <div class="container stats__grid">
+        <div class="stat"><b data-stat="doctors">1,240</b><span>طبيب موثّق</span></div>
+        <div class="stat"><b data-stat="hospitals">86</b><span>مستشفيات</span></div>
+        <div class="stat"><b data-stat="pharmacies">742</b><span>صيدليات</span></div>
+        <div class="stat"><b data-stat="laboratories">164</b><span>معامل تحاليل</span></div>
+        <div class="stat"><b data-stat="radiology">97</b><span>مراكز أشعة</span></div>
+      </div>
+    </section>
 
+    <section class="container section" id="roles">
+      <div class="section-head">
+        <h2>سجّل كـ…</h2>
+        <p>كل نوع له صفحة تسجيل بخطواته هو ومستنداته. اختار نوعك وابدأ من مكانك.</p>
+      </div>
+      <div class="roles-grid">
+        <article class="role-card role-patient">
+          <h3>مريض</h3>
+          <p>احجز، ابحث عن الأقرب إليك، واحفظ ملفك وتحاليلك وأشعتك.</p>
+          <p class="role-card__need"><b>ستحتاج:</b> الاسم والرقم القومي والموبايل، العنوان، وفصيلة الدم.</p>
+          <div class="role-card__actions">
+            <a class="btn btn--sm" href="register-patient.html">ابدأ كـمريض ←</a>
+            <a class="role-card__login" href="login-patient.html">ادخل كـمريض</a>
+          </div>
+        </article>
+        <article class="role-card role-doctor">
+          <h3>طبيب</h3>
+          <p>اعرض تخصصك ومواعيدك، وملف المريض بيظهرلك بإذنه.</p>
+          <p class="role-card__need"><b>ستحتاج:</b> رقم القيد بالنقابة، كارنيه النقابة، الترخيص، عنوان العيادة، سعر
+            الكشف.</p>
+          <div class="role-card__actions">
+            <a class="btn btn--sm" href="register-doctor.html">ابدأ كـطبيب ←</a>
+            <a class="role-card__login" href="login-doctor.html">ادخل كـطبيب</a>
+          </div>
+        </article>
+        <article class="role-card role-hospital">
+          <h3>مستشفى</h3>
+          <p>أقسامك وأسرّتك وطوارئ ٢٤ ساعة، وكل حجوزاتك من لوحة واحدة.</p>
+          <p class="role-card__need"><b>ستحتاج:</b> السجل التجاري أو الترخيص، العنوان، الأقسام، ومسؤول عن الحساب.</p>
+          <div class="role-card__actions">
+            <a class="btn btn--sm" href="register-hospital.html">ابدأ كـمستشفى ←</a>
+            <a class="role-card__login" href="login-hospital.html">ادخل كـمستشفى</a>
+          </div>
+        </article>
+        <article class="role-card role-pharmacy">
+          <h3>صيدلية</h3>
+          <p>المخزون والروشتات الواردة والتوصيل للمنزل.</p>
+          <p class="role-card__need"><b>ستحتاج:</b> ترخيص الصيدلية، العنوان، ساعات العمل، ومسؤول عن الحساب.</p>
+          <div class="role-card__actions">
+            <a class="btn btn--sm" href="register-pharmacy.html">ابدأ كـصيدلية ←</a>
+            <a class="role-card__login" href="login-pharmacy.html">ادخل كـصيدلية</a>
+          </div>
+        </article>
+        <article class="role-card role-laboratory">
+          <h3>معمل تحاليل</h3>
+          <p>التحاليل اللي بتعملها، والنتايج بتوصل لملف المريض.</p>
+          <p class="role-card__need"><b>ستحتاج:</b> الترخيص، العنوان، التحاليل المتاحة، ومسؤول عن الحساب.</p>
+          <div class="role-card__actions">
+            <a class="btn btn--sm" href="register-laboratory.html">ابدأ كـمعمل تحاليل ←</a>
+            <a class="role-card__login" href="login-laboratory.html">ادخل كـمعمل تحاليل</a>
+          </div>
+        </article>
+        <article class="role-card role-radiology">
+          <h3>مركز أشعة</h3>
+          <p>أشعة سينية ومقطعية ورنين، والتقارير محفوظة في ملف المريض.</p>
+          <p class="role-card__need"><b>ستحتاج:</b> الترخيص، العنوان، أنواع الأشعة، ومسؤول عن الحساب.</p>
+          <div class="role-card__actions">
+            <a class="btn btn--sm" href="register-radiology.html">ابدأ كـمركز أشعة ←</a>
+            <a class="role-card__login" href="login-radiology.html">ادخل كـمركز أشعة</a>
+          </div>
+        </article>
+        <article class="role-card role-admin">
+          <h3>إدارة</h3>
+          <p>حساب المنصة لمراجعة الحسابات وتوثيقها.</p>
+          <p class="role-card__need"><b>ستحتاج:</b> كود الإدارة من فريق المنصة.</p>
+          <div class="role-card__actions">
+            <a class="btn btn--sm" href="register-admin.html">ابدأ كـإدارة ←</a>
+            <a class="role-card__login" href="login-admin.html">ادخل كـإدارة</a>
+          </div>
+        </article>
+      </div>
+      <p class="small mt-4" style="text-align:center">عندك حساب بالفعل؟ <a href="login.html">ادخل من هنا</a></p>
+    </section>
+
+    <section class="container section">
+      <div class="section-head">
+        <h2>كل خدماتك الطبية في مكان واحد</h2>
+        <p>اختار الخدمة اللي محتاجها وابدأ من غير ما تلف على عشر مواقع.</p>
+      </div>
+      <div class="svc-grid">
+        <a class="svc role-doctor" href="doctors.html">
+          <span class="svc__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 7a3.5 3.5 0 100-7 3.5 3.5 0 000 7M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M12 16v4M10 18h4" />
+            </svg></span>
+          <span class="svc__title">الأطباء</span>
+          <span class="svc__text">ابحث عن طبيب بالتخصص أو الموقع، شوف مواعيده المتاحة، واحجز في دقيقة.</span>
+          <span class="svc__more">ابدأ الآن ←</span>
+        </a>
+        <a class="svc role-hospital" href="hospitals.html">
+          <span class="svc__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 21V6l8-3 8 3v15M2 21h20M12 8v6M9 11h6" />
+            </svg></span>
+          <span class="svc__title">المستشفيات</span>
+          <span class="svc__text">أقسام وخدمات وأسرّة وطوارئ، مع إمكانية الحجز والاطلاع على الأطباء.</span>
+          <span class="svc__more">ابدأ الآن ←</span>
+        </a>
+        <a class="svc role-pharmacy" href="pharmacies.html">
+          <span class="svc__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12h18M12 3v18" />
+            </svg></span>
+          <span class="svc__title">الصيدليات</span>
+          <span class="svc__text">دواء متوفر، ساعات عمل، توصيل، وإرسال روشتة للصيدلية بموافقتك.</span>
+          <span class="svc__more">ابدأ الآن ←</span>
+        </a>
+        <a class="svc role-laboratory" href="laboratories.html">
+          <span class="svc__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 3h6M10 3v6l-4 8a3 3 0 002.7 4.3h6.6A3 3 0 0018 17l-4-8V3" />
+            </svg></span>
+          <span class="svc__title">المعامل</span>
+          <span class="svc__text">تحاليل وأسعار ومواعيد، ونتائجك تتحفظ في ملفك الطبي فور ظهورها.</span>
+          <span class="svc__more">ابدأ الآن ←</span>
+        </a>
+        <a class="svc role-radiology" href="radiology.html">
+          <span class="svc__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18" />
+            </svg></span>
+          <span class="svc__title">مراكز الأشعة</span>
+          <span class="svc__text">أشعة عادية ومقطعية ورنين، مع تقاريرك وصورك محفوظة في حسابك.</span>
+          <span class="svc__more">ابدأ الآن ←</span>
+        </a>
+        <a class="svc role-admin" href="#roles">
+          <span class="svc__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l8 4v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V7l8-4zM9 12l2 2 4-4" />
+            </svg></span>
+          <span class="svc__title">حساب لجهة طبية</span>
+          <span class="svc__text">سجّل عيادتك أو مستشفاك أو صيدليتك أو معملك، وأدر حجوزاتك من لوحة خاصة.</span>
+          <span class="svc__more">ابدأ الآن ←</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="how">
+        <div class="section-head">
+          <h2>كيف تعمل المنصة</h2>
+        </div>
+        <ol class="how__steps">
+          <li><span class="how__num">١</span>
+            <div><b>سجّل وأكمل بياناتك</b>
+              <p>اختار نوع حسابك، وأدخل بياناتك ومستنداتك خطوة بخطوة.</p>
+            </div>
+          </li>
+          <li><span class="how__num">٢</span>
+            <div><b>التوثيق للأطباء والجهات</b>
+              <p>نراجع الترخيص ورقم القيد قبل ظهور الحساب للمرضى.</p>
+            </div>
+          </li>
+          <li><span class="how__num">٣</span>
+            <div><b>ابدأ الاستخدام</b>
+              <p>احجز، اطلب، ارفع نتيجة، وتابع كل حاجة من لوحتك.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="privacy-band">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+        <div>
+          <b>بياناتك الطبية لا يراها إلا من تسمح له</b>
+          <p>تتحكم أنت في من يطّلع على ملفك: أطباؤك فقط، أو كل الأطباء الموثّقين، ويمكنك تغيير ذلك في أي وقت من إعدادات
+            الحساب.</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="privacy.html">اقرأ سياسة الخصوصية</a>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="cta">
+        <div>
+          <h2>جاهز تبدأ؟</h2>
+          <p>أنشئ حسابك في دقيقتين، وأول حجز ممكن يكون النهاردة.</p>
+        </div>
+        <div class="row">
+          <a class="btn" href="#roles">إنشاء حساب</a>
+          <a class="btn btn--ghost" href="about.html">اعرف أكتر</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                <path d="M12 4v16M4 12h16" />
+              </svg></span><span>CareviaEGT</span></a>
+          <p class="mt-3 small">منصة رعاية صحية تجمع المريض والطبيب والمستشفى والصيدلية والمعمل ومركز الأشعة في مكان
+            واحد، وتحفظ الملف الطبي بشكل منظم وآمن.</p>
+        </div>
+        <div>
+          <h3>الخدمات</h3>
+          <ul>
+            <li><a href="doctors.html">حجز طبيب</a></li>
+            <li><a href="hospitals.html">المستشفيات</a></li>
+            <li><a href="pharmacies.html">الصيدليات</a></li>
+            <li><a href="laboratories.html">معامل التحاليل</a></li>
+            <li><a href="radiology.html">مراكز الأشعة</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>حسابي</h3>
+          <ul>
+            <li><a href="login.html">تسجيل الدخول</a></li>
+            <li><a href="register.html">إنشاء حساب</a></li>
+            <li><a href="patient.html">لوحة المريض</a></li>
+            <li><a href="notifications.html">الإشعارات</a></li>
+            <li><a href="favorites.html">المفضلة</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>المنصة</h3>
+          <ul>
+            <li><a href="about.html">عن المنصة</a></li>
+            <li><a href="contact.html">تواصل معنا</a></li>
+            <li><a href="help.html">المساعدة والأسئلة الشائعة</a></li>
+            <li><a href="privacy.html">سياسة الخصوصية</a></li>
+            <li><a href="terms.html">الشروط والأحكام</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>© 2026 CareviaEGT — مشروع تجريبي.</span>
+        <span>⚠ جميع البيانات والأسماء والأسعار في هذا الموقع تجريبية (Demo Data) وليست بيانات مرضى حقيقية.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-stack" aria-live="polite"></div>
 </body>
 
 </html>

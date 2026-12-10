@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><body><pre id="out"></pre>
+<iframe id="f" style="width:375px;height:800px;border:0" src="index.html"></iframe>
+<script>
+const roles=[['patient@carevia.test','patient.html'],['doctor@carevia.test','doctor-dashboard.html'],['hospital@carevia.test','hospital-dashboard.html'],['pharmacy@carevia.test','pharmacy-dashboard.html'],['lab@carevia.test','laboratory-dashboard.html'],['radiology@carevia.test','radiology-dashboard.html'],['admin@carevia.test','admin-dashboard.html']];
+const extra=['settings.html','search.html','messages.html','notifications.html','favorites.html'];
+const f=document.getElementById('f');let r=0,pi=0;const res=[];let phase='login';
+function pages(){ return [roles[r][1]].concat(extra); }
+function advance(){
+  pi++;
+  if(pi>=pages().length){ r++; pi=0; if(r>=roles.length){ document.getElementById('out').textContent='DONE '+res.join(' | '); return; } }
+  phase='login'; f.src='index.html';
+}
+f.onload=()=>{
+ const w=f.contentWindow,d=f.contentDocument;
+ if(phase==='login'){ try{ w.HP.Auth.logout(); w.HP.Auth.login(roles[r][0],'Demo@1234'); }catch(e){ res.push('LOGINERR '+roles[r][0]); } phase='page'; f.src=pages()[pi]; return; }
+ setTimeout(()=>{ try{ res.push(pages()[pi]+':'+d.documentElement.scrollWidth); }catch(e){ res.push(pages()[pi]+':ERR'); } advance(); },420);
+};
+</script></body>

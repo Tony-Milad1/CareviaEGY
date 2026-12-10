@@ -1,342 +1,149 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>تسجيل مريض | اسم المنصة</title>
+  <meta name="description" content="بياناتك المهنية ورقم القيد ومستنداتك، وحسابك بيتوثّق قبل ما يظهر للمرضى.">
+  <meta name="theme-color" content="#0B6E6E">
+  <title>تسجيل مريض | CareviaEGT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lang.css">
+  <link rel="stylesheet" href="css/register.css">
+  <link rel="stylesheet" href="css/register-patient.css">
+  <script src="data/demo-data.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/remote.js" defer></script>
+  <script src="js/remote-bridge.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/register.js" defer></script>
 </head>
-
 <body class="role-patient">
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
 
-  <div class="app">
-
-    <header style="background:#fff;border-bottom:1px solid #DDE6E4">
-      <div
-        style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
-        <a href="index.html" style="display:flex;align-items:center;gap:10px">
-          <div
-            style="width:36px;height:36px;border-radius:10px;background:#0B6E6E;display:flex;align-items:center;justify-content:center">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"
-              stroke-linecap="round" aria-hidden="true">
-              <path d="M12 4v16M4 12h16"></path>
-            </svg></div>
-          <span style="font-size:18px;font-weight:700">اسم المنصة</span>
-        </a>
-        <a href="index.html" style="font-size:14px;color:#5B706F">تغيير نوع الحساب</a>
-      </div>
-    </header>
-
-    <div style="max-width:1200px;margin:0 auto;padding:32px 24px 56px">
-      <div style="margin-bottom:24px">
-        <span
-          style="display:inline-block;background:#E2F1EF;color:#0B6E6E;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px">حساب
-          مريض</span>
-        <h1 style="margin:12px 0 6px;font-size:32px;font-weight:700">أنشئ ملفك الطبي</h1>
-        <p style="margin:0;font-size:16px;color:#5B706F">كلما كانت بياناتك أكمل، كان الوصول لأقرب رعاية مناسبة لك أسرع
-          وأدق.</p>
-      </div>
-
-      <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
-
-        <aside
-          style="flex:1 1 280px;min-width:0;max-width:340px;background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px">
-          <div style="font-weight:700;font-size:16px">خطوات التسجيل</div>
-          <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;font-size:15px">
-            <li style="display:flex;align-items:center;gap:12px"><span
-                style="width:28px;height:28px;border-radius:50%;background:#0B6E6E;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">١</span><b>البيانات
-                الشخصية</b></li>
-            <li style="display:flex;align-items:center;gap:12px;color:#5B706F"><span
-                style="width:28px;height:28px;border-radius:50%;border:1.5px solid #CFDAD8;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">٢</span>التواصل
-            </li>
-            <li style="display:flex;align-items:center;gap:12px;color:#5B706F"><span
-                style="width:28px;height:28px;border-radius:50%;border:1.5px solid #CFDAD8;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">٣</span>العنوان
-              والموقع</li>
-            <li style="display:flex;align-items:center;gap:12px;color:#5B706F"><span
-                style="width:28px;height:28px;border-radius:50%;border:1.5px solid #CFDAD8;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">٤</span>الملف
-              الطبي</li>
-            <li style="display:flex;align-items:center;gap:12px;color:#5B706F"><span
-                style="width:28px;height:28px;border-radius:50%;border:1.5px solid #CFDAD8;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">٥</span>المستندات
-            </li>
-            <li style="display:flex;align-items:center;gap:12px;color:#5B706F"><span
-                style="width:28px;height:28px;border-radius:50%;border:1.5px solid #CFDAD8;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">٦</span>الخصوصية
-              والموافقة</li>
-          </ol>
-          <div style="border-top:1px dashed #DDE6E4;padding-top:16px">
-            <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px"><span>اكتمال
-                الملف</span><b style="color:#0B6E6E">١٠٪</b></div>
-            <div style="height:8px;background:#E7EEEC;border-radius:999px;overflow:hidden">
-              <div style="width:10%;height:100%;background:#0B6E6E"></div>
-            </div>
-          </div>
-          <div style="background:#FFF6E5;border-radius:12px;padding:14px;font-size:13px;line-height:1.7;color:#6A4B0E">
-            يمكنك حفظ ما أدخلته وإكمال الباقي لاحقًا. المهم تعبئة الحقول المعلّمة بنجمة *.</div>
-        </aside>
-
-        <main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
-
-          <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:26px">
-            <h2 style="margin:0 0 20px;font-size:20px;font-weight:700">١. البيانات الشخصية</h2>
-            <div style="display:flex;flex-wrap:wrap;gap:16px">
-              <label
-                style="flex:1 1 100%;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">الاسم
-                الكامل (رباعي) *<input type="text" placeholder="كما هو في البطاقة"></label>
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">الرقم
-                القومي *<input type="text" inputmode="numeric" maxlength="14" placeholder="١٤ رقمًا"></label>
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">تاريخ
-                الميلاد *<input type="date"></label>
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">النوع
-                *<select>
-                  <option>اختر</option>
-                  <option>ذكر</option>
-                  <option>أنثى</option>
-                </select></label>
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">فصيلة
-                الدم<select>
-                  <option>لا أعرف</option>
-                  <option>A+</option>
-                  <option>A-</option>
-                  <option>B+</option>
-                  <option>B-</option>
-                  <option>AB+</option>
-                  <option>AB-</option>
-                  <option>O+</option>
-                  <option>O-</option>
-                </select></label>
-            </div>
-          </section>
-
-          <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:26px">
-            <h2 style="margin:0 0 20px;font-size:20px;font-weight:700">٢. وسائل التواصل</h2>
-            <div style="display:flex;flex-wrap:wrap;gap:16px">
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">رقم
-                الموبايل *<input type="tel" placeholder="01xxxxxxxxx"></label>
-              <label
-                style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">رقم
-                الواتساب<input type="tel" placeholder="01xxxxxxxxx"></label>
-              <label style="flex:1 1 100%;display:flex;align-items:center;gap:10px;font-size:14px"><input
-                  type="checkbox" checked="">رقم الواتساب هو نفسه رقم الموبايل</label>
-              <label
-                style="flex:1 1 100%;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">البريد
-                الإلكتروني<input type="email" placeholder="name@example.com"></label>
-            </div>
-            <div style="margin-top:22px;padding-top:20px;border-top:1px dashed #DDE6E4">
-              <div style="font-weight:600;font-size:15px;margin-bottom:12px">شخص للطوارئ</div>
-              <div style="display:flex;flex-wrap:wrap;gap:16px">
-                <label
-                  style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">الاسم<input
-                    type="text"></label>
-                <label
-                  style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">صلة
-                  القرابة<input type="text" placeholder="أب، زوج، ابن…"></label>
-                <label
-                  style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">رقم
-                  الموبايل<input type="tel"></label>
-              </div>
-            </div>
-          </section>
-
-          <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:26px">
-            <h2 style="margin:0 0 6px;font-size:20px;font-weight:700">٣. العنوان والموقع</h2>
-            <p style="margin:0 0 20px;font-size:14px;color:#5B706F">نستخدم موقعك لنعرض لك أقرب مستشفى وعيادة وصيدلية.
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:16px">
-              <label
-                style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">المحافظة
-                *<select>
-                  <option>اختر المحافظة</option>
-                  <option>الغربية</option>
-                  <option>القاهرة</option>
-                  <option>الإسكندرية</option>
-                </select></label>
-              <label
-                style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">المدينة
-                / المركز *<select>
-                  <option>اختر</option>
-                </select></label>
-              <label
-                style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">الحي /
-                القرية<input type="text"></label>
-              <label
-                style="flex:1 1 100%;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">العنوان
-                بالتفصيل *<input type="text" placeholder="الشارع، رقم العمارة، علامة مميزة"></label>
-            </div>
-            <div
-              style="margin-top:16px;border:1.5px dashed #9DB8B5;border-radius:14px;background:#F0F6F5;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B6E6E" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path>
-                <circle cx="12" cy="10" r="2.5"></circle>
-              </svg>
-              <div style="font-size:14px;color:#4A6261">[خريطة تفاعلية لتحديد الموقع]</div>
-              <button type="button"
-                style="background:#0B6E6E;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;min-height:44px">استخدم
-                موقعي الحالي</button>
-            </div>
-          </section>
-
-          <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:26px">
-            <h2 style="margin:0 0 20px;font-size:20px;font-weight:700">٤. الملف الطبي</h2>
-            <div style="display:flex;flex-direction:column;gap:20px">
-              <div>
-                <div style="font-size:14px;font-weight:500;margin-bottom:10px">أمراض مزمنة (اختر ما ينطبق)</div>
-                <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:14px">
-                  <button type="button" aria-pressed="true"
-                    style="background:#E2F1EF;border:1px solid #0B6E6E;color:#0B6E6E;font-weight:600;border-radius:999px;padding:8px 14px;min-height:40px">سكر</button>
-                  <button type="button" aria-pressed="false"
-                    style="background:#fff;border:1px solid #CFDAD8;border-radius:999px;padding:8px 14px;min-height:40px">ضغط</button>
-                  <button type="button" aria-pressed="false"
-                    style="background:#fff;border:1px solid #CFDAD8;border-radius:999px;padding:8px 14px;min-height:40px">قلب</button>
-                  <button type="button" aria-pressed="false"
-                    style="background:#fff;border:1px solid #CFDAD8;border-radius:999px;padding:8px 14px;min-height:40px">ربو</button>
-                  <button type="button" aria-pressed="false"
-                    style="background:#fff;border:1px solid #CFDAD8;border-radius:999px;padding:8px 14px;min-height:40px">كلى</button>
-                  <button type="button" aria-pressed="false"
-                    style="background:#fff;border:1px solid #CFDAD8;border-radius:999px;padding:8px 14px;min-height:40px">كبد</button>
-                  <button type="button" aria-pressed="false"
-                    style="background:#fff;border:1px solid #CFDAD8;border-radius:999px;padding:8px 14px;min-height:40px">غدة
-                    درقية</button>
-                  <button type="button" aria-pressed="false"
-                    style="background:#fff;border:1px solid #CFDAD8;border-radius:999px;padding:8px 14px;min-height:40px">+
-                    أخرى</button>
-                </div>
-              </div>
-              <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">الشكوى أو المرض
-                الحالي<textarea placeholder="اشرح باختصار ما تعانيه الآن ومنذ متى"></textarea></label>
-              <div style="display:flex;flex-wrap:wrap;gap:16px">
-                <label
-                  style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">الأدوية
-                  التي تتناولها حاليًا<textarea placeholder="اسم الدواء والتركيز، كل دواء في سطر"></textarea></label>
-                <label
-                  style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">حساسية
-                  (أدوية، طعام…)<textarea placeholder="مثال: حساسية من البنسلين"></textarea></label>
-              </div>
-              <div style="display:flex;flex-wrap:wrap;gap:16px">
-                <label
-                  style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">عمليات
-                  جراحية سابقة<textarea></textarea></label>
-                <label
-                  style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">أمراض
-                  وراثية في العائلة<textarea></textarea></label>
-              </div>
-            </div>
-          </section>
-
-          <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:26px">
-            <h2 style="margin:0 0 6px;font-size:20px;font-weight:700">٥. المستندات الطبية</h2>
-            <p style="margin:0 0 20px;font-size:14px;color:#5B706F">ارفع ما لديك، وسيكون جاهزًا لأي دكتور تسمح له
-              بالاطلاع.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:14px">
-              <div
-                style="flex:1 1 200px;border:1.5px dashed #9DB8B5;border-radius:14px;background:#F0F6F5;padding:20px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B6E6E" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path>
-                </svg>
-                <b style="font-size:15px">تحاليل</b><span style="font-size:13px;color:#5B706F">PDF أو صورة</span>
-                <button type="button"
-                  style="background:#fff;border:1px solid #0B6E6E;color:#0B6E6E;border-radius:10px;padding:8px 14px;font-weight:600;min-height:40px">اختيار
-                  ملفات</button>
-              </div>
-              <div
-                style="flex:1 1 200px;border:1.5px dashed #9DB8B5;border-radius:14px;background:#F0F6F5;padding:20px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B6E6E" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path>
-                </svg>
-                <b style="font-size:15px">أشعة</b><span style="font-size:13px;color:#5B706F">صور أو DICOM</span>
-                <button type="button"
-                  style="background:#fff;border:1px solid #0B6E6E;color:#0B6E6E;border-radius:10px;padding:8px 14px;font-weight:600;min-height:40px">اختيار
-                  ملفات</button>
-              </div>
-              <div
-                style="flex:1 1 200px;border:1.5px dashed #9DB8B5;border-radius:14px;background:#F0F6F5;padding:20px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B6E6E" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path>
-                </svg>
-                <b style="font-size:15px">روشتات وتقارير</b><span style="font-size:13px;color:#5B706F">سابقة أو
-                  حالية</span>
-                <button type="button"
-                  style="background:#fff;border:1px solid #0B6E6E;color:#0B6E6E;border-radius:10px;padding:8px 14px;font-weight:600;min-height:40px">اختيار
-                  ملفات</button>
-              </div>
-              <div
-                style="flex:1 1 200px;border:1.5px dashed #9DB8B5;border-radius:14px;background:#F0F6F5;padding:20px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B6E6E" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path>
-                </svg>
-                <b style="font-size:15px">صورة البطاقة</b><span style="font-size:13px;color:#5B706F">اختياري، للتأكد من
-                  الهوية</span>
-                <button type="button"
-                  style="background:#fff;border:1px solid #0B6E6E;color:#0B6E6E;border-radius:10px;padding:8px 14px;font-weight:600;min-height:40px">اختيار
-                  ملف</button>
-              </div>
-            </div>
-            <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:14px">
-              <div
-                style="display:flex;align-items:center;gap:10px;border:1px solid #DDE6E4;border-radius:10px;padding:10px 12px">
-                <span style="flex:1;min-width:0">تحليل-سكر-تراكمي.pdf</span><span
-                  style="color:#5B706F;font-size:13px">تحاليل</span><span
-                  style="color:#1F7A48;font-weight:600;font-size:13px">تم الرفع</span></div>
-              <div
-                style="display:flex;align-items:center;gap:10px;border:1px solid #DDE6E4;border-radius:10px;padding:10px 12px">
-                <span style="flex:1;min-width:0">أشعة-صدر.jpg</span><span
-                  style="color:#5B706F;font-size:13px">أشعة</span><span
-                  style="color:#1F7A48;font-weight:600;font-size:13px">تم الرفع</span></div>
-            </div>
-          </section>
-
-          <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:26px">
-            <h2 style="margin:0 0 20px;font-size:20px;font-weight:700">٦. الخصوصية والموافقة</h2>
-            <div style="font-size:14px;font-weight:500;margin-bottom:12px">من يمكنه الاطلاع على ملفي الطبي؟</div>
-            <div style="display:flex;flex-direction:column;gap:10px">
-              <label
-                style="display:flex;align-items:flex-start;gap:12px;border:1.5px solid #0B6E6E;background:#F0F8F7;border-radius:12px;padding:14px;font-size:15px"><input
-                  type="radio" name="vis" checked="" style="margin-top:3px"><span><b>الأطباء الذين أحجز معهم
-                    فقط</b><br><span style="font-size:13px;color:#5B706F">يظهر لهم ملفي عند الحجز أو
-                    الاستشارة</span></span></label>
-              <label
-                style="display:flex;align-items:flex-start;gap:12px;border:1px solid #CFDAD8;border-radius:12px;padding:14px;font-size:15px"><input
-                  type="radio" name="vis" style="margin-top:3px"><span><b>كل الأطباء الموثّقين على المنصة</b><br><span
-                    style="font-size:13px;color:#5B706F">يمكنهم البحث عني بالرقم القومي عند الحاجة</span></span></label>
-              <label
-                style="display:flex;align-items:flex-start;gap:12px;border:1px solid #CFDAD8;border-radius:12px;padding:14px;font-size:15px"><input
-                  type="radio" name="vis" style="margin-top:3px"><span><b>أنا فقط</b><br><span
-                    style="font-size:13px;color:#5B706F">أمنح الإذن يدويًا لكل دكتور</span></span></label>
-            </div>
-            <label
-              style="margin-top:18px;display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.7"><input
-                type="checkbox" style="margin-top:4px">أوافق على <u>الشروط والأحكام</u> و<u>سياسة الخصوصية</u>، وأقر
-              بصحة البيانات المُدخلة.</label>
-          </section>
-
-          <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
-            <button type="button"
-              style="background:#fff;border:1px solid #CFDAD8;border-radius:12px;padding:14px 24px;font-weight:600;min-height:48px">حفظ
-              كمسودة</button>
-            <a href="patient-home.html"
-              style="background:#0B6E6E;color:#fff;border-radius:12px;padding:14px 36px;font-weight:700;font-size:16px;min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center">إنشاء
-              الحساب</a>
-          </div>
-
-        </main>
-      </div>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>CareviaEGT</span></a>
+    <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
+<a href="index.html">الرئيسية</a>
+<a href="doctors.html">الأطباء</a>
+<a href="hospitals.html">المستشفيات</a>
+<a href="pharmacies.html">الصيدليات</a>
+<a href="laboratories.html">المعامل</a>
+<a href="radiology.html">الأشعة</a>
+<a href="search.html">بحث</a>
+<a href="messages.html">الرسائل</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="notifications.html" data-bell data-bell-target="notifications.html" aria-label="الإشعارات">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <span class="icon-btn__badge" data-bell-count hidden>0</span>
+      </a>
+      <a class="btn btn--outline btn--sm" href="login.html" data-auth="out">تسجيل الدخول</a>
+      <a class="btn btn--sm" href="patient.html" data-auth="in" hidden><span data-user-name>حسابي</span></a>
     </div>
   </div>
+</header>
 
+
+  <main id="main">
+  <div class="container auth">
+    <div class="auth__card">
+      <span class="auth__role">مريض</span>
+      <h1>أنشئ ملفك الطبي</h1>
+      <p class="sub">ملف واحد فيه تاريخك المرضي وتحاليلك وأشعتك، وتختار بنفسك مين يقدر يشوفه.</p>
+      <form id="register-form" novalidate data-fixed-role="patient">
+        <div class="field">
+          <label>نوع الحساب</label>
+          <div class="role-fixed"><b>مريض</b><a href="register.html">تغيير نوع الحساب</a></div>
+          <input type="hidden" name="role" value="patient">
+          <span class="form-note" id="role-note">هتسجّل كـمريض.</span>
+          <span class="field__error" data-err="role" hidden>نوع الحساب غير معروف.</span>
+        </div>
+        <div class="patient-only is-on" id="patient-fields">
+<section class="step"><h2 class="step__title"><span class="step__num">١</span> البيانات الشخصية</h2><div class="step__body"><div class="field"><label for="full-name">الاسم بالكامل *</label><input id="full-name" name="full-name" type="text" autocomplete="name" placeholder="محمد أحمد علي"><span class="field__error" data-err="name" hidden>اكتب الاسم (٣ حروف على الأقل).</span></div><div class="grid-2"><div class="field"><label for="email">البريد الإلكتروني *</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"><span class="field__error" data-err="email" hidden>بريد غير صحيح أو مسجّل بالفعل.</span></div><div class="field"><label for="phone">رقم الموبايل *</label><input id="phone" name="phone" type="text" autocomplete="tel" placeholder="01012345678"><span class="field__error" data-err="phone" hidden>رقم غير صحيح، ١١ رقم يبدأ بـ 01.</span></div></div><div class="grid-2"><div class="field"><label for="password">كلمة المرور *</label><input id="password" name="password" type="password" autocomplete="new-password" placeholder="٦ أحرف على الأقل"><span class="field__error" data-err="password" hidden>٦ أحرف على الأقل.</span></div><div class="field"><label for="password2">تأكيد كلمة المرور *</label><input id="password2" name="password2" type="password" autocomplete="new-password" placeholder="اكتبها تاني"><span class="field__error" data-err="password2" hidden>كلمتين المرور مش متطابقين.</span></div></div><div class="grid-2"><div class="field"><label for="national-id">الرقم القومي *</label><input id="national-id" name="national-id" type="text" placeholder="29001012345678"><span class="field__error" data-err="nationalId" hidden>الرقم القومي لازم ١٤ رقم.</span></div><div class="field"><label for="dob">تاريخ الميلاد</label><input id="dob" name="dob" type="date" placeholder=""></div></div></div></section>
+<section class="step"><h2 class="step__title"><span class="step__num">٢</span> وسائل التواصل</h2><div class="step__body"><div class="grid-2"><div class="field"><label for="whatsapp">رقم الواتساب</label><input id="whatsapp" name="whatsapp" type="text" placeholder="لو مختلف عن الموبايل"></div><div class="field"><label for="blood-type">فصيلة الدم</label><select id="blood-type" name="blood-type"><option value="">مش عارف</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div></div></div></section>
+<section class="step"><h2 class="step__title"><span class="step__num">٣</span> العنوان والموقع</h2><div class="step__body"><div class="grid-2"><div class="field"><label for="governorate">المحافظة</label><select id="governorate" name="governorate">
+                <option value="">اختر المحافظة</option>
+                <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option>
+                <option>الغربية</option><option>الدقهلية</option><option>الشرقية</option>
+                <option>المنوفية</option><option>أسيوط</option><option>أسوان</option><option>البحر الأحمر</option>
+              </select></div><div class="field"><label for="address">العنوان بالتفصيل</label><input id="address" name="address" type="text" placeholder="الشارع، رقم العمارة، الدور"></div></div></div></section>
+<section class="step"><h2 class="step__title"><span class="step__num">٤</span> الملف الطبي</h2><div class="step__body"><div class="field"><label for="chronic">أمراض مزمنة (لو فيه)</label><textarea id="chronic" name="chronic" rows="3" placeholder="سكر، ضغط، ربو…"></textarea></div><div class="grid-2"><div class="field"><label for="allergies">حساسية من أدوية أو أكل</label><textarea id="allergies" name="allergies" rows="2" placeholder="لو مفيش اكتب: لا يوجد"></textarea></div><div class="field"><label for="meds">أدوية بتاخدها بانتظام</label><textarea id="meds" name="meds" rows="2" placeholder="اسم الدواء والجرعة"></textarea></div></div><fieldset><legend>جهة اتصال للطوارئ</legend><div class="grid-2"><div class="field"><label for="emergency-name">الاسم</label><input id="emergency-name" name="emergency-name" type="text" placeholder=""></div><div class="field"><label for="emergency-relation">صلة القرابة</label><input id="emergency-relation" name="emergency-relation" type="text" placeholder=""></div></div><div class="field"><label for="emergency-phone">رقم الموبايل</label><input id="emergency-phone" name="emergency-phone" type="tel" placeholder="01012345678"></div></fieldset></div></section>
+<section class="step"><h2 class="step__title"><span class="step__num">٥</span> المستندات الطبية</h2><div class="step__body"><div class="file-field"><label for="doc-id">صورة البطاقة (وش وضهر)</label><input id="doc-id" name="doc-id" type="file" accept="image/*,application/pdf"><small>اختياري — بتسرّع التوثيق. صورة أو PDF.</small></div><div class="grid-2"><div class="file-field"><label for="doc-lab">آخر تحاليل</label><input id="doc-lab" name="doc-lab" type="file" accept="image/*,application/pdf"><small>اختياري — صورة أو PDF.</small></div><div class="file-field"><label for="doc-rad">آخر أشعة</label><input id="doc-rad" name="doc-rad" type="file" accept="image/*,application/pdf"><small>اختياري — صورة أو PDF.</small></div></div></div></section>
+<section class="step"><h2 class="step__title"><span class="step__num">٦</span> الخصوصية والموافقة</h2><div class="step__body"><div class="field"><label>مين يقدر يشوف ملفك الطبي؟</label><label class="row" style="gap:10px;align-items:flex-start;font-size:14px"><input type="radio" name="visibility" value="treating" checked style="width:auto;margin-top:4px"><span>الأطباء اللي بحجز معاهم بس <small class="muted">— يظهر لهم ملفي عند الحجز أو الاستشارة</small></span></label><label class="row" style="gap:10px;align-items:flex-start;font-size:14px"><input type="radio" name="visibility" value="verified" style="width:auto;margin-top:4px"><span>كل الأطباء الموثّقين <small class="muted">— يقدروا يبحثوا عني بالرقم القومي</small></span></label><label class="row" style="gap:10px;align-items:flex-start;font-size:14px"><input type="radio" name="visibility" value="private" style="width:auto;margin-top:4px"><span>أنا بس <small class="muted">— أمنح الإذن يدويًا لكل دكتور</small></span></label></div><div class="field"><label class="row" style="gap:10px;align-items:flex-start;font-size:14px"><input id="terms" name="terms" type="checkbox" style="width:auto;margin-top:4px"><span>أوافق على <a href="terms.html">الشروط والأحكام</a> و<a href="privacy.html">سياسة الخصوصية</a>.</span></label><span class="field__error" data-err="terms" id="terms-error" hidden>لازم توافق على الشروط.</span></div></div></section></div>
+        <div class="doctor-only" id="doctor-fields"></div>
+        <div class="facility-only" id="facility-fields"></div>
+        <div class="admin-only" id="admin-fields"></div>
+        <button class="btn w-full" type="submit">إنشاء الحساب</button>
+        <p class="form-note">البيانات بتتخزن على جهازك في النسخة التجريبية، والصفحة دي بتعمل حساب مريض بس.</p>
+        <p class="small">عندك حساب مريض؟ <a href="login-patient.html">ادخل من هنا</a> · <a href="register.html">نوع حساب تاني</a></p>
+      </form>
+    </div>
+    <aside class="auth__side">
+      <h2>أنشئ ملفك الطبي</h2>
+      <ul>
+          <li>حجوزاتك ونتايج تحاليلك وأشعتك في مكان واحد</li>
+          <li>تختار مين يشوف ملفك: أطباؤك بس أو كل الأطباء الموثّقين</li>
+          <li>تقدر تغيّر إعدادات الخصوصية في أي وقت</li>
+          <li>الملف بيتبني خطوة خطوة وتقدر تكمله بعدين</li></ul>
+      <p class="small mt-4">حساب تجريبي: <code style="direction:ltr">patient@carevia.test</code> — كلمة المرور <code style="direction:ltr">Demo@1234</code></p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>CareviaEGT</span></a>
+        <p class="mt-3 small">منصة رعاية صحية تجمع المريض والطبيب والمستشفى والصيدلية والمعمل ومركز الأشعة في مكان واحد، وتحفظ الملف الطبي بشكل منظم وآمن.</p>
+      </div>
+      <div>
+        <h3>الخدمات</h3>
+        <ul>
+          <li><a href="doctors.html">حجز طبيب</a></li>
+          <li><a href="hospitals.html">المستشفيات</a></li>
+          <li><a href="pharmacies.html">الصيدليات</a></li>
+          <li><a href="laboratories.html">معامل التحاليل</a></li>
+          <li><a href="radiology.html">مراكز الأشعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>حسابي</h3>
+        <ul>
+          <li><a href="login.html">تسجيل الدخول</a></li>
+          <li><a href="register.html">إنشاء حساب</a></li>
+          <li><a href="patient.html">لوحة المريض</a></li>
+          <li><a href="notifications.html">الإشعارات</a></li>
+          <li><a href="favorites.html">المفضلة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>المنصة</h3>
+        <ul>
+          <li><a href="about.html">عن المنصة</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="help.html">المساعدة والأسئلة الشائعة</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="terms.html">الشروط والأحكام</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© 2026 CareviaEGT — مشروع تجريبي.</span>
+      <span>⚠ جميع البيانات والأسماء والأسعار في هذا الموقع تجريبية (Demo Data) وليست بيانات مرضى حقيقية.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-stack" aria-live="polite"></div>
 </body>
-
 </html>

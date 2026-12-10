@@ -1,181 +1,154 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>لوحة الصيدلية | اسم المنصة</title>
+  <meta name="description" content="الروشتات الواردة، المخزون، وطلبات التوصيل.">
+  <meta name="theme-color" content="#0B6E6E">
+  <title>لوحة الصيدلية | CareviaEGT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lang.css">
+  <link rel="stylesheet" href="css/pharmacy-dashboard.css">
+  <script src="data/demo-data.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/remote.js" defer></script>
+  <script src="js/remote-bridge.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/pharmacy-dashboard.js" defer></script>
 </head>
-
 <body class="role-pharmacy">
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
 
-  <div class="app app--dashboard">
-
-    <aside
-      style="flex:0 0 250px;min-width:220px;background:#fff;border-left:1px solid #DDE6E4;padding:22px 16px;display:flex;flex-direction:column;gap:20px;align-self:stretch">
-      <div style="display:flex;align-items:center;gap:10px;padding:0 6px">
-        <div
-          style="width:36px;height:36px;border-radius:10px;background:#0B6E6E;display:flex;align-items:center;justify-content:center">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"
-            stroke-linecap="round" aria-hidden="true">
-            <path d="M12 4v16M4 12h16"></path>
-          </svg></div>
-        <span style="font-size:17px;font-weight:700">اسم المنصة</span>
-      </div>
-      <nav style="display:flex;flex-direction:column;gap:4px;font-size:15px">
-        <a href="pharmacy-dashboard.html"
-          style="padding:11px 14px;border-radius:10px;background:#E3F3EA;color:#1F7A48;font-weight:700">نظرة عامة</a>
-        <a href="pharmacy-dashboard.html" style="padding:11px 14px;color:#4A6261">المخزون والأدوية</a>
-        <a href="pharmacy-dashboard.html"
-          style="padding:11px 14px;color:#4A6261;display:flex;justify-content:space-between">طلبات المرضى <span
-            style="background:#1F7A48;color:#fff;font-size:12px;border-radius:999px;padding:1px 9px">٤</span></a>
-        <a href="pharmacy-dashboard.html" style="padding:11px 14px;color:#4A6261">الروشتات الواردة</a>
-        <a href="pharmacy-dashboard.html" style="padding:11px 14px;color:#4A6261">التوصيل</a>
-        <a href="pharmacy-dashboard.html" style="padding:11px 14px;color:#4A6261">ساعات العمل</a>
-        <a href="pharmacy-dashboard.html" style="padding:11px 14px;color:#4A6261">ملف الصيدلية</a>
-      </nav>
-      <div
-        style="margin-top:auto;display:flex;align-items:center;gap:10px;border-top:1px solid #EDF2F1;padding-top:16px">
-        <div style="width:40px;height:40px;border-radius:12px;background:#E3F3EA;flex:none"></div>
-        <div style="font-size:14px;min-width:0"><b>صيدلية [الاسم]</b>
-          <div style="font-size:12px;color:#5B706F">حساب مفعّل</div>
-        </div>
-      </div>
-    </aside>
-
-    <main
-      style="flex:1 1 600px;min-width:0;padding:28px 32px 56px;display:flex;flex-direction:column;gap:24px;max-width:1110px">
-
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px">
-        <div>
-          <h1 style="margin:0 0 4px;font-size:28px;font-weight:700">مخزون الصيدلية وطلبات المرضى</h1>
-          <div style="font-size:15px;color:#5B706F">اجعل المرضى يعرفون ما هو متوفر قبل أن يأتوا</div>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <div style="display:flex;align-items:center;gap:12px;background:#E3F3EA;border-radius:12px;padding:10px 16px">
-            <b style="font-size:14px;color:#14502F">مفتوحة الآن</b><input type="checkbox" checked=""
-              aria-label="مفتوحة الآن"></div>
-          <div
-            style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #DDE6E4;border-radius:12px;padding:10px 16px">
-            <b style="font-size:14px">التوصيل</b><input type="checkbox" checked="" aria-label="التوصيل"></div>
-        </div>
-      </div>
-
-      <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:22px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-          <h2 style="margin:0;font-size:18px;font-weight:700">طلبات المرضى عن الأدوية</h2><span
-            style="font-size:13px;color:#5B706F">من المرضى القريبين منك</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div
-            style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1px solid #DDE6E4;border-radius:12px;padding:14px 16px">
-            <div style="flex:1 1 220px;min-width:0"><b style="font-size:15px">[اسم الدواء وتركيزه]</b>
-              <div style="font-size:12.5px;color:#5B706F;margin-top:2px">مريض يسأل — منذ ٥ دقائق — يبعد [١] كم</div>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button"
-                style="background:#1F7A48;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px;min-height:38px">متوفر</button><button
-                type="button"
-                style="background:#fff;border:1px solid #CFDAD8;border-radius:8px;padding:8px 16px;font-size:13px;min-height:38px">غير
-                متوفر</button><button type="button"
-                style="background:#fff;border:1px solid #1F7A48;color:#1F7A48;border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px;min-height:38px">اقتراح
-                بديل</button></div>
-          </div>
-          <div
-            style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1px solid #DDE6E4;border-radius:12px;padding:14px 16px">
-            <div style="flex:1 1 220px;min-width:0"><b style="font-size:15px">[اسم دواء آخر]</b>
-              <div style="font-size:12.5px;color:#5B706F;margin-top:2px">مريض يسأل — منذ ٢٠ دقيقة — يريد توصيل</div>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button"
-                style="background:#1F7A48;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px;min-height:38px">متوفر</button><button
-                type="button"
-                style="background:#fff;border:1px solid #CFDAD8;border-radius:8px;padding:8px 16px;font-size:13px;min-height:38px">غير
-                متوفر</button><button type="button"
-                style="background:#fff;border:1px solid #1F7A48;color:#1F7A48;border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px;min-height:38px">اقتراح
-                بديل</button></div>
-          </div>
-        </div>
-      </section>
-
-      <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:22px">
-        <div
-          style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px">
-          <h2 style="margin:0;font-size:18px;font-weight:700">المخزون</h2>
-          <div style="display:flex;flex-wrap:wrap;gap:10px"><input type="search" aria-label="بحث في المخزون"
-              placeholder="ابحث باسم الدواء أو المادة الفعالة" style="min-width:260px"><button type="button"
-              style="background:#1F7A48;color:#fff;border:0;border-radius:10px;padding:8px 18px;font-weight:700;min-height:40px">+
-              إضافة دواء</button></div>
-        </div>
-        <div style="overflow-x:auto">
-          <table style="width:100%;border-collapse:collapse;font-size:14px;min-width:560px">
-            <thead>
-              <tr style="background:#F5F8F7;text-align:right">
-                <th style="padding:10px 12px;font-weight:600">الدواء</th>
-                <th style="padding:10px 12px;font-weight:600">المادة الفعالة</th>
-                <th style="padding:10px 12px;font-weight:600">الشكل والتركيز</th>
-                <th style="padding:10px 12px;font-weight:600">متوفر</th>
-                <th style="padding:10px 12px;font-weight:600">آخر تحديث</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="border-top:1px solid #EDF2F1">
-                <td style="padding:10px 12px;font-weight:600">[اسم تجاري]</td>
-                <td style="padding:10px 12px">[مادة فعالة]</td>
-                <td style="padding:10px 12px">أقراص [٥٠٠ مجم]</td>
-                <td style="padding:10px 12px"><input type="checkbox" checked="" aria-label="متوفر"></td>
-                <td style="padding:10px 12px;color:#5B706F">اليوم</td>
-              </tr>
-              <tr style="border-top:1px solid #EDF2F1">
-                <td style="padding:10px 12px;font-weight:600">[اسم تجاري]</td>
-                <td style="padding:10px 12px">[مادة فعالة]</td>
-                <td style="padding:10px 12px">شراب [١٢٠ مجم/٥ مل]</td>
-                <td style="padding:10px 12px"><input type="checkbox" checked="" aria-label="متوفر"></td>
-                <td style="padding:10px 12px;color:#5B706F">اليوم</td>
-              </tr>
-              <tr style="border-top:1px solid #EDF2F1">
-                <td style="padding:10px 12px;font-weight:600">[اسم تجاري]</td>
-                <td style="padding:10px 12px">[مادة فعالة]</td>
-                <td style="padding:10px 12px">حقن [٥٠ مجم]</td>
-                <td style="padding:10px 12px"><input type="checkbox" aria-label="متوفر"></td>
-                <td style="padding:10px 12px;color:#5B706F">أمس</td>
-              </tr>
-              <tr style="border-top:1px solid #EDF2F1">
-                <td style="padding:10px 12px;font-weight:600">[اسم تجاري]</td>
-                <td style="padding:10px 12px">[مادة فعالة]</td>
-                <td style="padding:10px 12px">أقراص [١٠ مجم]</td>
-                <td style="padding:10px 12px"><input type="checkbox" checked="" aria-label="متوفر"></td>
-                <td style="padding:10px 12px;color:#5B706F">منذ يومين</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div
-          style="margin-top:14px;font-size:13px;color:#5B706F;background:#F5F8F7;border-radius:10px;padding:12px 14px;line-height:1.7">
-          يظهر المتوفر فقط في نتائج المرضى. يمكنك أيضًا رفع قائمة المخزون كاملة من ملف Excel.</div>
-      </section>
-
-      <section style="background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:22px">
-        <h2 style="margin:0 0 14px;font-size:18px;font-weight:700">الروشتات الواردة</h2>
-        <div
-          style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1px solid #DDE6E4;border-radius:12px;padding:14px 16px">
-          <div style="width:56px;height:56px;border-radius:10px;background:#F0F4F3;flex:none"></div>
-          <div style="flex:1 1 220px;min-width:0"><b style="font-size:15px">روشتة من [اسم المريض]</b>
-            <div style="font-size:12.5px;color:#5B706F;margin-top:2px">د. [الاسم] — ٣ أصناف — تحتاج توصيل</div>
-          </div>
-          <button type="button"
-            style="background:#1F7A48;color:#fff;border:0;border-radius:8px;padding:9px 18px;font-weight:600;font-size:13px;min-height:40px">فتح
-            وتجهيز الطلب</button>
-        </div>
-      </section>
-
-    </main>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>CareviaEGT</span></a>
+    <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
+<a href="index.html">الرئيسية</a>
+<a href="doctors.html">الأطباء</a>
+<a href="hospitals.html">المستشفيات</a>
+<a href="pharmacies.html">الصيدليات</a>
+<a href="laboratories.html">المعامل</a>
+<a href="radiology.html">الأشعة</a>
+<a href="search.html">بحث</a>
+<a href="messages.html">الرسائل</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="notifications.html" data-bell data-bell-target="notifications.html" aria-label="الإشعارات">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <span class="icon-btn__badge" data-bell-count hidden>0</span>
+      </a>
+      <a class="btn btn--outline btn--sm" href="login.html" data-auth="out">تسجيل الدخول</a>
+      <a class="btn btn--sm" href="patient.html" data-auth="in" hidden><span data-user-name>حسابي</span></a>
+    </div>
   </div>
+</header>
 
+<main id="main">
+  <div class="container">
+    <div class="alert alert--warning mt-4" id="demo-banner" hidden>
+      <b>عرض تجريبي:</b> أنت مش مسجّل دخول، فالصفحة بتعرض بيانات وهمية. <a href="login.html?next=__NAME__.html">سجّل دخولك</a> عشان التعديلات تتحفظ.
+    </div>
+  </div>
+  <div class="container dash-shell role-pharmacy">
+    <div class="dash-head">
+      <div>
+        <span class="role-badge">● لوحة الصيدلية</span>
+        <h1 class="mt-2">صيدلية العزبي — فرع الدقي</h1>
+        <p>الروشتات الواردة، المخزون، وطلبات التوصيل.</p>
+      </div>
+    </div>
+
+    <div class="kpis"><div class="kpi"><b data-kpi="pending">12</b><span>روشتة واردة</span></div><div class="kpi"><b>5</b><span>طلب توصيل</span></div><div class="kpi"><b>318</b><span>صنف متوفر</span></div><div class="kpi"><b>4</b><span>أصناف ناقصة</span></div></div>
+
+    <div class="block">
+      <h2>روشتات واردة</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>المريض</th><th>اليوم</th><th>الميعاد</th><th>الحالة</th><th>إجراء</th></tr></thead>
+          <tbody id="rows"><tr><td><b>منى عبد الرحمن</b></td><td>أموكسيسيلين 500</td><td>10:02</td><td data-status><span class="badge badge--warning">قيد الانتظار</span></td><td><div class="row-actions"><button class="btn btn--sm" type="button" data-act data-next="confirmed">تجهيز الطلب</button><button class="btn btn--ghost btn--sm" type="button" data-reject>رفض</button></div></td></tr><tr><td><b>خالد فؤاد</b></td><td>كونكور 5 مجم</td><td>10:20</td><td data-status><span class="badge badge--warning">قيد الانتظار</span></td><td><div class="row-actions"><button class="btn btn--sm" type="button" data-act data-next="confirmed">تجهيز الطلب</button><button class="btn btn--ghost btn--sm" type="button" data-reject>رفض</button></div></td></tr><tr><td><b>سارة إبراهيم</b></td><td>فيتامين د 50000</td><td>11:05</td><td data-status><span class="badge badge--success">مؤكد</span></td><td><div class="row-actions"></div></td></tr><tr><td><b>يوسف حسن</b></td><td>إنسولين</td><td>11:40</td><td data-status><span class="badge badge--info">مكتمل</span></td><td><div class="row-actions"></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+
+    <div class="block">
+      <h2>مواعيد العمل</h2>
+      <p class="small muted">اقفل الأيام أو المواعيد اللي مش متاحة، وهتتقفل تلقائيًا في صفحة الحجز.</p>
+      <div id="schedule-editor"></div>
+    </div>
+
+    <div class="block">
+      <h2>تقييمات المرضى</h2>
+      <div id="reviews-list"></div>
+    </div>
+
+    <div class="block">
+      <h2>إجراءات سريعة</h2>
+      <div class="row">
+        <a class="btn btn--ghost btn--sm" href="notifications.html">الإشعارات</a>
+        <a class="btn btn--ghost btn--sm" href="messages.html">الرسائل</a>
+        <a class="btn btn--ghost btn--sm" href="settings.html">إعدادات الحساب</a>
+        <a class="btn btn--ghost btn--sm" href="index.html">الصفحة الرئيسية</a>
+        <a class="btn btn--ghost btn--sm" href="help.html">المساعدة</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>CareviaEGT</span></a>
+        <p class="mt-3 small">منصة رعاية صحية تجمع المريض والطبيب والمستشفى والصيدلية والمعمل ومركز الأشعة في مكان واحد، وتحفظ الملف الطبي بشكل منظم وآمن.</p>
+      </div>
+      <div>
+        <h3>الخدمات</h3>
+        <ul>
+          <li><a href="doctors.html">حجز طبيب</a></li>
+          <li><a href="hospitals.html">المستشفيات</a></li>
+          <li><a href="pharmacies.html">الصيدليات</a></li>
+          <li><a href="laboratories.html">معامل التحاليل</a></li>
+          <li><a href="radiology.html">مراكز الأشعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>حسابي</h3>
+        <ul>
+          <li><a href="login.html">تسجيل الدخول</a></li>
+          <li><a href="register.html">إنشاء حساب</a></li>
+          <li><a href="patient.html">لوحة المريض</a></li>
+          <li><a href="notifications.html">الإشعارات</a></li>
+          <li><a href="favorites.html">المفضلة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>المنصة</h3>
+        <ul>
+          <li><a href="about.html">عن المنصة</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="help.html">المساعدة والأسئلة الشائعة</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="terms.html">الشروط والأحكام</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© 2026 CareviaEGT — مشروع تجريبي.</span>
+      <span>⚠ جميع البيانات والأسماء والأسعار في هذا الموقع تجريبية (Demo Data) وليست بيانات مرضى حقيقية.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-stack" aria-live="polite"></div>
+<script src="js/provider-tools.js" defer></script>
 </body>
-
 </html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="أنشئ حساب مريض أو طبيب أو جهة طبية.">
+  <meta name="theme-color" content="#0B6E6E">
+  <title>إنشاء حساب | CareviaEGT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lang.css">
+  <link rel="stylesheet" href="css/register.css">
+  <script src="data/demo-data.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/remote.js" defer></script>
+  <script src="js/remote-bridge.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/register.js" defer></script>
+</head>
+<body class="role-patient">
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>CareviaEGT</span></a>
+    <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
+<a href="index.html">الرئيسية</a>
+<a href="doctors.html">الأطباء</a>
+<a href="hospitals.html">المستشفيات</a>
+<a href="pharmacies.html">الصيدليات</a>
+<a href="laboratories.html">المعامل</a>
+<a href="radiology.html">الأشعة</a>
+<a href="search.html">بحث</a>
+<a href="messages.html">الرسائل</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="notifications.html" data-bell data-bell-target="notifications.html" aria-label="الإشعارات">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <span class="icon-btn__badge" data-bell-count hidden>0</span>
+      </a>
+      <a class="btn btn--outline btn--sm" href="login.html" data-auth="out">تسجيل الدخول</a>
+      <a class="btn btn--sm" href="patient.html" data-auth="in" hidden><span data-user-name>حسابي</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container auth role-patient">
+    <div class="auth__card">
+      <h1>إنشاء حساب</h1>
+      <p class="sub">اختار نوع حسابك وكمّل بياناتك. الحسابات الطبية بتتراجع قبل ما تظهر للمرضى.</p>
+      <form id="register-form" novalidate>
+
+        <div class="field">
+          <label>نوع الحساب</label>
+          <div class="type-grid" role="radiogroup" aria-label="نوع الحساب">
+            <label class="type-opt"><input type="radio" name="role" value="patient" checked><span>مريض</span></label>
+            <label class="type-opt"><input type="radio" name="role" value="doctor"><span>طبيب</span></label>
+            <label class="type-opt"><input type="radio" name="role" value="hospital"><span>مستشفى</span></label>
+            <label class="type-opt"><input type="radio" name="role" value="pharmacy"><span>صيدلية</span></label>
+            <label class="type-opt"><input type="radio" name="role" value="laboratory"><span>معمل تحاليل</span></label>
+            <label class="type-opt"><input type="radio" name="role" value="radiology"><span>مركز أشعة</span></label>
+            <label class="type-opt"><input type="radio" name="role" value="admin"><span>إدارة</span></label>
+          </div>
+          <span class="form-note" id="role-note">هتسجّل كمريض.</span>
+          <span class="field__error" data-err="role" hidden>نوع الحساب غير معروف.</span>
+        </div>
+
+        <div class="field">
+          <label for="full-name">الاسم بالكامل *</label>
+          <input id="full-name" name="fullName" type="text" autocomplete="name" placeholder="محمد أحمد علي">
+          <span class="field__error" data-err="name" hidden>اكتب الاسم (٣ حروف على الأقل).</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="email">البريد الإلكتروني *</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+            <span class="field__error" data-err="email" hidden>بريد غير صحيح أو مسجّل بالفعل.</span>
+          </div>
+          <div class="field">
+            <label for="phone">رقم الموبايل *</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+            <span class="field__error" data-err="phone" hidden>رقم غير صحيح، ١١ رقم يبدأ بـ 01.</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="password">كلمة المرور *</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="٦ أحرف على الأقل">
+            <span class="field__error" data-err="password" hidden>٦ أحرف على الأقل.</span>
+          </div>
+          <div class="field">
+            <label for="password2">تأكيد كلمة المرور *</label>
+            <input id="password2" name="password2" type="password" autocomplete="new-password">
+            <span class="field__error" data-err="password2" hidden>كلمتين المرور مش متطابقين.</span>
+          </div>
+        </div>
+
+        <!-- ============ حقول المريض ============ -->
+        <div class="patient-only is-on" id="patient-fields">
+          <div class="grid-2">
+            <div class="field">
+              <label for="national-id">الرقم القومي *</label>
+              <input id="national-id" name="nationalId" type="text" inputmode="numeric" maxlength="14" placeholder="١٤ رقم">
+              <span class="field__error" data-err="nationalId" hidden>الرقم القومي لازم ١٤ رقم.</span>
+            </div>
+            <div class="field">
+              <label for="dob">تاريخ الميلاد</label>
+              <input id="dob" name="dob" type="date">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="gender">النوع</label>
+              <select id="gender" name="gender">
+                <option value="">اختر</option>
+                <option value="male">ذكر</option>
+                <option value="female">أنثى</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="blood-type">فصيلة الدم</label>
+              <select id="blood-type" name="bloodType">
+                <option value="">لا أعرف</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="whatsapp">رقم الواتساب</label>
+              <input id="whatsapp" name="whatsapp" type="tel" placeholder="لو مختلف عن الموبايل">
+            </div>
+            <div class="field">
+              <label for="governorate">المحافظة</label>
+              <select id="governorate" name="governorate">
+                <option value="">اختر المحافظة</option>
+                <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option>
+                <option>الغربية</option><option>الدقهلية</option><option>الشرقية</option>
+                <option>المنوفية</option><option>أسيوط</option><option>أسوان</option><option>البحر الأحمر</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="address">العنوان بالتفصيل</label>
+            <input id="address" name="address" type="text" placeholder="الشارع، رقم العمارة، علامة مميزة">
+          </div>
+          <fieldset>
+            <legend>جهة اتصال للطوارئ</legend>
+            <div class="grid-2">
+              <div class="field">
+                <label for="emergency-name">الاسم</label>
+                <input id="emergency-name" name="emergencyName" type="text">
+              </div>
+              <div class="field">
+                <label for="emergency-relation">صلة القرابة</label>
+                <input id="emergency-relation" name="emergencyRelation" type="text" placeholder="أب، زوج، ابن…">
+              </div>
+            </div>
+            <div class="field">
+              <label for="emergency-phone">رقم الموبايل</label>
+              <input id="emergency-phone" name="emergencyPhone" type="tel">
+            </div>
+          </fieldset>
+          <div class="field">
+            <label>مين يقدر يشوف ملفك الطبي؟</label>
+            <label class="row" style="gap:10px;align-items:flex-start;font-size:14px">
+              <input type="radio" name="visibility" value="treating" checked style="width:auto;margin-top:4px">
+              <span>الأطباء اللي بحجز معاهم بس <small class="muted">— يظهر لهم ملفي عند الحجز أو الاستشارة</small></span>
+            </label>
+            <label class="row" style="gap:10px;align-items:flex-start;font-size:14px">
+              <input type="radio" name="visibility" value="verified" style="width:auto;margin-top:4px">
+              <span>كل الأطباء الموثّقين <small class="muted">— يقدروا يبحثوا عني بالرقم القومي</small></span>
+            </label>
+            <label class="row" style="gap:10px;align-items:flex-start;font-size:14px">
+              <input type="radio" name="visibility" value="private" style="width:auto;margin-top:4px">
+              <span>أنا بس <small class="muted">— أمنح الإذن يدويًا لكل دكتور</small></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- ============ حقول الطبيب ============ -->
+        <div class="doctor-only" id="doctor-fields">
+          <div class="grid-2">
+            <div class="field">
+              <label for="specialty">التخصص الرئيسي *</label>
+              <select id="specialty" name="specialty">
+                <option value="">اختر التخصص</option>
+                <option>عظام</option><option>باطنة</option><option>أطفال</option>
+                <option>نساء وتوليد</option><option>قلب</option><option>جلدية</option>
+                <option>أنف وأذن وحنجرة</option><option>عيون</option><option>أسنان</option>
+              </select>
+              <span class="field__error" data-err="specialty" hidden>اختر التخصص.</span>
+            </div>
+            <div class="field">
+              <label for="syndicate">رقم القيد بنقابة الأطباء *</label>
+              <input id="syndicate" name="syndicate" type="text">
+              <span class="field__error" data-err="syndicate" hidden>اكتب رقم القيد.</span>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="clinic-name">اسم العيادة *</label>
+              <input id="clinic-name" name="clinicName" type="text">
+              <span class="field__error" data-err="clinicName" hidden>اكتب اسم العيادة.</span>
+            </div>
+            <div class="field">
+              <label for="exam-price">سعر الكشف (جنيه) *</label>
+              <input id="exam-price" name="examPrice" type="number" min="0">
+              <span class="field__error" data-err="examPrice" hidden>اكتب سعر الكشف.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ حقول الجهات ============ -->
+        <div class="facility-only" id="facility-fields">
+          <div class="field">
+            <label for="facility-name">اسم الجهة *</label>
+            <input id="facility-name" name="facilityName" type="text" placeholder="مستشفى / صيدلية / معمل / مركز أشعة">
+            <span class="field__error" data-err="facilityName" hidden>اكتب اسم الجهة.</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="license">رقم الترخيص *</label>
+              <input id="license" name="license" type="text" placeholder="رقم القيد أو الترخيص">
+              <span class="field__error" data-err="license" hidden>اكتب رقم الترخيص.</span>
+            </div>
+            <div class="field">
+              <label for="facility-address">العنوان *</label>
+              <input id="facility-address" name="facilityAddress" type="text" placeholder="المحافظة والمنطقة">
+              <span class="field__error" data-err="facilityAddress" hidden>اكتب العنوان.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="doc">مستند التوثيق (صورة الترخيص)</label>
+            <input id="doc" name="doc" type="file" accept="image/*,.pdf">
+            <span class="form-note">الملف مش بيترفع لأي سيرفر في النسخة دي، وبيتسجل اسمه بس على جهازك.</span>
+          </div>
+        </div>
+
+        <!-- ============ كود الإدارة ============ -->
+        <div class="admin-only" id="admin-fields">
+          <div class="field">
+            <label for="admin-code">كود إنشاء حساب إدارة *</label>
+            <input id="admin-code" name="adminCode" type="text" placeholder="CAREVIA-ADMIN-2026" style="direction:ltr">
+            <span class="field__error" data-err="adminCode" hidden>كود الإدارة غير صحيح.</span>
+            <span class="form-note">حسابات الإدارة مش بتتفتح للتسجيل العام. الكود التجريبي موجود في README.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="row" style="gap:8px;align-items:flex-start">
+            <input type="checkbox" id="terms" name="terms" style="width:auto;margin-top:4px">
+            <span class="small">أوافق على <a href="terms.html" target="_blank">الشروط والأحكام</a> و<a href="privacy.html" target="_blank">سياسة الخصوصية</a>، وأقر بصحة البيانات المُدخلة.</span>
+          </label>
+          <span class="field__error" data-err="terms" id="terms-error" hidden>لازم توافق على الشروط.</span>
+        </div>
+
+        <button class="btn w-full" type="submit">إنشاء الحساب</button>
+        <p class="form-note">⚠ نسخة تجريبية: الحسابات بتتحفظ في متصفحك بس (localStorage)، مفيش سيرفر ولا قاعدة بيانات. كلمة المرور بتتخزن كـ hash بسيط للعرض فقط — التشفير الحقيقي بيتم على السيرفر.</p>
+        <p class="small" style="border-top:1px solid var(--border);padding-top:12px">صفحة تسجيل مخصصة لكل نوع:
+          <a href="register-patient.html">مريض</a> ·
+          <a href="register-doctor.html">طبيب</a> ·
+          <a href="register-hospital.html">مستشفى</a> ·
+          <a href="register-pharmacy.html">صيدلية</a> ·
+          <a href="register-laboratory.html">معمل</a> ·
+          <a href="register-radiology.html">أشعة</a> ·
+          <a href="register-admin.html">إدارة</a>
+        </p>
+        <p class="small">عندك حساب؟ <a href="login.html">ادخل من هنا</a></p>
+      </form>
+    </div>
+    <aside class="auth__side">
+      <h2>حساب واحد لكل دور</h2>
+      <p>كل نوع حساب له لوحة خاصة وإجراءاته. المريض بيحجز، والطبيب بيقبل، والصيدلية بتجهّز، والإدارة بتوثّق.</p>
+      <ul>
+        <li>مريض: حجز، روشتات، نتايج</li>
+        <li>طبيب: مواعيد وملفات</li>
+        <li>مستشفى: أقسام وأسرّة</li>
+        <li>صيدلية: روشتات ومخزون</li>
+        <li>معمل وأشعة: عينات وتقارير</li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>CareviaEGT</span></a>
+        <p class="mt-3 small">منصة رعاية صحية تجمع المريض والطبيب والمستشفى والصيدلية والمعمل ومركز الأشعة في مكان واحد، وتحفظ الملف الطبي بشكل منظم وآمن.</p>
+      </div>
+      <div>
+        <h3>الخدمات</h3>
+        <ul>
+          <li><a href="doctors.html">حجز طبيب</a></li>
+          <li><a href="hospitals.html">المستشفيات</a></li>
+          <li><a href="pharmacies.html">الصيدليات</a></li>
+          <li><a href="laboratories.html">معامل التحاليل</a></li>
+          <li><a href="radiology.html">مراكز الأشعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>حسابي</h3>
+        <ul>
+          <li><a href="login.html">تسجيل الدخول</a></li>
+          <li><a href="register.html">إنشاء حساب</a></li>
+          <li><a href="patient.html">لوحة المريض</a></li>
+          <li><a href="notifications.html">الإشعارات</a></li>
+          <li><a href="favorites.html">المفضلة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>المنصة</h3>
+        <ul>
+          <li><a href="about.html">عن المنصة</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="help.html">المساعدة والأسئلة الشائعة</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="terms.html">الشروط والأحكام</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© 2026 CareviaEGT — مشروع تجريبي.</span>
+      <span>⚠ جميع البيانات والأسماء والأسعار في هذا الموقع تجريبية (Demo Data) وليست بيانات مرضى حقيقية.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-stack" aria-live="polite"></div>
+</body>
+</html>

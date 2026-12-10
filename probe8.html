@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><body><pre id="out"></pre>
+<iframe id="f" style="width:1200px;height:900px;border:0" src="index.html"></iframe>
+<script>
+const f=document.getElementById('f');const log=[];let phase='boot';
+function done(){document.getElementById('out').textContent=log.join(' || ');}
+function isoPlus(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+f.onload=()=>{
+ const d=f.contentDocument,w=f.contentWindow;
+ if(phase==='boot'){ try{w.HP.Auth.logout(); w.HP.Auth.login('patient@carevia.test','Demo@1234');
+   const r=w.HP.Bookings.create({entity:'د. أحمد سامي',entityId:1,kind:'doctor',name:'منى عبد الرحمن',phone:'01000000001',date:isoPlus(1),time:'١٠:٣٠ ص'});
+   log.push('booking='+JSON.stringify(r.ok!==undefined?r.ok:r)); }catch(e){log.push('ERR1 '+e.message);}
+   phase='doc'; f.src='index.html'; return; }
+ if(phase==='doc'){ try{w.HP.Auth.logout(); w.HP.Auth.login('doctor@carevia.test','Demo@1234');}catch(e){log.push('ERR2 '+e.message);} phase='docpage'; f.src='doctor-dashboard.html'; return; }
+ if(phase==='docpage'){
+   setTimeout(()=>{
+     try{
+       const sel=d.getElementById('rx-patient');
+       log.push('opts='+(sel?sel.options.length:'none'));
+       if(sel&&sel.options.length>1){ sel.selectedIndex=1; }
+       const nameEl=d.querySelector('.rx-name'); if(nameEl) nameEl.value='أوميبرازول 20';
+       d.querySelector('.rx-dose').value='قرص قبل الفطار';
+       d.querySelector('.rx-dur').value='١٤ يوم';
+       d.getElementById('rx-save').click();
+       log.push('saved');
+     }catch(e){log.push('ERR3 '+e.message);}
+     phase='pat'; f.src='index.html';
+   },700); return; }
+ if(phase==='pat'){ try{w.HP.Auth.logout(); w.HP.Auth.login('patient@carevia.test','Demo@1234');}catch(e){} phase='patpage'; f.src='patient.html'; return; }
+ if(phase==='patpage'){
+   setTimeout(()=>{ try{
+     const rx=d.getElementById('rx-list');
+     log.push('rxHas='+/أوميبرازول 20/.test(rx.textContent));
+     const res=d.getElementById('results-list'); log.push('resLen='+res.textContent.trim().length);
+   }catch(e){log.push('ERR4 '+e.message);} done(); },700); return; }
+};
+</script></body>

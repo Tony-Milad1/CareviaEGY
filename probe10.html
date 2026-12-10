@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><body><pre id="out"></pre>
+<iframe id="f" style="width:1200px;height:900px;border:0" src="index.html"></iframe>
+<script>
+const f=document.getElementById('f');const log=[];let phase='boot';
+function done(){document.getElementById('out').textContent=log.join(' || ');}
+function isoPlus(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+const email='labpat'+Date.now()+'@carevia.test';
+f.onload=()=>{
+ const d=f.contentDocument,w=f.contentWindow;
+ if(phase==='boot'){ try{ w.HP.Auth.logout();
+   const reg=w.HP.Auth.register({name:'ريم فؤاد',email:email,phone:'01077776666',password:'Demo@1234',password2:'Demo@1234',terms:true,role:'patient'});
+   log.push('reg='+reg.ok);
+   w.HP.Auth.login(email,'Demo@1234');
+   const b=w.HP.Bookings.create({entity:'معمل المختبر',entityId:1,kind:'laboratory',name:'ريم فؤاد',phone:'01077776666',date:isoPlus(2),time:'٠٩:٣٠ ص'});
+   log.push('book='+b.ok);
+   log.push('badge='+ (w.HP.unreadCount()));
+ }catch(e){log.push('ERR1 '+e.message);}
+ phase='lab'; f.src='index.html'; return; }
+ if(phase==='lab'){ try{w.HP.Auth.logout(); w.HP.Auth.login('lab@carevia.test','Demo@1234');}catch(e){} phase='labpage'; f.src='laboratory-dashboard.html'; return; }
+ if(phase==='labpage'){ setTimeout(()=>{ try{
+   const sel=d.getElementById('res-patient');
+   const opts=[...sel.options].map(o=>o.textContent.trim());
+   log.push('labOpts='+opts.length);
+   sel.selectedIndex=opts.findIndex(t=>t.indexOf('ريم')>=0);
+   d.getElementById('res-name').value='فيتامين د';
+   d.getElementById('res-summary').value='النتيجة 32 نانوجرام/مل — طبيعي.';
+   d.getElementById('res-save').click();
+   log.push('resSaved');
+ }catch(e){log.push('ERR3 '+e.message);} phase='pat'; f.src='index.html'; },800); return; }
+ if(phase==='pat'){ try{w.HP.Auth.logout(); w.HP.Auth.login(email,'Demo@1234');}catch(e){} phase='patpage'; f.src='patient.html'; return; }
+ if(phase==='patpage'){ setTimeout(()=>{ try{
+   const res=d.getElementById('results-list').textContent;
+   log.push('resHasMine='+/فيتامين د/.test(res)+' has32='+/32 نانوجرام/.test(res));
+   log.push('resHasDemo='+/هيموجلوبين/.test(res));
+   const favs=d.getElementById('fav-list').textContent;
+   log.push('favText='+favs.slice(0,40));
+   const badge=d.querySelector('[data-bell-count]');
+   log.push('badgeNow='+(badge?badge.textContent:'none')+' hidden='+(badge?badge.hidden:'?'));
+ }catch(e){log.push('ERR4 '+e.message);} done(); },800); return; }
+};
+</script></body>

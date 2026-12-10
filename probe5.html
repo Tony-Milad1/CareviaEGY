@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><body><pre id="out"></pre>
+<iframe id="f" style="width:1200px;height:900px;border:0" src="index.html"></iframe>
+<script>
+const pages=["404.html", "about.html", "admin-dashboard.html", "contact.html", "doctor-dashboard.html", "doctor.html", "doctors.html", "favorites.html", "forgot-password.html", "help.html", "hospital-dashboard.html", "hospital.html", "hospitals.html", "index.html", "laboratories.html", "laboratory-dashboard.html", "laboratory.html", "login-admin.html", "login-doctor.html", "login-hospital.html", "login-laboratory.html", "login-patient.html", "login-pharmacy.html", "login-radiology.html", "login.html", "messages.html", "notifications.html", "patient.html", "pharmacies.html", "pharmacy-dashboard.html", "pharmacy.html", "privacy.html", "probe.html", "probe2.html", "probe3.html", "probe4.html", "radiology-center.html", "radiology-dashboard.html", "radiology.html", "register-admin.html", "register-doctor.html", "register-hospital.html", "register-laboratory.html", "register-patient.html", "register-pharmacy.html", "register-radiology.html", "register.html", "terms.html"];
+const f=document.getElementById('f');let idx=0;const found={};let phase='init';
+const AR=/[\u0600-\u06FF]/;
+function collect(d){
+ function add(s,where){ s=(s||'').replace(/\s+/g,' ').trim(); if(!s||!AR.test(s))return; const k=s; if(!found[k])found[k]={n:0,where:where}; found[k].n++; }
+ const w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);
+ let n; while((n=w.nextNode())){ if(n.parentNode&&/SCRIPT|STYLE/.test(n.parentNode.tagName))continue; add(n.nodeValue,'text'); }
+ d.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>{['placeholder','title','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v)add(v,'attr:'+a);});});
+ d.querySelectorAll('option').forEach(o=>add(o.textContent,'option'));
+}
+function next(){ idx++; if(idx>=pages.length){ document.getElementById('out').textContent=JSON.stringify(found); document.body.setAttribute('data-done','1'); return;} phase='page'; f.src=pages[idx]; }
+f.onload=()=>{
+ if(phase==='init'){ phase='page'; f.src=pages[0]; return; }
+ const d=f.contentDocument,w=f.contentWindow;
+ setTimeout(()=>{ try{ w.HPI18N.apply('en'); }catch(e){}
+   collect(d); next(); },450);
+};
+</script></body>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ابعتلنا رسالة أو اتصل بفريق الدعم.">
+  <meta name="theme-color" content="#0B6E6E">
+  <title>تواصل معنا | CareviaEGT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lang.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <script src="data/demo-data.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/remote.js" defer></script>
+  <script src="js/remote-bridge.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body class="role-patient">
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>CareviaEGT</span></a>
+    <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
+<a href="index.html">الرئيسية</a>
+<a href="doctors.html">الأطباء</a>
+<a href="hospitals.html">المستشفيات</a>
+<a href="pharmacies.html">الصيدليات</a>
+<a href="laboratories.html">المعامل</a>
+<a href="radiology.html">الأشعة</a>
+<a href="search.html">بحث</a>
+<a href="messages.html">الرسائل</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="notifications.html" data-bell data-bell-target="notifications.html" aria-label="الإشعارات">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <span class="icon-btn__badge" data-bell-count hidden>0</span>
+      </a>
+      <a class="btn btn--outline btn--sm" href="login.html" data-auth="out">تسجيل الدخول</a>
+      <a class="btn btn--sm" href="patient.html" data-auth="in" hidden><span data-user-name>حسابي</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="doc">
+      <h1>تواصل معنا</h1>
+      <p class="lead">عندك سؤال، اقتراح، أو مشكلة في حسابك؟ ابعتلنا وهنرد عليك.</p>
+      <div class="contact-grid">
+        <div class="contact-form">
+          <h2 class="mt-0">ابعت رسالة</h2>
+          <form id="contact-form" novalidate>
+            <div class="field">
+              <label for="c-name">الاسم</label>
+              <input id="c-name" name="name" type="text" required placeholder="اسمك">
+              <span class="field__error" hidden>اكتب اسمك.</span>
+            </div>
+            <div class="field">
+              <label for="c-email">البريد الإلكتروني</label>
+              <input id="c-email" name="email" type="email" required placeholder="name@example.com">
+              <span class="field__error" hidden>بريد غير صحيح.</span>
+            </div>
+            <div class="field">
+              <label for="c-subject">الموضوع</label>
+              <select id="c-subject" name="subject">
+                <option>استفسار عام</option>
+                <option>مشكلة في حجز</option>
+                <option>توثيق حساب طبيب / جهة</option>
+                <option>مشكلة في حسابي</option>
+                <option>اقتراح</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-msg">الرسالة</label>
+              <textarea id="c-msg" name="message" rows="5" required placeholder="اكتب تفاصيل رسالتك…"></textarea>
+              <span class="field__error" hidden>اكتب ١٠ حروف على الأقل.</span>
+            </div>
+            <button class="btn" type="submit">إرسال</button>
+            <p class="small muted">النسخة دي تجريبية، فالرسالة بتتحفظ على جهازك بس.</p>
+          </form>
+        </div>
+        <aside>
+          <h2 class="mt-0">بيانات التواصل</h2>
+          <div class="info-list">
+            <div class="info-item"><div><b>البريد</b><span>support@example.com</span></div></div>
+            <div class="info-item"><div><b>الهاتف</b><span>+20 100 000 0000</span></div></div>
+            <div class="info-item"><div><b>العنوان</b><span>الجيزة، مصر</span></div></div>
+            <div class="info-item"><div><b>مواعيد الرد</b><span>السبت – الخميس، ٩ ص – ٦ م</span></div></div>
+          </div>
+          <div class="note">⚠ في حالة طارئة، اتصل بالإسعاف (١٢٣) فورًا. الموقع مش بديل عن الخدمات الطبية العاجلة.</div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>CareviaEGT</span></a>
+        <p class="mt-3 small">منصة رعاية صحية تجمع المريض والطبيب والمستشفى والصيدلية والمعمل ومركز الأشعة في مكان واحد، وتحفظ الملف الطبي بشكل منظم وآمن.</p>
+      </div>
+      <div>
+        <h3>الخدمات</h3>
+        <ul>
+          <li><a href="doctors.html">حجز طبيب</a></li>
+          <li><a href="hospitals.html">المستشفيات</a></li>
+          <li><a href="pharmacies.html">الصيدليات</a></li>
+          <li><a href="laboratories.html">معامل التحاليل</a></li>
+          <li><a href="radiology.html">مراكز الأشعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>حسابي</h3>
+        <ul>
+          <li><a href="login.html">تسجيل الدخول</a></li>
+          <li><a href="register.html">إنشاء حساب</a></li>
+          <li><a href="patient.html">لوحة المريض</a></li>
+          <li><a href="notifications.html">الإشعارات</a></li>
+          <li><a href="favorites.html">المفضلة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>المنصة</h3>
+        <ul>
+          <li><a href="about.html">عن المنصة</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="help.html">المساعدة والأسئلة الشائعة</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="terms.html">الشروط والأحكام</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© 2026 CareviaEGT — مشروع تجريبي.</span>
+      <span>⚠ جميع البيانات والأسماء والأسعار في هذا الموقع تجريبية (Demo Data) وليست بيانات مرضى حقيقية.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-stack" aria-live="polite"></div>
+</body>
+</html>

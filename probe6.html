@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><body><pre id="out"></pre>
+<iframe id="f" style="width:1200px;height:900px;border:0" src="index.html"></iframe>
+<script>
+const cases=[['patient.html','patient@carevia.test'],['doctor-dashboard.html','doctor@carevia.test'],['admin-dashboard.html','admin@carevia.test'],['hospital-dashboard.html','hospital@carevia.test'],['pharmacy-dashboard.html','pharmacy@carevia.test'],['laboratory-dashboard.html','lab@carevia.test'],['radiology-dashboard.html','radiology@carevia.test'],['messages.html','patient@carevia.test'],['favorites.html','patient@carevia.test'],['notifications.html','patient@carevia.test']];
+const f=document.getElementById('f');let idx=0;const found={};let phase='boot';const AR=/[\u0600-\u06FF]/;
+function add(s,where){ s=(s||'').replace(/\s+/g,' ').trim(); if(!s||!AR.test(s))return; if(!found[s])found[s]={n:0,where:where}; found[s].n++; }
+function collect(d){
+ const w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT); let n;
+ while((n=w.nextNode())){ if(n.parentNode&&/SCRIPT|STYLE/.test(n.parentNode.tagName))continue; add(n.nodeValue,'text'); }
+ d.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>{['placeholder','title','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v)add(v,'attr:'+a);});});
+ d.querySelectorAll('option').forEach(o=>add(o.textContent,'option'));
+}
+function done(){ document.getElementById('out').textContent=JSON.stringify(found); }
+function goLogin(){ phase='login'; f.src='index.html'; }
+f.onload=()=>{
+ const d=f.contentDocument,w=f.contentWindow;
+ if(phase==='boot'){ try{w.HP.Auth.logout(); w.HP.Auth.login(cases[0][1],'Demo@1234');}catch(e){} phase='page'; f.src=cases[0][0]; return; }
+ if(phase==='login'){ try{w.HP.Auth.logout(); w.HP.Auth.login(cases[idx][1],'Demo@1234');}catch(e){} phase='page'; f.src=cases[idx][0]; return; }
+ setTimeout(()=>{
+   try{ w.HPI18N.apply('en'); }catch(e){}
+   collect(d);
+   const btns=[...d.querySelectorAll('.dash__nav button, [data-tab]')];
+   let j=0;
+   (function nx(){ if(j>=btns.length){ idx++; if(idx>=cases.length){done();return;} goLogin(); return;} btns[j++].click(); setTimeout(()=>{ try{w.HPI18N.apply('en');}catch(e){} collect(d); nx(); },160); })();
+ },500);
+};
+</script></body>

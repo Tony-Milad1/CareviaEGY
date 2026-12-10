@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><body>
+<iframe id="f" style="width:375px;height:900px;border:0" src="patient.html"></iframe>
+<script>
+const f=document.getElementById('f');const log=[];
+f.onload=()=>{const d=f.contentDocument,w=f.contentWindow;
+ log.push('loc='+w.location.pathname);
+ try{ w.HP.Auth.logout(); var r=w.HP.Auth.login('patient@carevia.test','Demo@1234'); log.push('login='+JSON.stringify(r)); }catch(e){log.push('ERR '+e.message);}
+ setTimeout(()=>{ const btns=[...d.querySelectorAll('.dash__nav button')]; log.push('btns='+btns.length+' doc='+d.documentElement.scrollWidth);
+  let j=0; (function nx(){ if(j>=btns.length){document.body.setAttribute('data-probe',log.join(' | '));return;} btns[j++].click(); setTimeout(()=>{ log.push('p'+j+'='+d.documentElement.scrollWidth); nx(); },150); })();
+ },600);
+};
+</script></body>

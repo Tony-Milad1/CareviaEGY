@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><body>
+<iframe id="f" style="width:375px;height:900px;border:0" src="index.html"></iframe>
+<script>
+const cases=[['patient.html','patient@carevia.test'],['doctor-dashboard.html','doctor@carevia.test'],['admin-dashboard.html','admin@carevia.test'],['hospital-dashboard.html','hospital@carevia.test'],['pharmacy-dashboard.html','pharmacy@carevia.test'],['laboratory-dashboard.html','lab@carevia.test'],['radiology-dashboard.html','radiology@carevia.test']];
+const f=document.getElementById('f');const res=[];let idx=0;let phase='init';
+function finish(){document.body.setAttribute('data-probe',res.join(' || '));}
+function nextCase(){ idx++; if(idx>=cases.length){finish();return;} phase='page'; f.src=cases[idx][0]; }
+f.onload=()=>{
+ const d=f.contentDocument,w=f.contentWindow;
+ if(phase==='init'){ try{w.HP.Auth.logout(); w.HP.Auth.login(cases[0][1],'Demo@1234');}catch(e){res.push('initERR');} phase='page'; f.src=cases[0][0]; return; }
+ const page=cases[idx][0];
+ setTimeout(()=>{
+  const btns=[...d.querySelectorAll('.dash__nav button, [data-tab]')];
+  if(!btns.length){ res.push(page+':doc='+d.documentElement.scrollWidth+' (no tabs, loc='+w.location.pathname+')'); nextCase(); return; }
+  let j=0; const widths=[d.documentElement.scrollWidth];
+  (function nx(){ if(j>=btns.length){ res.push(page+':max='+Math.max(...widths)+(Math.max(...widths)>380?' OVERFLOW '+widths.join(','):' ok')); nextCase(); return;} btns[j++].click(); setTimeout(()=>{widths.push(d.documentElement.scrollWidth);nx();},140); })();
+ },500);
+};
+</script></body>

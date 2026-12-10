@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="بياناتك المهنية ورقم القيد ومستنداتك، وحسابك بيتوثّق قبل ما يظهر للمرضى.">
+  <meta name="theme-color" content="#0B6E6E">
+  <title>تسجيل معمل تحاليل | CareviaEGT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lang.css">
+  <link rel="stylesheet" href="css/register.css">
+  <link rel="stylesheet" href="css/register-laboratory.css">
+  <script src="data/demo-data.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/remote.js" defer></script>
+  <script src="js/remote-bridge.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/register.js" defer></script>
+</head>
+<body class="role-laboratory">
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>CareviaEGT</span></a>
+    <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
+<a href="index.html">الرئيسية</a>
+<a href="doctors.html">الأطباء</a>
+<a href="hospitals.html">المستشفيات</a>
+<a href="pharmacies.html">الصيدليات</a>
+<a href="laboratories.html">المعامل</a>
+<a href="radiology.html">الأشعة</a>
+<a href="search.html">بحث</a>
+<a href="messages.html">الرسائل</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="notifications.html" data-bell data-bell-target="notifications.html" aria-label="الإشعارات">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <span class="icon-btn__badge" data-bell-count hidden>0</span>
+      </a>
+      <a class="btn btn--outline btn--sm" href="login.html" data-auth="out">تسجيل الدخول</a>
+      <a class="btn btn--sm" href="patient.html" data-auth="in" hidden><span data-user-name>حسابي</span></a>
+    </div>
+  </div>
+</header>
+
+
+  <main id="main">
+  <div class="container auth">
+    <div class="auth__card">
+      <span class="auth__role">معمل تحاليل</span>
+      <h1>سجّل معملك</h1>
+      <p class="sub">التحاليل اللي بتعملها ومواعيد العمل، والنتايج بتوصل لملف المريض.</p>
+      <form id="register-form" novalidate data-fixed-role="laboratory">
+        <div class="field">
+          <label>نوع الحساب</label>
+          <div class="role-fixed"><b>معمل تحاليل</b><a href="register.html">تغيير نوع الحساب</a></div>
+          <input type="hidden" name="role" value="laboratory">
+          <span class="form-note" id="role-note">هتسجّل كـمعمل تحاليل.</span>
+          <span class="field__error" data-err="role" hidden>نوع الحساب غير معروف.</span>
+        </div>
+        <div class="patient-only" id="patient-fields"></div>
+        <div class="doctor-only" id="doctor-fields"></div>
+        <div class="facility-only is-on" id="facility-fields">
+<section class="step"><h2 class="step__title"><span class="step__num">١</span> البيانات الأساسية</h2><div class="step__body"><div class="field"><label for="full-name">اسمك بالكامل (المسؤول عن الحساب) *</label><input id="full-name" name="full-name" type="text" autocomplete="name" placeholder=""><span class="field__error" data-err="name" hidden>اكتب الاسم (٣ حروف على الأقل).</span></div><div class="field"><label for="facility-name">اسم المعمل *</label><input id="facility-name" name="facility-name" type="text" placeholder=""><span class="field__error" data-err="facilityName" hidden>اكتب اسم الجهة.</span></div><div class="grid-2"><div class="field"><label for="license">رقم الترخيص *</label><input id="license" name="license" type="text" placeholder=""><span class="field__error" data-err="license" hidden>اكتب رقم الترخيص.</span></div><div class="field"><label for="phone">رقم الموبايل *</label><input id="phone" name="phone" type="tel" placeholder="01012345678"><span class="field__error" data-err="phone" hidden>رقم غير صحيح، ١١ رقم يبدأ بـ 01.</span></div></div><div class="grid-2"><div class="field"><label for="email">البريد الإلكتروني *</label><input id="email" name="email" type="email" autocomplete="email" placeholder=""><span class="field__error" data-err="email" hidden>بريد غير صحيح أو مسجّل بالفعل.</span></div><div class="field"><label for="password">كلمة المرور *</label><input id="password" name="password" type="password" autocomplete="new-password" placeholder=""><span class="field__error" data-err="password" hidden>٦ أحرف على الأقل.</span></div></div><div class="field"><label for="password2">تأكيد كلمة المرور *</label><input id="password2" name="password2" type="password" autocomplete="new-password" placeholder=""><span class="field__error" data-err="password2" hidden>كلمتين المرور مش متطابقين.</span></div></div></section>
+<section class="step"><h2 class="step__title"><span class="step__num">٢</span> العنوان والموقع</h2><div class="step__body"><div class="grid-2"><div class="field"><label for="governorate">المحافظة</label><select id="governorate" name="governorate">
+                <option value="">اختر المحافظة</option>
+                <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option>
+                <option>الغربية</option><option>الدقهلية</option><option>الشرقية</option>
+                <option>المنوفية</option><option>أسيوط</option><option>أسوان</option><option>البحر الأحمر</option>
+              </select></div><div class="field"><label for="whatsapp">رقم الواتساب</label><input id="whatsapp" name="whatsapp" type="text" placeholder="اختياري"></div></div><div class="field"><label for="facility-address">العنوان بالتفصيل *</label><input id="facility-address" name="facility-address" type="text" placeholder="الشارع، رقم العمارة، المنطقة"><span class="field__error" data-err="facilityAddress" hidden>اكتب العنوان.</span></div></div></section>
+<section class="step"><h2 class="step__title"><span class="step__num">٣</span> التحاليل المتاحة</h2><div class="step__body"><div class="field"><label>التحاليل اللي بتعملها</label><div class="check-grid"><label class="check-opt"><input type="checkbox" name="tests" value="cbc"> صورة دم كاملة</label><label class="check-opt"><input type="checkbox" name="tests" value="sugar"> سكر صائم وفاطر</label><label class="check-opt"><input type="checkbox" name="tests" value="hba1c"> سكر تراكمي</label><label class="check-opt"><input type="checkbox" name="tests" value="lipids"> دهون وكوليسترول</label><label class="check-opt"><input type="checkbox" name="tests" value="liver"> وظائف كبد</label><label class="check-opt"><input type="checkbox" name="tests" value="kidney"> وظائف كلى</label><label class="check-opt"><input type="checkbox" name="tests" value="hormones"> هرمونات</label><label class="check-opt"><input type="checkbox" name="tests" value="vitamin"> فيتامين د وب١٢</label><label class="check-opt"><input type="checkbox" name="tests" value="urine"> تحليل بول</label><label class="check-opt"><input type="checkbox" name="tests" value="culture"> مزارع وحساسية</label></div></div><div class="grid-2"><div class="field"><label for="open-time">تفتح الساعة</label><input id="open-time" name="open-time" type="time" placeholder=""></div><div class="field"><label for="close-time">تقفل الساعة</label><input id="close-time" name="close-time" type="time" placeholder=""></div></div><div class="field"><label for="result-time">مدة ظهور النتيجة</label><input id="result-time" name="result-time" type="text" placeholder="مثال: خلال ٢٤ ساعة"></div></div></section>
+<section class="step"><h2 class="step__title"><span class="step__num">٤</span> المستندات والمسؤول عن الحساب</h2><div class="step__body"><div class="file-field"><label for="doc-facility">صورة الترخيص أو السجل التجاري</label><input id="doc-facility" name="doc-facility" type="file" accept="image/*,application/pdf"><small>صورة أو PDF — بنراجعه قبل ما الحساب يظهر للمرضى.</small></div><fieldset><legend>مسؤول التواصل مع المنصة</legend><div class="grid-2"><div class="field"><label for="manager-role">وظيفته</label><input id="manager-role" name="manager-role" type="text" placeholder=""></div><div class="field"><label for="manager-phone">رقم موبايله</label><input id="manager-phone" name="manager-phone" type="tel" placeholder=""></div></div></fieldset><div class="field"><label class="row" style="gap:10px;align-items:flex-start;font-size:14px"><input id="terms" name="terms" type="checkbox" style="width:auto;margin-top:4px"><span>أوافق على <a href="terms.html">الشروط والأحكام</a> و<a href="privacy.html">سياسة الخصوصية</a>.</span></label><span class="field__error" data-err="terms" id="terms-error" hidden>لازم توافق على الشروط.</span></div></div></section></div>
+        <div class="admin-only" id="admin-fields"></div>
+        <button class="btn w-full" type="submit">إنشاء الحساب</button>
+        <p class="form-note">البيانات بتتخزن على جهازك في النسخة التجريبية، والصفحة دي بتعمل حساب معمل تحاليل بس.</p>
+        <p class="small">عندك حساب معمل تحاليل؟ <a href="login-laboratory.html">ادخل من هنا</a> · <a href="register.html">نوع حساب تاني</a></p>
+      </form>
+    </div>
+    <aside class="auth__side">
+      <h2>سجّل معملك</h2>
+      <ul>
+          <li>التحاليل اللي بتعملها</li>
+          <li>طلبات تحاليل واردة</li>
+          <li>رفع النتايج لملف المريض</li>
+          <li>مواعيد العمل ومدة ظهور النتيجة</li></ul>
+      <p class="small mt-4">حساب تجريبي: <code style="direction:ltr">lab@carevia.test</code> — كلمة المرور <code style="direction:ltr">Demo@1234</code></p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>CareviaEGT</span></a>
+        <p class="mt-3 small">منصة رعاية صحية تجمع المريض والطبيب والمستشفى والصيدلية والمعمل ومركز الأشعة في مكان واحد، وتحفظ الملف الطبي بشكل منظم وآمن.</p>
+      </div>
+      <div>
+        <h3>الخدمات</h3>
+        <ul>
+          <li><a href="doctors.html">حجز طبيب</a></li>
+          <li><a href="hospitals.html">المستشفيات</a></li>
+          <li><a href="pharmacies.html">الصيدليات</a></li>
+          <li><a href="laboratories.html">معامل التحاليل</a></li>
+          <li><a href="radiology.html">مراكز الأشعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>حسابي</h3>
+        <ul>
+          <li><a href="login.html">تسجيل الدخول</a></li>
+          <li><a href="register.html">إنشاء حساب</a></li>
+          <li><a href="patient.html">لوحة المريض</a></li>
+          <li><a href="notifications.html">الإشعارات</a></li>
+          <li><a href="favorites.html">المفضلة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>المنصة</h3>
+        <ul>
+          <li><a href="about.html">عن المنصة</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="help.html">المساعدة والأسئلة الشائعة</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="terms.html">الشروط والأحكام</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© 2026 CareviaEGT — مشروع تجريبي.</span>
+      <span>⚠ جميع البيانات والأسماء والأسعار في هذا الموقع تجريبية (Demo Data) وليست بيانات مرضى حقيقية.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-stack" aria-live="polite"></div>
+</body>
+</html>

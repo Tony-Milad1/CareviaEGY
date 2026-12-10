@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><body><pre id="out"></pre>
+<iframe id="f" style="width:1200px;height:900px;border:0" src="index.html"></iframe>
+<script>
+const pages=["404.html", "about.html", "admin-dashboard.html", "contact.html", "doctor-dashboard.html", "doctor.html", "doctors.html", "favorites.html", "forgot-password.html", "help.html", "hospital-dashboard.html", "hospital.html", "hospitals.html", "index.html", "laboratories.html", "laboratory-dashboard.html", "laboratory.html", "login-admin.html", "login-doctor.html", "login-hospital.html", "login-laboratory.html", "login-patient.html", "login-pharmacy.html", "login-radiology.html", "login.html", "messages.html", "notifications.html", "patient.html", "pharmacies.html", "pharmacy-dashboard.html", "pharmacy.html", "privacy.html", "probe.html", "probe10.html", "probe2.html", "probe3.html", "probe4.html", "probe5.html", "probe6.html", "probe7.html", "probe8.html", "probe9.html", "radiology-center.html", "radiology-dashboard.html", "radiology.html", "register-admin.html", "register-doctor.html", "register-hospital.html", "register-laboratory.html", "register-patient.html", "register-pharmacy.html", "register-radiology.html", "register.html", "search.html", "settings.html", "terms.html"];const f=document.getElementById('f');let i=0;const done=[];
+function next(){ i++; if(i>=pages.length){document.getElementById('out').textContent='DONE '+done.join(',');return;} f.src=pages[i]; }
+f.onload=()=>{ setTimeout(()=>{ done.push(pages[i]); next(); },260); };
+</script></body>

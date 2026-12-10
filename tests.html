@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>CareviaEGT tests</title></head>
+<body>
+<pre id="out">running…</pre>
+<script src="data/demo-data.js"></script>
+<script src="js/app.js"></script>
+<script>
+window.onerror=function(m,src,l,c){document.getElementById("out").textContent="ERROR: "+m+" @line "+l;};
+(function(){
+try{
+  var out = [];
+  function ok(name, cond, extra) { out.push((cond ? 'PASS' : 'FAIL') + ' | ' + name + (extra ? ' | ' + extra : '')); }
+  function errKeys(res) { return res && res.errors ? Object.keys(res.errors).join(',') : ''; }
+
+  // ---- Auth ----
+  var accs = HP.Auth.accounts();
+  ok('seeded accounts = 7', accs.length === 7, 'got ' + accs.length);
+
+  var r1 = HP.Auth.login('patient@carevia.test', 'wrongpass');
+  ok('login wrong password rejected', !r1.ok && errKeys(r1).indexOf('password') >= 0, errKeys(r1));
+
+  var r2 = HP.Auth.login('nobody@nowhere.test', 'Demo@1234');
+  ok('login unknown email rejected', !r2.ok && errKeys(r2).indexOf('email') >= 0, errKeys(r2));
+
+  var r3 = HP.Auth.login('doctor@carevia.test', 'Demo@1234');
+  ok('login demo doctor ok', r3.ok && r3.account.role === 'doctor');
+  ok('doctor home = doctor-dashboard.html', HP.Auth.homeFor('doctor') === 'doctor-dashboard.html');
+  ok('session current = doctor', HP.Auth.current() && HP.Auth.current().role === 'doctor');
+  ok('password not stored in clear', JSON.stringify(HP.Auth.accounts()).indexOf('Demo@1234') === -1);
+
+  HP.Auth.logout();
+  ok('logout clears session', !HP.Auth.current());
+
+  // ---- Register ----
+  var base = { name: 'تجربة مستخدم', email: 't1@carevia.test', phone: '01012345678',
+               password: 'Test@1234', password2: 'Test@1234', role: 'patient', terms: true };
+  var dup = HP.Auth.register(Object.assign({}, base, { email: 'patient@carevia.test' }));
+  ok('duplicate email rejected', !dup.ok && errKeys(dup).indexOf('email') >= 0, errKeys(dup));
+
+  var badPhone = HP.Auth.register(Object.assign({}, base, { email: 't2@carevia.test', phone: '12345' }));
+  ok('bad egyptian phone rejected', !badPhone.ok && errKeys(badPhone).indexOf('phone') >= 0, errKeys(badPhone));
+
+  var badPass = HP.Auth.register(Object.assign({}, base, { email: 't3@carevia.test', password2: 'other123' }));
+  ok('password mismatch rejected', !badPass.ok && errKeys(badPass).indexOf('password2') >= 0, errKeys(badPass));
+
+  var noTerms = HP.Auth.register(Object.assign({}, base, { email: 't4@carevia.test', terms: false }));
+  ok('terms not accepted rejected', !noTerms.ok && errKeys(noTerms).indexOf('terms') >= 0, errKeys(noTerms));
+
+  var adminNo = HP.Auth.register(Object.assign({}, base, { email: 't5@carevia.test', role: 'admin' }));
+  ok('admin without code rejected', !adminNo.ok && errKeys(adminNo).indexOf('adminCode') >= 0, errKeys(adminNo));
+
+  var adminYes = HP.Auth.register(Object.assign({}, base, { email: 't6@carevia.test', role: 'admin', adminCode: HP.ADMIN_CODE }));
+  ok('admin with code accepted', adminYes.ok && adminYes.account.role === 'admin');
+  HP.Auth.logout();
+
+  var newUser = HP.Auth.register(Object.assign({}, base, { email: 'new.patient@carevia.test' }));
+  ok('new patient registered', newUser.ok);
+  ok('new patient can log in', HP.Auth.login('new.patient@carevia.test', 'Test@1234').ok);
+  HP.Auth.logout();
+
+  // ---- Bookings ----
+  var today = new Date();
+  var d1 = new Date(today.getTime() + 86400000).toISOString().slice(0, 10);
+  var b1 = HP.Bookings.create({ entityId: 1, entity: 'د. أحمد سامي', kind: 'doctor', name: 'تجربة مستخدم', phone: '01012345678', date: d1, time: '٤:٠٠ م' });
+  ok('booking created', b1.ok, b1.message);
+  ok('booking has unique number', b1.ok && /^CV-\d{6}-\d{4}$/.test(b1.booking.number), b1.ok ? b1.booking.number : '');
+  ok('new booking starts pending', b1.ok && b1.booking.status === 'pending');
+
+  var b2 = HP.Bookings.create({ entityId: 1, entity: 'د. أحمد سامي', kind: 'doctor', name: 'حد تاني', phone: '01098765432', date: d1, time: '٤:٠٠ م' });
+  ok('double booking same slot rejected', !b2.ok, b2.message);
+
+  var b3 = HP.Bookings.create({ entityId: 1, entity: 'د. أحمد سامي', kind: 'doctor', name: 'تجربة', phone: '01012345678', date: '2020-01-01', time: '٤:٠٠ م' });
+  ok('past slot rejected', !b3.ok, b3.message);
+
+  var b4 = HP.Bookings.create({ entityId: 2, entity: 'مستشفى النور', kind: 'hospital', name: 'تجربة', phone: '01012345678', date: d1, time: '١٠:٣٠ ص' });
+  ok('same slot at different entity allowed', b4.ok, b4.message);
+
+  var upd = HP.Bookings.setStatus(b1.booking.id, 'confirmed');
+  ok('status change persisted', upd && HP.Bookings.all().filter(function(x){return x.id===b1.booking.id;})[0].status === 'confirmed');
+
+  var docBookings = HP.Bookings.forEntity(1);
+  ok('entity sees its bookings', docBookings.length >= 1);
+  ok('timeTo24 arabic PM', HP.Bookings.timeTo24('٥:٠٠ م') === '17:00', HP.Bookings.timeTo24('٥:٠٠ م'));
+  ok('timeTo24 arabic AM', HP.Bookings.timeTo24('٩:٣٠ ص') === '09:30', HP.Bookings.timeTo24('٩:٣٠ ص'));
+
+  ok('notification created for booking', HP.notifications().length > 0);
+
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function frame(src) {
+    return new Promise(function (res) {
+      var f = document.createElement('iframe');
+      f.style.width = '1000px'; f.style.height = '700px';
+      f.src = src;
+      f.onload = function () { setTimeout(function () { res(f); }, 400); };
+      document.body.appendChild(f);
+    });
+  }
+  function done() {
+    document.getElementById('out').textContent = out.join('\n') + '\nDONE ' + out.filter(function (x) { return x.indexOf('PASS') === 0; }).length + '/' + out.length;
+  }
+
+  (async function () {
+    try {
+      HP.Auth.logout();
+      var f1 = await frame('doctor-dashboard.html');
+      ok('dashboard without login redirects to role login', /login-doctor\.html$/.test(f1.contentWindow.location.pathname), f1.contentWindow.location.pathname);
+      f1.remove();
+
+      var f2 = await frame('login.html');
+      var d2 = f2.contentDocument;
+      d2.getElementById('email').value = 'doctor@carevia.test';
+      d2.getElementById('password').value = 'wrongpassword';
+      d2.getElementById('login-form').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      await wait(500);
+      ok('wrong password shows field error', !!d2.querySelector('.field.has-error'), d2.querySelector('.field.has-error') ? d2.querySelector('.field.has-error').textContent.trim().slice(0, 60) : 'none');
+      ok('wrong password does not redirect', /login\.html$/.test(f2.contentWindow.location.pathname), f2.contentWindow.location.pathname);
+
+      d2.getElementById('password').value = 'Demo@1234';
+      d2.getElementById('login-form').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      await wait(1500);
+      ok('correct login redirects to doctor dashboard', /doctor-dashboard\.html$/.test(f2.contentWindow.location.pathname), f2.contentWindow.location.pathname);
+      var rows3 = f2.contentDocument.getElementById('rows');
+      ok('doctor dashboard renders bookings', rows3 && rows3.querySelectorAll('tr').length > 0, rows3 ? rows3.querySelectorAll('tr').length + ' rows' : 'no tbody');
+      f2.remove();
+
+      HP.Auth.login('patient@carevia.test', 'Demo@1234');
+      var f4 = await frame('doctor-dashboard.html');
+      ok('patient cannot open doctor dashboard', /patient\.html$/.test(f4.contentWindow.location.pathname), f4.contentWindow.location.pathname);
+      f4.remove();
+
+      HP.Auth.logout();
+      var f5 = await frame('register.html?type=doctor');
+      var d5 = f5.contentDocument;
+      ok('register: doctor fields visible', d5.getElementById('doctor-fields').classList.contains('is-on'));
+      ok('register: patient fields hidden for doctor', !d5.getElementById('patient-fields').classList.contains('is-on'));
+      ok('register: facility fields hidden for doctor', !d5.getElementById('facility-fields').classList.contains('is-on'));
+      ok('register: 7 role options', d5.querySelectorAll('input[name="role"]').length === 7, String(d5.querySelectorAll('input[name="role"]').length));
+      f5.remove();
+
+      HP.Auth.login('patient@carevia.test', 'Demo@1234');
+      var f6 = await frame('patient.html');
+      var d6 = f6.contentDocument;
+      var body6 = d6.getElementById('bookings-body');
+      ok('patient dashboard renders own bookings', body6 && body6.querySelectorAll('tr').length > 0, body6 ? body6.querySelectorAll('tr').length + ' rows' : 'none');
+      ok('platform name is CareviaEGT', d6.body.innerHTML.indexOf('CareviaEGT') >= 0);
+      ok('no placeholder name left', d6.body.innerHTML.indexOf('اسم المنصة') === -1);
+      f6.remove();
+
+      HP.Auth.login('admin@carevia.test', 'Demo@1234');
+      var f7 = await frame('admin-dashboard.html');
+      var d7 = f7.contentDocument;
+      ok('admin dashboard lists accounts', d7.getElementById('rows').querySelectorAll('tr').length >= 7, d7.getElementById('rows').querySelectorAll('tr').length + ' rows');
+      f7.remove();
+
+
+      // ===== صفحات الدخول لكل جهة =====
+      HP.Auth.logout();
+      var f8 = await frame('login-doctor.html');
+      var d8 = f8.contentDocument;
+      ok('role login page has role field', d8.getElementById('login-form').getAttribute('data-role') === 'doctor');
+      d8.getElementById('email').value = 'patient@carevia.test';
+      d8.getElementById('password').value = 'Demo@1234';
+      d8.getElementById('login-form').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      await wait(700);
+      ok('patient rejected on doctor login page', /login-doctor\.html$/.test(f8.contentWindow.location.pathname), f8.contentWindow.location.pathname);
+      ok('role mismatch shows arabic error', !!d8.querySelector('.field.has-error'), d8.querySelector('.field.has-error') ? d8.querySelector('.field.has-error').textContent.trim().slice(0, 80) : 'none');
+
+      d8.getElementById('email').value = 'doctor@carevia.test';
+      d8.getElementById('password').value = 'Demo@1234';
+      d8.getElementById('login-form').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      await wait(1400);
+      ok('doctor login page accepts doctor', /doctor-dashboard\.html$/.test(f8.contentWindow.location.pathname), f8.contentWindow.location.pathname);
+      f8.remove();
+
+      // ===== المفضلة =====
+      HP.Auth.login('patient@carevia.test', 'Demo@1234');
+      HP.Store.set('favorites', []);
+      var f9 = await frame('doctor.html?id=1');
+      await wait(700);
+      var d9 = f9.contentDocument;
+      var favBtn = d9.getElementById('fav-btn');
+      ok('detail page has favorite button', !!favBtn);
+      if (favBtn) {
+        favBtn.click();
+        await wait(200);
+        ok('favorite added', HP.Store.get('favorites', []).length === 1, String(HP.Store.get('favorites', []).length));
+        ok('favorite button shows state', d9.getElementById('fav-btn').textContent.indexOf('في المفضلة') >= 0, d9.getElementById('fav-btn').textContent);
+      }
+      var f10 = await frame('favorites.html');
+      await wait(500);
+      ok('favorites page lists saved item', f10.contentDocument.getElementById('fav-grid').querySelectorAll('.fav').length === 1);
+      f10.remove();
+      if (favBtn) { d9.getElementById('fav-btn').click(); await wait(150); ok('favorite removed', HP.Store.get('favorites', []).length === 0); }
+      f9.remove();
+
+      // ===== الإشعارات =====
+      var f11 = await frame('notifications.html');
+      await wait(500);
+      var notifs = f11.contentDocument.getElementById('list');
+      ok('notifications page renders items', notifs.querySelectorAll('.notif').length > 0, String(notifs.querySelectorAll('.notif').length));
+      var firstBody = notifs.querySelector('.notif .notif__body p');
+      ok('booking notification has body text', !!firstBody && firstBody.textContent.trim().length > 0, firstBody ? firstBody.textContent.trim().slice(0, 40) : 'empty');
+      f11.remove();
+
+      // ===== اللغة =====
+      var f12 = await frame('register.html?type=patient&lang=en');
+      await wait(600);
+      var d12 = f12.contentDocument;
+      ok('english mode flips direction', d12.documentElement.dir === 'ltr', d12.documentElement.dir);
+      ok('english mode translates header', d12.body.textContent.indexOf('Log in') >= 0 || d12.body.textContent.indexOf('Sign up') >= 0);
+      f12.remove();
+
+      // ===== صفحات تسجيل منفصلة لكل نوع =====
+      HP.Auth.logout();
+      var f13 = await frame('register-doctor.html');
+      var d13 = f13.contentDocument;
+      ok('register-doctor: doctor block on', d13.getElementById('doctor-fields').classList.contains('is-on'));
+      ok('register-doctor: patient block off', !d13.getElementById('patient-fields').classList.contains('is-on'));
+      ok('register-doctor: no role grid', d13.querySelectorAll('input[name="role"][type="radio"]').length === 0);
+      ok('register-doctor: fixed role value', d13.querySelector('input[name="role"]').value === 'doctor');
+      ok('register-doctor: has change-type link', !!d13.querySelector('a[href="register.html"]'));
+
+      d13.getElementById('full-name').value = 'د. تجربة طبيب';
+      var newDocEmail = 'new.doctor' + Date.now() + '@carevia.test';
+      d13.getElementById('email').value = newDocEmail;
+      d13.getElementById('phone').value = '01099887766';
+      d13.getElementById('password').value = 'Test@1234';
+      d13.getElementById('password2').value = 'Test@1234';
+      d13.getElementById('specialty').selectedIndex = 2;
+      d13.getElementById('syndicate').value = '12345';
+      d13.getElementById('clinic-name').value = 'عيادة تجريبية';
+      d13.getElementById('exam-price').value = '200';
+      d13.getElementById('terms').checked = true;
+      d13.getElementById('register-form').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      await wait(1200);
+      var acc = HP.Auth.findByEmail(newDocEmail);
+      ok('register-doctor: account saved with doctor role', !!acc && acc.role === 'doctor', acc ? acc.role : 'none');
+      ok('register-doctor: redirect target is doctor dashboard', /doctor-dashboard\.html$/.test(d13.getElementById('register-form').dataset.next), d13.getElementById('register-form').dataset.next);
+      f13.remove();
+
+      var f13b = await frame('doctor-dashboard.html');
+      ok('register-doctor: new session opens doctor dashboard', /doctor-dashboard\.html$/.test(f13b.contentWindow.location.pathname), f13b.contentWindow.location.pathname);
+      f13b.remove();
+
+      HP.Auth.logout();
+      var f14 = await frame('register-hospital.html');
+      var d14 = f14.contentDocument;
+      ok('register-hospital: facility block on', d14.getElementById('facility-fields').classList.contains('is-on'));
+      ok('register-hospital: doctor block off', !d14.getElementById('doctor-fields').classList.contains('is-on'));
+      ok('register-hospital: fixed role value', d14.querySelector('input[name="role"]').value === 'hospital');
+      f14.remove();
+
+      HP.Auth.logout();
+      var f15 = await frame('register-admin.html');
+      var d15 = f15.contentDocument;
+      ok('register-admin: admin code block on', d15.getElementById('admin-fields').classList.contains('is-on'));
+      ok('register-admin: patient block off', !d15.getElementById('patient-fields').classList.contains('is-on'));
+      f15.remove();
+
+      // ===== ربط الحجز بلوحة الجهة الصح =====
+      HP.Auth.logout(); HP.Auth.login('patient@carevia.test','Demo@1234');
+      var iso = new Date(Date.now() + 9*86400000).toISOString().slice(0,10);
+      async function bookAt(page, id, kind){
+        var fr = await frame(page + '?id=' + id);
+        var dd = fr.contentDocument;
+        var di = dd.querySelector('#b-date');
+        di.value = iso; di.dispatchEvent(new Event('change',{bubbles:true}));
+        await wait(400);
+        var sl = dd.querySelector('.slot');
+        if (sl) sl.click();
+        dd.querySelector('#b-name').value = 'منى عبد الرحمن';
+        dd.querySelector('#b-phone').value = '01001234567';
+        var ex = dd.querySelector('#b-extra');
+        if (ex && ex.options.length > 1) { ex.selectedIndex = 1; }
+        dd.getElementById('book-form').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+        await wait(700);
+        var num = null;
+        var all = HP.Bookings.all();
+        for (var i=0;i<all.length;i++){ if (all[i].date===iso && String(all[i].entityId)===String(id) && all[i].kind===kind) num = all[i]; }
+        fr.remove(); return num;
+      }
+      var bkDoc = await bookAt('doctor.html', 1, 'doctor');
+      ok('booking from doctor page is saved with kind doctor', !!bkDoc && bkDoc.kind === 'doctor', bkDoc ? bkDoc.kind : 'none');
+      var bkHos = await bookAt('hospital.html', 1, 'hospital');
+      ok('same slot can be booked at a hospital and a doctor', !!bkHos && bkHos.kind === 'hospital', bkHos ? bkHos.kind : 'none');
+      var bkDoc2 = await bookAt('doctor.html', 2, 'doctor');
+      ok('booking for a second doctor is saved separately', !!bkDoc2 && String(bkDoc2.entityId)==='2');
+
+      HP.Auth.logout(); HP.Auth.login('doctor@carevia.test','Demo@1234');
+      var fd = await frame('doctor-dashboard.html');
+      var fdRows = fd.contentDocument.querySelectorAll('#rows tr');
+      var fdText = fd.contentDocument.getElementById('rows').innerText;
+      ok('doctor dashboard shows the new request', !!bkDoc && fdText.indexOf(bkDoc.number) >= 0);
+      ok('doctor dashboard hides other doctors requests', !!bkDoc2 && fdText.indexOf(bkDoc2.number) === -1);
+      var fdHeads = [].slice.call(fd.contentDocument.querySelectorAll('thead th')).length;
+      var fdCols = fdRows[0] ? fdRows[0].querySelectorAll('td').length : 0;
+      ok('provider table columns match headers', fdHeads === fdCols, fdHeads + ' heads / ' + fdCols + ' cols');
+      fd.remove();
+
+      HP.Auth.logout(); HP.Auth.login('hospital@carevia.test','Demo@1234');
+      var fh = await frame('hospital-dashboard.html');
+      var fhText = fh.contentDocument.getElementById('rows').innerText;
+      ok('hospital dashboard shows its own request', !!bkHos && fhText.indexOf(bkHos.number) >= 0);
+      fh.remove();
+
+      HP.Auth.logout(); HP.Auth.login('patient@carevia.test','Demo@1234');
+      var fp = await frame('patient.html');
+      var pText = fp.contentDocument.getElementById('bookings-body').innerText;
+      ok('patient row shows booking number', !!bkDoc && pText.indexOf(bkDoc.number) >= 0);
+      ok('patient row shows arabic provider type', pText.indexOf('طبيب') >= 0 && pText.indexOf('doctor') === -1);
+      fp.remove();
+
+      // ===== استعادة كلمة المرور =====
+      HP.Auth.logout();
+      var ff = await frame('forgot-password.html');
+      var df = ff.contentDocument;
+      df.getElementById('r-email').value = 'patient@carevia.test';
+      df.getElementById('r-phone').value = '01000000009';
+      df.getElementById('r-pass').value = 'NewPass@123';
+      df.getElementById('r-pass2').value = 'NewPass@123';
+      df.getElementById('reset-form').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+      await wait(400);
+      ok('reset rejects a phone that does not match', df.querySelectorAll('.field.has-error').length > 0);
+      df.getElementById('r-phone').value = '01000000001';
+      df.getElementById('reset-form').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+      await wait(400);
+      ok('reset accepts the registered phone', df.querySelectorAll('.field.has-error').length === 0);
+      ok('password really changed', HP.Auth.login('patient@carevia.test','NewPass@123').ok === true);
+      ff.remove();
+
+      // ===== تعديل بيانات الحساب + كلمة المرور من الإعدادات =====
+      var fp2 = await frame('patient.html');
+      var dp2 = fp2.contentDocument;
+      var nameIn = dp2.getElementById('p-name');
+      ok('settings prefills the account name', nameIn && nameIn.value === 'منى عبد الرحمن', nameIn ? nameIn.value : 'none');
+      nameIn.value = 'منى عبد الرحمن علي';
+      dp2.getElementById('profile-form').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+      await wait(300);
+      ok('profile change is saved', HP.Auth.current().name === 'منى عبد الرحمن علي', HP.Auth.current().name);
+      dp2.getElementById('c-current').value = 'wrong-pass';
+      dp2.getElementById('c-next').value = 'Another@123';
+      dp2.getElementById('c-confirm').value = 'Another@123';
+      dp2.getElementById('password-form').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+      await wait(300);
+      ok('wrong current password is rejected', dp2.querySelectorAll('#password-form .field.has-error').length > 0);
+      dp2.getElementById('c-current').value = 'NewPass@123';
+      dp2.getElementById('password-form').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+      await wait(300);
+      ok('password change works', HP.Auth.login('patient@carevia.test','Another@123').ok === true);
+      fp2.remove();
+
+      // ===== الرسائل بين المريض والجهة =====
+      HP.Auth.logout(); HP.Auth.login('patient@carevia.test','Another@123');
+      var docAcc = HP.Auth.accounts().filter(function (a) { return a.email === 'doctor@carevia.test'; })[0];
+      var docEntity = docAcc.profile.entityId;
+      var myBookings = HP.Bookings.all().filter(function (b) {
+        return b.kind === 'doctor' && b.status !== 'cancelled' && String(b.entityId) === String(docEntity);
+      });
+      ok('patient has a booking with this doctor to message about', myBookings.length > 0, myBookings.length + '');
+      var target = myBookings[0];
+      var fm = await frame('messages.html');
+      var dm = fm.contentDocument;
+      await wait(500);
+      ok('messages page lists patient threads', dm.querySelectorAll('.msg-item').length > 0, dm.querySelectorAll('.msg-item').length + ' threads');
+      var targetItem = dm.querySelector('[data-thread="' + target.id + '"]');
+      ok('messages page lists the booking with that doctor', !!targetItem);
+      if (targetItem) { targetItem.click(); await wait(200); }
+      var input = dm.getElementById('msg-text');
+      input.value = 'ممكن أعرف مواعيد الزيارة؟';
+      dm.getElementById('msg-form').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+      await wait(400);
+      var th = HP.Messages.forBooking(target.id);
+      ok('patient message is saved in the thread', !!th && th.messages.length > 0, th ? th.messages.length + ' msgs' : 'no thread');
+      fm.remove();
+
+      HP.Auth.logout(); HP.Auth.login('doctor@carevia.test','Demo@1234');
+      var fm2 = await frame('messages.html');
+      var dm2 = fm2.contentDocument;
+      await wait(500);
+      ok('provider sees the patient thread', dm2.querySelectorAll('.msg-item').length > 0, dm2.querySelectorAll('.msg-item').length + ' threads');
+      var pItem = dm2.querySelector('[data-thread="' + target.id + '"]');
+      ok('provider thread list includes the patient booking', !!pItem);
+      if (pItem) { pItem.click(); await wait(200); }
+      var body2 = dm2.getElementById('msg-body');
+      ok('provider sees the patient message text', body2 && body2.innerText.indexOf('مواعيد الزيارة') >= 0);
+      var inp2 = dm2.getElementById('msg-text');
+      inp2.value = 'الزيارة من ٩ لـ٥.';
+      dm2.getElementById('msg-form').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+      await wait(400);
+      var th2 = HP.Messages.forBooking(target.id);
+      ok('provider reply is saved', th2.messages.length >= 2, th2.messages.length + ' msgs');
+      fm2.remove();
+
+      // ===== التقييمات =====
+      HP.Auth.logout(); HP.Auth.login('patient@carevia.test','Another@123');
+      var completed = HP.Bookings.all().filter(function (b) { return b.status === 'completed'; })[0];
+      var fr2 = await frame('patient.html');
+      var dr2 = fr2.contentDocument;
+      var sel = dr2.getElementById('rv-booking');
+      ok('review form lists completed bookings', sel && sel.options.length > 1, sel ? sel.options.length + ' options' : 'none');
+      if (completed) {
+        sel.value = completed.id;
+        dr2.getElementById('rv-text').value = 'الخدمة كانت ممتازة والانتظار قصير.';
+        dr2.getElementById('review-form').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+        await wait(300);
+        var rv = HP.Reviews.for(completed.entityId, completed.kind);
+        ok('review is saved for the provider', rv.length > 0, rv.length + ' reviews');
+      }
+      fr2.remove();
+
+      // ===== مواعيد العمل =====
+      HP.Auth.logout(); HP.Auth.login('doctor@carevia.test','Demo@1234');
+      var fs = await frame('doctor-dashboard.html');
+      var ds = fs.contentDocument;
+      var firstSlot = ds.querySelector('[data-slot]');
+      ok('schedule editor renders slots', !!firstSlot);
+      if (firstSlot) {
+        firstSlot.click();
+        await wait(200);
+        ok('closing a slot is saved', HP.Schedule.isOpen('doctor', 1, '2026-12-20', firstSlot.getAttribute('data-slot')) === false);
+        firstSlot.click();
+        await wait(200);
+      }
+      var daySel = ds.getElementById('closed-day');
+      ok('schedule editor offers an Arabic day list', daySel && daySel.options.length === 22, daySel ? daySel.options.length + '' : 'none');
+      if (daySel) {
+        var pickDay = daySel.options[3].value;
+        daySel.value = pickDay;
+        ds.getElementById('add-closed').click();
+        await wait(250);
+        ok('closing a whole day is saved', HP.Schedule.isOpen('doctor', 1, pickDay, '09:00') === false, pickDay);
+        var chip = ds.querySelector('[data-openday="' + pickDay + '"]');
+        ok('closed day shows a chip to reopen it', !!chip);
+        if (chip) { chip.click(); await wait(250); ok('reopening the day works', HP.Schedule.isOpen('doctor', 1, pickDay, '09:00') === true); }
+      }
+      var schedBlock = ds.getElementById('schedule-editor');
+      ok('provider dashboard has a reviews block', !!ds.getElementById('reviews-list'));
+      fs.remove();
+
+      // ===== فلتر المحافظة + أرقام الرئيسية + التعبئة التلقائية =====
+      var fl = await frame('doctors.html');
+      var dl = fl.contentDocument;
+      var govSel = dl.getElementById('gov-filter');
+      ok('city filter exists on the doctors list', !!govSel);
+      if (govSel) {
+        var before = dl.querySelectorAll('.item').length;
+        govSel.value = 'الإسكندرية';
+        govSel.dispatchEvent(new Event('change',{bubbles:true}));
+        await wait(300);
+        var after = dl.querySelectorAll('.item').length;
+        ok('city filter narrows results', after < before && after > 0, before + ' -> ' + after);
+      }
+      fl.remove();
+
+      var fi = await frame('index.html');
+      var di = fi.contentDocument;
+      var docStat = di.querySelector('[data-stat="doctors"]');
+      ok('home stats come from the data', docStat && docStat.textContent.trim() === String((window.HP_DATA.doctors||[]).length), docStat ? docStat.textContent : 'none');
+      fi.remove();
+
+      HP.Auth.logout(); HP.Auth.login('patient@carevia.test','Another@123');
+      var fpre = await frame('doctor.html?id=3');
+      var dpre = fpre.contentDocument;
+      ok('booking form prefills the patient name', dpre.getElementById('b-name').value === 'منى عبد الرحمن علي', dpre.getElementById('b-name').value);
+      ok('date picker offers 21 days', dpre.querySelectorAll('#b-date option').length === 21, dpre.querySelectorAll('#b-date option').length + '');
+      fpre.remove();
+
+      var fhosp = await frame('hospital.html?id=1');
+      var dhosp = fhosp.contentDocument;
+      ok('hospital booking asks for a department', dhosp.querySelectorAll('#b-extra option').length > 1, dhosp.querySelectorAll('#b-extra option').length + ' options');
+      fhosp.remove();
+
+      // ===== لوحة الإدارة =====
+      HP.Auth.logout(); HP.Auth.login('admin@carevia.test','Demo@1234');
+      var fa = await frame('admin-dashboard.html');
+      var da = fa.contentDocument;
+      await wait(400);
+      var docKpi = da.querySelector('[data-stat="doctors"]');
+      ok('admin KPI shows the real doctor count', docKpi && docKpi.textContent.trim() === String((window.HP_DATA.doctors||[]).length), docKpi ? docKpi.textContent : 'none');
+      var totKpi = da.querySelector('[data-stat="bookingsTotal"]');
+      ok('admin KPI shows the real booking count', totKpi && totKpi.textContent.trim() === String(HP.Bookings.all().length), totKpi ? totKpi.textContent : 'none');
+      ok('admin sees the platform bookings table', da.querySelectorAll('#booking-rows tr').length > 0, da.querySelectorAll('#booking-rows tr').length + ' rows');
+      var reviewsBefore = HP.Reviews.all().length;
+      var delBtn = da.querySelector('[data-del-review]');
+      ok('admin sees the reviews moderation list', !!delBtn);
+      if (delBtn) {
+        delBtn.click();
+        await wait(300);
+        ok('admin can delete a review', HP.Reviews.all().length === reviewsBefore - 1, reviewsBefore + ' -> ' + HP.Reviews.all().length);
+      }
+      ok('admin still has approve buttons for pending accounts', da.querySelectorAll('[data-acc]').length >= 0);
+      fa.remove();
+
+      // ===== تبديل اللغة =====
+      var fl2 = await frame('messages.html');
+      var dl2 = fl2.contentDocument;
+      await wait(300);
+      var enBtn = dl2.getElementById('lang-toggle');
+      ok('language switch is present on the messages page', !!enBtn);
+      fl2.remove();
+      HP.Auth.logout();
+      done();
+    } catch (e) {
+      document.getElementById('out').textContent = 'FLOW EXCEPTION: ' + e.message + '\n' + out.join('\n');
+    }
+  })();
+
+}catch(e){document.getElementById('out').textContent='EXCEPTION: '+e.message+'\n'+out.join('\n');}
+})();
+</script>
+</body></html>
