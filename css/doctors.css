@@ -1,0 +1,26 @@
+
+/* doctors.css — تنسيقات صفحة الأطباء */
+.list-head { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: flex-end; justify-content: space-between; margin-bottom: var(--sp-5); }
+.list-head h1 { font-size: 28px; font-weight: 700; }
+.list-head p { color: var(--text-soft); font-size: 14.5px; margin-top: 4px; max-width: 620px; }
+.list-count { font-size: 13.5px; color: var(--text-soft); }
+
+.filters { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--sp-4); margin-bottom: var(--sp-5); display: grid; gap: var(--sp-3); }
+.filters__search { position: relative; }
+.filters__search svg { position: absolute; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); color: var(--text-soft); pointer-events: none; }
+.filters__search input { padding-inline-start: 42px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.results { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--sp-4); }
+
+.item { display: flex; flex-direction: column; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--sp-5); transition: box-shadow .15s ease, transform .15s ease; }
+.item:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.item__top { display: flex; gap: 12px; align-items: flex-start; }
+.item__avatar { width: 54px; height: 54px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 18px; flex: none; }
+.item__name { font-size: 16.5px; font-weight: 700; }
+.item__meta { font-size: 13px; color: var(--text-soft); }
+.item__desc { font-size: 13.5px; color: var(--text-soft-2); line-height: 1.7; }
+.item__facts { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: var(--text-soft); }
+.item__foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; border-top: 1px dashed var(--border); padding-top: 12px; margin-top: auto; }
+.price { font-weight: 700; color: var(--accent); font-size: 15px; }
+.rating { color: #B45309; font-weight: 600; font-size: 13px; }

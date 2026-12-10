@@ -1,0 +1,21 @@
+/* lang.css — زرار تبديل اللغة */
+.lang-toggle {
+  height: 38px;
+  min-width: 46px;
+  padding-inline: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input, var(--border));
+  background: var(--card);
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .12s ease, border-color .12s ease;
+}
+.lang-toggle:hover { background: var(--tint, #F2F7F7); }
+.lang-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* في الوضع الإنجليزي: خط أنسب للحروف اللاتينية */
+body.is-en { font-family: "IBM Plex Sans Arabic", "Segoe UI", system-ui, -apple-system, sans-serif; }
+body.is-en .hero h1, body.is-en .doc h1 { letter-spacing: -0.01em; }

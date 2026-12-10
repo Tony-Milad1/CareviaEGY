@@ -1,0 +1,47 @@
+/* patient.css — لوحة المريض */
+.dash { display: grid; grid-template-columns: 250px 1fr; gap: var(--sp-6); align-items: start; padding-block: var(--sp-6); }
+@media (max-width: 900px) { .dash { grid-template-columns: 1fr; } .dash__nav { position: static !important; } }
+
+.dash__nav { position: sticky; top: 84px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; }
+.dash__who { display: flex; gap: 12px; align-items: center; padding: 6px 6px 14px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+.dash__avatar { width: 44px; height: 44px; border-radius: 12px; background: var(--patient-soft); color: var(--patient); display: grid; place-items: center; font-weight: 700; }
+.dash__who b { font-size: 15px; display: block; }
+.dash__who small { color: var(--text-soft); font-size: 12.5px; }
+.dash__nav ul { display: grid; gap: 4px; }
+.dash__nav button { width: 100%; text-align: start; background: none; border: 0; padding: 10px 12px; border-radius: 10px; font: inherit; font-size: 14px; color: var(--text-soft-2); cursor: pointer; }
+.dash__nav button:hover { background: var(--bg); }
+.dash__nav button[aria-current="true"] { background: var(--patient-soft); color: var(--patient); font-weight: 600; }
+
+.panel { display: none; }
+.panel.is-active { display: block; }
+.panel h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+.panel__sub { color: var(--text-soft); font-size: 14px; margin-bottom: var(--sp-5); }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--sp-3); margin-bottom: var(--sp-5); }
+.kpi { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-4); }
+.kpi b { display: block; font-size: 24px; color: var(--patient); }
+.kpi span { font-size: 13px; color: var(--text-soft); }
+
+.card-block { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--sp-5); margin-bottom: var(--sp-4); }
+.card-block h2 { font-size: 17px; margin-bottom: 12px; }
+
+.timeline { position: relative; padding-inline-start: 22px; }
+.timeline::before { content: ""; position: absolute; inset-inline-start: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+.tl-item { position: relative; padding-bottom: 18px; }
+.tl-item::before { content: ""; position: absolute; inset-inline-start: -22px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--patient); border: 2px solid var(--card); }
+.tl-item b { font-size: 14.5px; }
+.tl-item small { display: block; color: var(--text-soft); font-size: 12.5px; margin-bottom: 2px; }
+.tl-item p { font-size: 13.5px; color: var(--text-soft-2); margin-top: 4px; line-height: 1.7; }
+
+.tabs-mini { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.settings-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.settings-row:last-child { border-bottom: 0; }
+.settings-row div b { display: block; font-size: 14.5px; }
+.settings-row div small { color: var(--text-soft); font-size: 12.5px; }
+.switch { position: relative; width: 44px; height: 26px; flex: none; }
+.switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.switch span { position: absolute; inset: 0; background: #CBD5D4; border-radius: 999px; transition: .15s; pointer-events: none; }
+.switch span::after { content: ""; position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #fff; top: 3px; inset-inline-start: 3px; transition: .15s; }
+.switch input:checked + span { background: var(--patient); }
+.switch input:checked + span::after { transform: translateX(-18px); }
+.switch input:focus-visible + span { outline: 2px solid var(--patient); outline-offset: 2px; }

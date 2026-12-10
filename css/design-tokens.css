@@ -1,0 +1,69 @@
+/* ==========================================================
+   design-tokens.css — المتغيرات العامة للمنصة (ألوان، خطوط، مسافات)
+   عدّل هنا فيتغير الموقع كله. مفيش أي ألوان ثابتة في أي ملف تاني.
+   ========================================================== */
+:root {
+  /* --- الخط --- */
+  --font: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* --- ألوان النص والخلفية --- */
+  --text:          #14302F;
+  --text-soft:     #5B706F;
+  --text-soft-2:   #4A6261;
+  --bg:            #F5F8F7;
+  --card:          #FFFFFF;
+  --border:        #DDE6E4;
+  --border-input:  #CFDAD8;
+  --tint:          #F0F6F5;
+  --track:         #E7EEEC;
+
+  /* --- حالات --- */
+  --success:       #1F7A48;
+  --success-soft:  #E3F3EA;
+  --warning:       #8A5A00;
+  --warning-soft:  #FFF6E5;
+  --danger:        #B3261E;
+  --danger-soft:   #FDECEA;
+  --info:          #2B5FA8;
+  --info-soft:     #E6EEF8;
+
+  /* --- لون كل دور --- */
+  --patient:        #0B6E6E;  --patient-soft:  #E2F1EF;
+  --doctor:         #2B5FA8;  --doctor-soft:   #E6EEF8;
+  --hospital:       #6B4FA0;  --hospital-soft: #EEE9F6;
+  --pharmacy:       #1F7A48;  --pharmacy-soft: #E3F3EA;
+  --laboratory:     #B45309;  --laboratory-soft: #FDF1E3;
+  --radiology:      #0E7490;  --radiology-soft:  #E2F2F6;
+  --admin:          #334155;  --admin-soft:      #E9EDF2;
+
+  /* اللون الحالي، بيتغير حسب class الدور على <body> */
+  --accent:        var(--patient);
+  --accent-soft:   var(--patient-soft);
+
+  /* --- المسافات --- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+  --sp-12: 48px; --sp-16: 64px;
+
+  /* --- الحواف والظلال --- */
+  --radius-sm: 10px;
+  --radius:    14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(20,48,47,.06);
+  --shadow:    0 8px 24px rgba(20,48,47,.08);
+  --shadow-lg: 0 16px 40px rgba(20,48,47,.12);
+
+  /* --- الحاوية --- */
+  --container: 1200px;
+  --header-h: 68px;
+}
+
+/* لون كل دور */
+.role-patient    { --accent: var(--patient);    --accent-soft: var(--patient-soft); }
+.role-doctor     { --accent: var(--doctor);     --accent-soft: var(--doctor-soft); }
+.role-hospital   { --accent: var(--hospital);   --accent-soft: var(--hospital-soft); }
+.role-pharmacy   { --accent: var(--pharmacy);   --accent-soft: var(--pharmacy-soft); }
+.role-laboratory { --accent: var(--laboratory); --accent-soft: var(--laboratory-soft); }
+.role-radiology  { --accent: var(--radiology);  --accent-soft: var(--radiology-soft); }
+.role-admin      { --accent: var(--admin);      --accent-soft: var(--admin-soft); }

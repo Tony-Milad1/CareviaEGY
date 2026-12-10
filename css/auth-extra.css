@@ -1,0 +1,6 @@
+/* auth-extra.css — صفحات المصادقة الإضافية (استعادة كلمة المرور) */
+.auth-wrap{display:flex;justify-content:center;padding:40px 0}
+.auth-card{max-width:480px;width:100%;padding:28px}
+.auth-card h1{font-size:1.5rem;margin-bottom:6px}
+.auth-card .field{margin-top:16px}
+.auth-card .btn--block{width:100%;margin-top:20px}
