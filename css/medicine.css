@@ -1,0 +1,20 @@
+/* medicine.css — صفحة البحث عن دواء في الصيدليات */
+.med-head { padding-block: var(--sp-6) var(--sp-4); }
+.med-head h1 { font-size: 28px; font-weight: 700; margin-top: 6px; }
+.med-head p { color: var(--text-soft); font-size: 14.5px; margin-top: 6px; max-width: 640px; }
+.med-search { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.med-search .filters__search { flex: 1 1 260px; position: relative; }
+.med-search .filters__search svg { position: absolute; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); color: var(--text-soft); pointer-events: none; }
+.med-search .filters__search input { padding-inline-start: 42px; width: 100%; }
+.med-card { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); padding: var(--sp-5); margin-bottom: var(--sp-4); }
+.med-card__head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.med-card__name { font-size: 18px; font-weight: 700; }
+.med-offers { display: grid; gap: 8px; margin-top: 12px; }
+.med-offer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; }
+.med-offer__main { min-width: 0; flex: 1 1 220px; }
+.med-offer__name { font-weight: 600; font-size: 14.5px; }
+.med-offer__meta { font-size: 12.5px; color: var(--text-soft); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 8px; }
+.med-offer__side { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.med-price { font-weight: 700; color: var(--accent); }
+.med-note { font-size: 12.5px; color: var(--text-soft); margin-top: 8px; }

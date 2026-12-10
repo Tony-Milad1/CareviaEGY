@@ -6,7 +6,7 @@
   var BACK = 'pharmacies.html';
   var BACK_LABEL = 'كل الصيدليات';
   var LIST_KEY = 'stock';
-  var LIST_TITLE = 'أدوية متوفرة';
+  var LIST_TITLE = 'المخزون المسجّل';
   var INFO = [["location","العنوان"],["phone","الهاتف"],["hours","ساعات العمل"],["delivery","التوصيل"],["area","المنطقة"]];
 
   function param(name) {
@@ -42,11 +42,23 @@
     var list = item[LIST_KEY] || [];
     var listHtml = '';
     if (list.length) {
-      listHtml = '<section class="list-block"><h2>' + LIST_TITLE + '</h2>' + list.map(function (row) {
+      // المخزون بيتقرأ من السجل الحالي للصيدلية (اللي بتعدله من لوحتها)
+      var stockRows = (LIST_KEY === 'stock' && HP.Stock) ? HP.Stock.of(item.id) : null;
+      var rows = stockRows || list;
+      listHtml = '<section class="list-block"><h2>' + LIST_TITLE + '</h2>' + rows.map(function (row) {
         var name = typeof row === 'string' ? row : row.name;
-        var price = typeof row === 'string' ? '' : (row.price ? '<b>' + row.price + ' جنيه</b>' : '');
-        return '<div class="price-row"><span>' + HP.escapeHtml(name) + '</span>' + price + '</div>';
-      }).join('') + '</section>';
+        var price = (typeof row === 'string' || !row.price) ? '' : '<b>' + row.price + ' جنيه</b>';
+        var badge = '';
+        if (typeof row !== 'string' && row.qty !== undefined) {
+          var lv = HP.Stock.level(row.qty);
+          badge = '<span class="badge ' + (lv.key === 'out' ? 'badge--out' : lv.key === 'low' ? 'badge--low' : 'badge--open') + '">' + HP.escapeHtml(lv.label) + '</span>';
+        }
+        return '<div class="price-row"><span>' + HP.escapeHtml(name) + '</span>' +
+          '<span class="row" style="gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">' + badge + price + '</span></div>';
+      }).join('') +
+      '<p class="small muted">الحالة دي مسجّلة من الصيدلية على النسخة التجريبية، ومش مخزون لحظي. اتصل قبل ما تروح.</p>' +
+      '<p class="small"><a href="medicine.html?q=' + encodeURIComponent(rows[0] ? (rows[0].name || rows[0]) : '') + '">دوّر على دوا تاني في كل الصيدليات</a></p>' +
+      '</section>';
     }
 
     var liveReviews = HP.Reviews.for(item.id, KEY);

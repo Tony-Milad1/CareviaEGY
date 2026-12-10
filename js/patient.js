@@ -89,7 +89,11 @@
     var rxEl = document.getElementById('rx-list');
     rxEl.innerHTML = scripts.length ? scripts.map(function (p) {
       var meds = (p.meds || []).map(function (m) {
-        return '<div class="price-row"><span>' + esc(m.name) + ' — ' + esc(m.dose) + '</span><small class="muted">' + esc(m.duration || '') + '</small></div>';
+        return '<div class="price-row"><span>' + esc(m.name) + ' — ' + esc(m.dose) + '</span>' +
+          '<span class="row" style="gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">' +
+            '<small class="muted">' + esc(m.duration || '') + '</small>' +
+            '<a class="btn btn--ghost btn--sm" href="medicine.html?q=' + encodeURIComponent(m.name) + '">مين عنده؟</a>' +
+          '</span></div>';
       }).join('');
       return '<div class="card-block"><div class="row row--between"><h2>' + esc(p.doctor) + '</h2>' + HP.statusBadge(p.status) + '</div>' +
         '<p class="small muted">' + esc(HP.formatDate(p.date)) + ' — ' + esc(p.specialty || '') + '</p>' + meds +

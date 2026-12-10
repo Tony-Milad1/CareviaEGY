@@ -45,3 +45,8 @@
 .switch input:checked + span { background: var(--patient); }
 .switch input:checked + span::after { transform: translateX(-18px); }
 .switch input:focus-visible + span { outline: 2px solid var(--patient); outline-offset: 2px; }
+
+/* v7 — روابط سريعة في قائمة لوحة المريض */
+.dash__nav a.nav-link { display: block; padding: 10px 12px; border-radius: 10px; font-size: 14px; color: var(--text-soft-2); text-decoration: none; }
+.dash__nav a.nav-link:hover { background: var(--bg); }
+.dash__nav a.nav-link::before { content: "↗"; font-size: 12px; margin-inline-end: 6px; color: var(--patient); }

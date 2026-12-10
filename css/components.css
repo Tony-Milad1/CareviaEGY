@@ -561,3 +561,31 @@ tbody tr:hover { background: #FAFCFB; }
   .kpis { grid-template-columns: 1fr 1fr; }
   .dash-head .btn, .panel .row > .btn { width: auto; }
 }
+
+/* ==========================================================
+   v7 — شريط الموقع، كروت الأماكن، وحالات المخزون
+   ========================================================== */
+.geo-bar { display: grid; gap: 10px; }
+.geo-bar__row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.geo-bar__row label { font-size: 13px; color: var(--text-soft); }
+.geo-bar select { max-width: 260px; }
+.geo-bar__status { font-size: 13px; color: var(--text-soft); margin: 0; }
+.geo-bar__status b { color: var(--text); }
+
+.badge--open   { background: var(--success-soft); color: var(--success); }
+.badge--closed { background: var(--track); color: var(--text-soft-2); }
+.badge--low    { background: var(--warning-soft); color: var(--warning); }
+.badge--out    { background: var(--danger-soft); color: var(--danger); }
+.badge--er     { background: var(--danger-soft); color: var(--danger); }
+
+.place-list { display: grid; gap: 10px; }
+.place { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: var(--card); }
+.place:hover { border-color: var(--accent); }
+.place__main { min-width: 0; flex: 1 1 240px; }
+.place__name { font-size: 15.5px; font-weight: 700; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.place__meta { font-size: 13px; color: var(--text-soft); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.place__side { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.place__km { font-weight: 700; color: var(--accent); font-size: 14px; white-space: nowrap; }
+.place--first { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.place__rank { font-size: 12px; color: var(--text-soft); }

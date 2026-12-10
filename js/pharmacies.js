@@ -36,6 +36,10 @@
     function factLine(item) {
       var out = [];
       if (item.location) out.push(item.location);
+      if (item.stock && window.HP && HP.Stock) {
+        var inStock = HP.Stock.of(item.id).filter(function (r) { return r.qty > 0; }).length;
+        out.push('<span>' + inStock + ' <span>صنف في المخزون</span></span>');
+      }
       if (item.experience) out.push(item.experience + ' سنة خبرة');
       if (item.beds) out.push(item.beds + ' سرير');
       if (item.hours) out.push(item.hours);

@@ -1,0 +1,12 @@
+/* emergency.css — صفحة الحالة الحرجة: أقرب مكان */
+.emg-head { padding-block: var(--sp-6) var(--sp-4); }
+.emg-head h1 { font-size: 28px; font-weight: 700; margin-top: 6px; }
+.emg-head p { color: var(--text-soft); font-size: 14.5px; margin-top: 6px; max-width: 640px; }
+.emg-call { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: var(--sp-4); }
+.case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.case { display: flex; align-items: center; gap: 10px; text-align: start; font: inherit; font-size: 14px; cursor: pointer;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; color: var(--text); }
+.case:hover { border-color: var(--accent); }
+.case[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.case__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; }
+@media (max-width: 520px) { .case-grid { grid-template-columns: 1fr 1fr; } .case { font-size: 13px; padding: 10px; } }

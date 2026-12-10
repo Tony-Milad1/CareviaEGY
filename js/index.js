@@ -19,7 +19,8 @@
       var target = parseInt(el.textContent.replace(/[^\d]/g, ''), 10);
       if (!target) return;
       var current = 0;
-      var step = Math.max(1, Math.round(target / 30));
+      // العداد بيخلص في حوالي نص ثانية مهما كان الرقم
+      var step = Math.max(1, Math.ceil(target / 15));
       var timer = setInterval(function () {
         current += step;
         if (current >= target) { current = target; clearInterval(timer); }

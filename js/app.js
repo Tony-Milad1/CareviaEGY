@@ -831,6 +831,321 @@
     return rs;
   }
 
+  /* ==========================================================
+     v7 — المواقع والمسافات، مواعيد العمل، مخزون الصيدليات،
+     والحالة الحرجة (أقرب مكان). كل الدوال دي بتقرأ من نفس
+     البيانات الموجودة في المنصة، ومفيش أي بيانات خارجية.
+     ========================================================== */
+
+  /* ---------- المسافات ---------- */
+  var EARTH_KM = 6371;
+  function toRad(deg) { return deg * Math.PI / 180; }
+
+  function distanceKm(a, b) {
+    if (!a || !b) return null;
+    var la1 = Number(a.lat), ln1 = Number(a.lng), la2 = Number(b.lat), ln2 = Number(b.lng);
+    if (!isFinite(la1) || !isFinite(ln1) || !isFinite(la2) || !isFinite(ln2)) return null;
+    var dLat = toRad(la2 - la1), dLng = toRad(ln2 - ln1);
+    var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(toRad(la1)) * Math.cos(toRad(la2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * EARTH_KM * Math.asin(Math.min(1, Math.sqrt(s)));
+  }
+
+  function dataAreas() { return (window.HP_DATA && window.HP_DATA.areas) || {}; }
+
+  function areaList() {
+    var all = dataAreas();
+    return Object.keys(all).map(function (name) {
+      return { name: name, lat: all[name].lat, lng: all[name].lng, city: all[name].city || '' };
+    });
+  }
+
+  function areaByName(name) {
+    var all = dataAreas();
+    return all[name] ? { name: name, lat: all[name].lat, lng: all[name].lng, city: all[name].city || '' } : null;
+  }
+
+  /* أقرب منطقة معروفة للنقطة دي (لو قريبة كفاية) */
+  function nearestArea(point, maxKm) {
+    var best = null;
+    areaList().forEach(function (a) {
+      var km = distanceKm(point, a);
+      if (km == null) return;
+      if (!best || km < best.km) best = { name: a.name, lat: a.lat, lng: a.lng, city: a.city, km: km };
+    });
+    if (best && best.km <= (maxKm || 40)) return best;
+    return null;
+  }
+
+  /* نص المسافة: متر تحت كيلو، وكيلومتر فوقها */
+  function formatKm(km) {
+    if (km == null || !isFinite(km)) return '';
+    if (km < 0.2) return 'نفس المنطقة';
+    if (km < 1) return Math.round(km * 1000) + ' متر';
+    if (km < 10) return (Math.round(km * 10) / 10) + ' كم';
+    return Math.round(km) + ' كم';
+  }
+
+  function withDistance(list, from) {
+    return list.map(function (item) {
+      var copy = Object.assign({}, item);
+      copy.km = from ? distanceKm(from, item) : null;
+      return copy;
+    });
+  }
+
+  function sortByDistance(list) {
+    return list.slice().sort(function (a, b) {
+      if (a.km == null && b.km == null) return 0;
+      if (a.km == null) return 1;
+      if (b.km == null) return -1;
+      return a.km - b.km;
+    });
+  }
+
+  /* ---------- مواعيد العمل: مفتوح دلوقتي ولا لأ ---------- */
+  var DAY_NAMES = {
+    'الأحد': 0, 'الاحد': 0, 'الإتنين': 1, 'الاثنين': 1, 'الإثنين': 1, 'الاتنين': 1,
+    'الثلاثاء': 2, 'الأربعاء': 3, 'الاربعاء': 3, 'الخميس': 4, 'الجمعة': 5, 'السبت': 6
+  };
+
+  function clockMinutes(token) {
+    var t = arDigits(String(token || '')).replace(/\s+/g, '');
+    var m = t.match(/^(\d{1,2})(?::(\d{2}))?([صم]?)$/);
+    if (!m) return null;
+    var h = parseInt(m[1], 10);
+    var min = m[2] ? parseInt(m[2], 10) : 0;
+    var period = m[3];
+    if (period === 'م') { if (h < 12) h += 12; else if (h === 12) h = 24; }
+    if (period === 'ص' && h === 12) h = 0;
+    return h * 60 + min;
+  }
+
+  /* يفهم "24 ساعة" و"9ص - 9م (السبت – الخميس)" و"8ص - 12م" */
+  function parseHours(label) {
+    var text = arDigits(String(label || ''));
+    var out = { known: false, open24: false, from: null, to: null, days: null, text: String(label || '') };
+    if (!text) return out;
+    if (/24/.test(text) && /ساعة/.test(text)) { out.known = true; out.open24 = true; return out; }
+    var range = text.match(/(\d{1,2}(?::\d{2})?\s*[صم]?)\s*[-–—]\s*(\d{1,2}(?::\d{2})?\s*[صم]?)/);
+    if (!range) return out;
+    var from = clockMinutes(range[1]), to = clockMinutes(range[2]);
+    if (from == null || to == null) return out;
+    out.known = true; out.from = from; out.to = to;
+    var dayRange = text.match(/\(([^)]*)\)/);
+    if (dayRange) {
+      var parts = dayRange[1].split(/[-–—]/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (parts.length === 1 && /كل يوم/.test(parts[0])) {
+        out.days = [0, 1, 2, 3, 4, 5, 6];
+      } else if (parts.length === 2 && DAY_NAMES[parts[0]] != null && DAY_NAMES[parts[1]] != null) {
+        var start = DAY_NAMES[parts[0]], end = DAY_NAMES[parts[1]], days = [];
+        for (var i = 0; i < 7; i++) {
+          var d = (start + i) % 7;
+          days.push(d);
+          if (d === end) break;
+        }
+        out.days = days;
+      }
+    }
+    return out;
+  }
+
+  function openNow(label, when) {
+    var h = parseHours(label);
+    if (!h.known) return { known: false, open: false, hours: String(label || '') };
+    var d = when || new Date();
+    if (h.open24) return { known: true, open: true, hours: h.text };
+    if (h.days && h.days.indexOf(d.getDay()) < 0) return { known: true, open: false, hours: h.text };
+    var mins = d.getHours() * 60 + d.getMinutes();
+    var open = h.to > h.from ? (mins >= h.from && mins < h.to) : (mins >= h.from || mins < h.to);
+    return { known: true, open: open, hours: h.text, from: h.from, to: h.to };
+  }
+
+  /* ---------- مخزون الصيدليات ---------- */
+  function pharmacyById(id) {
+    var list = (window.HP_DATA && window.HP_DATA.pharmacies) || [];
+    for (var i = 0; i < list.length; i++) if (String(list[i].id) === String(id)) return list[i];
+    return null;
+  }
+
+  function stockKey(id) { return 'stock:' + id; }
+
+  function stockOf(pharmacyId) {
+    var saved = Store.get(stockKey(pharmacyId), null);
+    if (saved && saved.length !== undefined) return saved;
+    var p = pharmacyById(pharmacyId);
+    return ((p && p.stock) || []).map(function (row) {
+      return { name: row.name, qty: Number(row.qty) || 0, price: Number(row.price) || 0, at: row.at || '' };
+    });
+  }
+
+  function saveStock(pharmacyId, rows) {
+    var clean = (rows || []).filter(function (r) { return String(r.name || '').trim(); }).map(function (r) {
+      return {
+        name: String(r.name).trim(),
+        qty: Math.max(0, Math.floor(Number(r.qty) || 0)),
+        price: Math.max(0, Math.round(Number(r.price) || 0)),
+        at: todayISO()
+      };
+    });
+    Store.set(stockKey(pharmacyId), clean);
+    return clean;
+  }
+
+  function stockLevel(qty) {
+    var q = Number(qty) || 0;
+    if (q <= 0) return { key: 'out', label: 'مش متوفر' };
+    if (q <= 5) return { key: 'low', label: 'كمية قليلة' };
+    return { key: 'in', label: 'متوفر' };
+  }
+
+  function normArabic(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  function medicineCatalog() { return (window.HP_DATA && window.HP_DATA.medicines) || []; }
+
+  function allStockRows() {
+    var out = [];
+    ((window.HP_DATA && window.HP_DATA.pharmacies) || []).forEach(function (p) {
+      stockOf(p.id).forEach(function (row) {
+        out.push({
+          pharmacy: p, name: row.name, qty: Number(row.qty) || 0,
+          price: Number(row.price) || 0, at: row.at || '', level: stockLevel(row.qty)
+        });
+      });
+    });
+    return out;
+  }
+
+  function offerFor(row, from) {
+    var offer = {
+      pharmacyId: row.pharmacy.id, pharmacy: row.pharmacy.name, area: row.pharmacy.area || '',
+      phone: row.pharmacy.phone || '', hours: row.pharmacy.hours || '',
+      delivery: !!row.pharmacy.delivery, qty: row.qty, price: row.price,
+      level: row.level, at: row.at, km: from ? distanceKm(from, row.pharmacy) : null
+    };
+    offer.open = openNow(row.pharmacy.hours);
+    return offer;
+  }
+
+  /* أقرب صيدليات للاتصال بيها لو الدواء مش مسجّل في أي مخزون */
+  function nearbyPharmacies(from, limit) {
+    var list = ((window.HP_DATA && window.HP_DATA.pharmacies) || []).map(function (p) {
+      return {
+        pharmacyId: p.id, pharmacy: p.name, area: p.area || '', phone: p.phone || '',
+        hours: p.hours || '', delivery: !!p.delivery, qty: null, price: 0,
+        level: { key: 'unknown', label: 'مش مسجّل' },
+        km: from ? distanceKm(from, p) : null, open: openNow(p.hours), at: ''
+      };
+    });
+    return sortByDistance(list).slice(0, limit || 3);
+  }
+
+  /* البحث بالاسم: بيرجع كل دواء مطابق، وكل صيدلية عندها منه */
+  function findMedicine(query, from) {
+    var q = normArabic(query);
+    if (!q) return [];
+    var rows = allStockRows();
+    var seen = {};
+    rows.forEach(function (r) { seen[r.name] = true; });
+    medicineCatalog().forEach(function (m) { seen[m.name] = true; });
+
+    var names = Object.keys(seen).filter(function (name) { return normArabic(name).indexOf(q) >= 0; });
+    names.sort(function (a, b) {
+      var sa = normArabic(a).indexOf(q) === 0 ? 0 : 1;
+      var sb = normArabic(b).indexOf(q) === 0 ? 0 : 1;
+      if (sa !== sb) return sa - sb;
+      return a.length - b.length;
+    });
+
+    return names.map(function (name) {
+      var meta = medicineCatalog().filter(function (m) { return m.name === name; })[0] || {};
+      var offers = rows.filter(function (r) { return r.name === name; }).map(function (r) { return offerFor(r, from); });
+      offers.sort(function (a, b) {
+        var sa = a.qty > 0 ? 0 : 1, sb = b.qty > 0 ? 0 : 1;
+        if (sa !== sb) return sa - sb;
+        if (a.km == null && b.km == null) return 0;
+        if (a.km == null) return 1;
+        if (b.km == null) return -1;
+        return a.km - b.km;
+      });
+      return {
+        name: name, form: meta.form || '', category: meta.category || '', offers: offers,
+        inStock: offers.filter(function (o) { return o.qty > 0; }).length
+      };
+    });
+  }
+
+  /* ---------- الحالة الحرجة: المشكلة ← التخصص ← أقرب مكان ---------- */
+  function emergencyCases() { return (window.HP_DATA && window.HP_DATA.emergencyCases) || []; }
+
+  function emergencyCase(id) {
+    var list = emergencyCases();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function normDept(s) {
+    return String(s || '').replace(/\s+/g, ' ').replace(/^ال/, '').trim();
+  }
+
+  /* هل المستشفى ده بيستقبل الحالة دي؟ (طوارئ + جمهور مناسب + قسم مناسب) */
+  function hospitalTakesCase(hospital, kase) {
+    if (!hospital || !kase || !hospital.emergency) return false;
+    var audience = kase.audience || 'any';
+    var ha = hospital.audience || 'general';
+    if (audience === 'any' && ha !== 'general') return false;
+    if (audience === 'children' && ha !== 'children' && ha !== 'general') return false;
+    if (audience === 'maternity' && ha !== 'maternity' && ha !== 'general') return false;
+    var depts = (hospital.departments || []).map(normDept);
+    return (kase.departments || []).map(normDept).some(function (d) { return depts.indexOf(d) >= 0; });
+  }
+
+  function packPlace(rec, kind) {
+    var place = {
+      kind: kind, id: rec.id, name: rec.name, area: rec.area || '',
+      phone: rec.phone || '', hours: rec.hours || '', rating: rec.rating || 0,
+      emergency: !!rec.emergency, departments: rec.departments || [],
+      specialty: rec.specialty || '', fee: rec.fee || 0, lat: rec.lat, lng: rec.lng, record: rec
+    };
+    place.open = openNow(rec.hours);
+    return place;
+  }
+
+  function nearestForCase(kase, from) {
+    var d = window.HP_DATA || {};
+    var hospitals = (d.hospitals || []).filter(function (h) { return hospitalTakesCase(h, kase); });
+    var fallback = false;
+    if (!hospitals.length) {
+      fallback = true;
+      var audience = kase.audience || 'any';
+      hospitals = (d.hospitals || []).filter(function (h) {
+        if (!h.emergency) return false;
+        var ha = h.audience || 'general';
+        if (audience === 'any') return ha === 'general';
+        if (audience === 'children') return ha === 'children' || ha === 'general';
+        if (audience === 'maternity') return ha === 'maternity' || ha === 'general';
+        return true;
+      });
+    }
+    var doctors = kase.specialty
+      ? (d.doctors || []).filter(function (doc) { return doc.specialty === kase.specialty; })
+      : [];
+    return {
+      hospitals: sortByDistance(withDistance(hospitals.map(function (h) { return packPlace(h, 'hospital'); }), from)),
+      doctors: sortByDistance(withDistance(doctors.map(function (doc) { return packPlace(doc, 'doctor'); }), from)),
+      fallback: fallback
+    };
+  }
+
   window.HP = {
     Store: Store,
     user: currentUser,
@@ -893,6 +1208,32 @@
     },
     Reviews: { all: reviews, for: reviewsFor, add: addReview, rating: ratingOf, remove: removeReview },
     Schedule: { get: scheduleOf, save: saveSchedule, key: scheduleKey, isOpen: slotOpen },
-    stats: stats
+    stats: stats,
+    Geo: {
+      distanceKm: distanceKm,
+      areas: areaList,
+      area: areaByName,
+      nearestArea: nearestArea,
+      formatKm: formatKm,
+      withDistance: withDistance,
+      sortByDistance: sortByDistance
+    },
+    Hours: { parse: parseHours, openNow: openNow, clockMinutes: clockMinutes },
+    Stock: {
+      of: stockOf,
+      save: saveStock,
+      level: stockLevel,
+      rows: allStockRows,
+      nearby: nearbyPharmacies,
+      catalog: medicineCatalog,
+      find: findMedicine,
+      norm: normArabic
+    },
+    Emergency: {
+      cases: emergencyCases,
+      caseById: emergencyCase,
+      hospitalTakesCase: hospitalTakesCase,
+      nearest: nearestForCase
+    }
   };
 })();

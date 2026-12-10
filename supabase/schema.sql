@@ -350,6 +350,37 @@ drop policy if exists notifications_update on public.notifications;
 create policy notifications_update on public.notifications for update
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 
+
+-- ==========================================================
+-- النسخة ٧: مخزون الصيدليات (اللي المرضى بيدوروا عليه بالاسم)
+-- ==========================================================
+create table if not exists public.pharmacy_stock (
+  id uuid primary key default gen_random_uuid(),
+  pharmacy_id int not null,
+  medicine_name text not null,
+  quantity int not null default 0 check (quantity >= 0),
+  price numeric(10,2) not null default 0,
+  updated_at timestamptz not null default now(),
+  unique (pharmacy_id, medicine_name)
+);
+create index if not exists pharmacy_stock_medicine_idx on public.pharmacy_stock (lower(medicine_name));
+
+alter table public.pharmacy_stock enable row level security;
+
+drop policy if exists pharmacy_stock_read on public.pharmacy_stock;
+create policy pharmacy_stock_read on public.pharmacy_stock for select using (true);
+
+drop policy if exists pharmacy_stock_write on public.pharmacy_stock;
+create policy pharmacy_stock_write on public.pharmacy_stock for all
+  using (exists (
+    select 1 from public.providers p
+    where p.user_id = auth.uid() and p.role = 'pharmacy' and p.entity_id = pharmacy_stock.pharmacy_id
+  ))
+  with check (exists (
+    select 1 from public.providers p
+    where p.user_id = auth.uid() and p.role = 'pharmacy' and p.entity_id = pharmacy_stock.pharmacy_id
+  ));
+
 -- ==========================================================
 -- التحديث اللحظي (Realtime)
 -- ==========================================================
@@ -357,3 +388,4 @@ alter publication supabase_realtime add table public.bookings;
 alter publication supabase_realtime add table public.messages;
 alter publication supabase_realtime add table public.notifications;
 alter publication supabase_realtime add table public.reviews;
+alter publication supabase_realtime add table public.pharmacy_stock;

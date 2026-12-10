@@ -385,6 +385,9 @@
       btn.setAttribute('aria-label', en ? 'التبديل للعربية' : 'Switch to English');
       btn.setAttribute('title', en ? 'التبديل للعربية' : 'Switch to English');
     }
+    try {
+      document.dispatchEvent(new CustomEvent('hp:lang', { detail: { lang: en ? 'en' : 'ar' } }));
+    } catch (e) {}
   }
 
   function current() {
@@ -962,6 +965,8 @@
              .replace(/(\d{1,2})\s*ص(?![a-z\u0600-\u06FF])/g, '$1 AM')
              .replace(/(\d{1,2})\s*م(?![a-z\u0600-\u06FF])/g, '$1 PM')
              .replace(/(\d+)\s*جنيه/g, '$1 EGP');
+    out = out.replace(/(\d+(?:\.\d+)?)\s*كم(?![a-z\u0600-\u06FF])/g, '$1 km')
+             .replace(/(\d+)\s*متر(?![a-z\u0600-\u06FF])/g, '$1 m');
     out = out.replace(/(\d+)\s*(ساعة|ساعات|يوم|أيام|أسبوع|أسابيع|دقيقة|دقايق|شهر|شهور)/g, function (m, n, u) {
       return n + ' ' + (UNITS[u] || u);
     });
@@ -1094,6 +1099,161 @@
     "كلمة المرور الجديدة": "New password",
     "تأكيد كلمة المرور": "Confirm password",
     "حفظ البيانات": "Save details",
+  });
+
+
+  /* ---- v7: الحالة الحرجة، الأدوية، والمخزون ---- */
+  Object.assign(DICT, {
+    "طوارئ": "Emergency",
+    "الأدوية": "Medicines",
+    "حالة حرجة": "Critical case",
+    "أقرب مكان ليك، دلوقتي": "The nearest place, right now",
+    "اختار المشكلة اللي عندك، والصفحة بتوريك أقرب طوارئ بتستقبلها وأقرب دكتور للتخصص ده، مرتبين بالمسافة من مكانك.":
+      "Pick what happened and the page shows the nearest emergency department that takes it and the nearest doctor for that specialty, sorted by distance from you.",
+    "لو الحالة خطر على الحياة، اتصل بالإسعاف الأول.": "If this is life-threatening, call the ambulance first.",
+    "الصفحة دي بتوريك أقرب مكان على المنصة، ومش بديل عن الإسعاف ولا عن رأي الطبيب.":
+      "This page shows the nearest place listed on the platform. It does not replace the ambulance or a doctor's advice.",
+    "اتصل بالإسعاف ١٢٣": "Call the ambulance 123",
+    "١. المشكلة إيه؟": "1. What happened?",
+    "٢. بنحسب المسافة منين؟": "2. Where do we measure from?",
+    "بنحسب المسافة منين؟": "Where do we measure from?",
+    "اختار المشكلة من فوق، وهنوريك أقرب مكان ليك.": "Pick what happened above and we'll show the nearest place.",
+    "خطر على الحياة؟ الإسعاف الأول:": "Life-threatening? The ambulance comes first:",
+    "اتصل بالإسعاف قبل أي حاجة، وبعدها استخدم القايمة دي للوصول لأقرب مكان.":
+      "Call the ambulance before anything else, then use this list to reach the nearest place.",
+    "أقرب طوارئ": "Nearest emergency",
+    "أقرب أطباء": "Nearest doctors",
+    "الترتيب بالمسافة من النقطة اللي فوق. علامة المفتوح أو المقفول محسوبة من المواعيد المكتوبة على المنصة، ومش تأكيد لحظي، فاتصل قبل ما تروح.":
+      "Sorted by distance from the point above. The open or closed mark comes from the hours the provider listed, not a live confirmation, so call before you go.",
+    "الجهات والمسافات من بيانات المنصة التجريبية، والمسافة محسوبة من مركز المنطقة، فاعتبر الأرقام تقديرية.":
+      "Places and distances come from the demo data on the platform, and distance is measured from the area centre, so treat the numbers as estimates.",
+    "داخل المواعيد المكتوبة": "Within listed hours",
+    "برّه المواعيد المكتوبة": "Outside listed hours",
+    "الأقرب مسافة": "Closest",
+    "اتصل": "Call",
+    "الكشف": "Fee",
+    "جنيه": "EGP",
+    "المسافة من": "Distance from",
+    "المسافة من موقعك": "Distance from your location",
+    "مفيش مستشفى طوارئ مسجّل للحالة دي. اتصل بالإسعاف على ١٢٣.":
+      "No emergency hospital is listed for this case. Call the ambulance on 123.",
+    "مفيش طبيب مسجّل على المنصة للتخصص ده لسه.": "No doctor for this specialty is listed on the platform yet.",
+    "بيانات الحالات مش محمّلة.": "Case data is not loaded.",
+
+    /* ---- الحالات ---- */
+    "كسر أو إصابة في العظام": "A fracture or bone injury",
+    "ألم في الصدر أو ضيق نفس": "Chest pain or shortness of breath",
+    "جرح أو نزيف": "A wound or bleeding",
+    "حرارة عالية عند طفل": "High fever in a child",
+    "إصابة في الرأس أو فقدان وعي": "A head injury or loss of consciousness",
+    "ألم بطن شديد": "Severe abdominal pain",
+    "حرق": "A burn",
+    "ألم أو حرقان في البول": "Pain or burning when passing urine",
+    "نزيف أو ألم في الحمل": "Bleeding or pain in pregnancy",
+    "ألم أسنان أو ورم في الوش": "Toothache or facial swelling",
+    "طفح أو حساسية شديدة": "A rash or a severe allergic reaction",
+    "إصابة أو حاجة في العين": "An eye injury or eye problem",
+
+    /* ---- التخصصات ---- */
+    "عظام": "Orthopedics", "باطنة": "Internal medicine", "نساء وتوليد": "Obstetrics and gynecology",
+    "قلب": "Cardiology", "عيون": "Ophthalmology", "أنف وأذن": "ENT", "أسنان": "Dentistry",
+    "مخ وأعصاب": "Neurology", "مسالك": "Urology", "جهاز هضمي": "Gastroenterology",
+
+    /* ---- الأدوية ---- */
+    "دواؤك — مين عنده؟": "Your medicine: who has it?",
+    "اكتب اسم الدواء، وشوف الصيدليات اللي مسجّلة إنها عندها منه، والكمية والسعر وآخر تحديث للمخزون.":
+      "Type the medicine name to see which pharmacies list it, with the quantity, the price and when the stock was last updated.",
+    "المخزون ده مسجّل من كل صيدلية على النسخة التجريبية، ومش مخزون لحظي.":
+      "This stock is recorded by each pharmacy in the demo build; it is not live inventory.",
+    "الحالة والكمية اللي بتشوفها هي اللي الصيدلية كتبتها، وبتتغير. اتصل بالصيدلية قبل ما تروح.":
+      "The status and quantity you see are what the pharmacy recorded, and they change. Call the pharmacy before you go.",
+    "مثال: باراسيتامول 500": "e.g. Paracetamol 500",
+    "اسم الدواء": "Medicine name",
+    "دور": "Search",
+    "اقتراحات أدوية": "Medicine suggestions",
+    "مش متوفر": "Out of stock",
+    "كمية قليلة": "Low stock",
+    "متوفر": "In stock",
+    "الصيدلية": "Pharmacy",
+    "صيدلية مسجّلة عندها منه": "pharmacies list it",
+    "مفيش صيدلية عندها منه": "No pharmacy lists it",
+    "مش متوفر في أي صيدلية على المنصة دلوقتي. دي أقرب صيدليات تقدر تتصل بيها تسأل.":
+      "No pharmacy on the platform lists it right now. These are the nearest pharmacies you can call and ask.",
+    "مفيش صيدلية مسجّلة عندها الدواء ده في مخزونها.": "No pharmacy lists this medicine in its stock.",
+    "اكتب حرفين على الأقل من اسم الدواء.": "Type at least two letters of the medicine name.",
+    "مفيش دواء بالاسم ده على المنصة. جرّب اسم تاني، أو اسأل أقرب صيدلية.":
+      "No medicine with that name on the platform. Try another name, or ask the nearest pharmacy.",
+    "شوف كل الصيدليات": "See all pharmacies",
+    "نتيجة تانية، اكتب الاسم كامل أكتر.": "more results; type more of the name.",
+    "المخزون بيتحدّث من لوحة كل صيدلية، وكل الأرقام في النسخة دي تجريبية.":
+      "Stock is updated from each pharmacy's dashboard, and every number in this build is demo data.",
+    "اكتب اسم الدواء فوق، أو اختار واحد من الاقتراحات.": "Type the medicine name above, or pick one of the suggestions.",
+    "آخر تحديث": "Last updated",
+    "نفس المنطقة": "Same area",
+    "بعيد عنك": "Far from you",
+    "مخزون مش مسجّل": "Stock not recorded",
+
+    /* ---- شريط الموقع ---- */
+    "استخدم موقعي": "Use my location",
+    "بتحسب من": "Measured from",
+    "اختار منطقتك": "Pick your area",
+    "موقعك اتحدد، والمسافات محسوبة من مكانك الحالي.": "Location found; distances are measured from where you are now.",
+    "المسافات محسوبة من مركز منطقة": "Distances are measured from the centre of",
+    "المسافات محسوبة من منطقتك المسجّلة:": "Distances are measured from your saved area:",
+    "غيّرها لو مش مكانك دلوقتي.": "change it if you are not there now.",
+    "المسافات محسوبة من": "Distances are measured from",
+    "كنقطة بداية، اختار منطقتك عشان تبقى دقيقة.": "as a starting point; pick your area for accurate numbers.",
+    "بنحدد موقعك…": "Locating you…",
+    "المتصفح ده مش بيدعم تحديد الموقع. اختار منطقتك من القايمة.": "This browser does not support location. Pick your area from the list.",
+    "مش قادرين نحدد موقعك. اختار منطقتك من القايمة.": "We could not get your location. Pick your area from the list.",
+
+    /* ---- لوحة الصيدلية: المخزون ---- */
+    "المخزون": "Stock",
+    "بحث في المخزون": "Search the stock",
+    "دوّر على صنف في مخزونك": "Find an item in your stock",
+    "صنف في المخزون": "items in stock",
+    "الصنف": "Item",
+    "الكمية": "Quantity",
+    "السعر (جنيه)": "Price (EGP)",
+    "صنف جديد": "New item",
+    "اسم الدواء والجرعة": "Medicine name and dose",
+    "السعر": "Price",
+    "أضف للمخزون": "Add to stock",
+    "المرضى بيشوفوا الكمية والحالة على طول. الكمية صفر معناها \"مش متوفر\".":
+      "Patients see the quantity and status right away. A quantity of zero means out of stock.",
+    "مفيش أصناف مطابقة.": "No matching items.",
+    "اتحدّثت الكمية": "Quantity updated",
+    "اتحدّث السعر": "Price updated",
+    "اتشال من المخزون": "Removed from stock",
+    "اتضاف للمخزون": "Added to stock",
+    "اكتب اسم الصنف": "Enter the item name",
+    "الصنف ده موجود بالفعل، عدّل كميته من الجدول": "That item already exists; change its quantity in the table",
+    "حجز النهاردة": "Today's bookings",
+    "طلبات مستنية": "Waiting requests",
+    "صنف متوفر": "items in stock",
+    "أصناف ناقصة": "items out of stock",
+    "المخزون المسجّل": "Recorded stock",
+    "الحالة دي مسجّلة من الصيدلية على النسخة التجريبية، ومش مخزون لحظي. اتصل قبل ما تروح.":
+      "This status is recorded by the pharmacy in the demo build, not live inventory. Call before you go.",
+    "دوّر على دوا تاني في كل الصيدليات": "Search for another medicine across all pharmacies",
+
+    /* ---- روابط ومصطلحات جديدة ---- */
+    "طوارئ — أقرب مكان": "Emergency: nearest place",
+    "دواؤك فين؟": "Where is your medicine?",
+    "حالة حرجة؟ أقرب مكان": "Critical case? Nearest place",
+    "دور على دوا": "Find a medicine",
+    "مين عنده؟": "Who has it?",
+    "اختار المشكلة، وشوف أقرب طوارئ وأقرب دكتور للتخصص مرتبين بالمسافة من مكانك، مع رقم الإسعاف ١٢٣.":
+      "Pick what happened to see the nearest emergency department and the nearest doctor for that specialty, sorted by distance, with the ambulance number 123.",
+    "اكتب اسم الدواء وشوف أي صيدلية مسجّلة إنها عندها منه، بالكمية والسعر والمسافة، واتصل قبل ما تروح.":
+      "Type the medicine name to see which pharmacy lists it, with the quantity, price and distance. Call before you go.",
+
+    /* ---- المناطق والمحافظات ---- */
+    "مدينة نصر": "Nasr City", "مصر الجديدة": "Heliopolis", "المعادي": "Maadi", "شبرا": "Shubra",
+    "الزمالك": "Zamalek", "المهندسين": "Mohandessin", "الدقي": "Dokki", "الهرم": "Haram",
+    "6 أكتوبر": "6th of October", "سموحة": "Smouha", "المنصورة": "Mansoura", "طنطا": "Tanta",
+    "الإسماعيلية": "Ismailia", "القاهرة": "Cairo", "الإسكندرية": "Alexandria",
+    "الدقهلية": "Dakahlia", "الغربية": "Gharbia"
   });
 
   window.HPI18N = { apply: apply, dict: DICT, current: current };
